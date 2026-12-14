@@ -1,0 +1,75 @@
+# Builds the Persian and English PDFs.
+# - On every push to main and on pull requests: compile both editions and keep the PDFs as artifacts.
+# - On a version tag (v1.0, v1.1, ...): also attach the PDFs to the GitHub Release for that tag.
+#
+# The Persian edition needs the fonts used in main.tex (XB Zar and Times New Roman).
+# XB Zar is not available from Ubuntu's package archive, so put its .ttf files in fonts/.
+# Times New Roman is installed from the ttf-mscorefonts-installer package.
+
+name: Build PDFs
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Install TeX Live and fonts
+        run: |
+          echo "ttf-mscorefonts-installer msttcorefonts/accepted-mscorefonts-eula select true" | sudo debconf-set-selections
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            texlive-xetex texlive-latex-extra texlive-pictures texlive-science \
+            texlive-lang-arabic texlive-fonts-recommended lmodern latexmk \
+            ttf-mscorefonts-installer fontconfig
+          if ls fonts/*.ttf >/dev/null 2>&1; then
+            mkdir -p ~/.local/share/fonts
+            cp fonts/*.ttf ~/.local/share/fonts/
+          fi
+          fc-cache -f
+          fc-list | grep -i -E "zar|times new roman" || true
+
+      - name: Build the English edition
+        run: |
+          cd en
+          latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
+          cp main.pdf ../Thermodynamics-Solutions-EN.pdf
+
+      - name: Build the Persian edition
+        run: |
+          if ! fc-list | grep -qi "XB Zar"; then
+            echo "::error::XB Zar was not found. Add its .ttf files to the fonts/ folder."
+            exit 1
+          fi
+          latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
+          cp main.pdf Thermodynamics-Solutions-FA.pdf
+
+      - name: Keep the PDFs as a build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: pdfs
+          path: Thermodynamics-Solutions-*.pdf
+
+      - name: Attach the PDFs to the release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" Thermodynamics-Solutions-FA.pdf Thermodynamics-Solutions-EN.pdf --clobber
+          else
+            gh release create "$TAG" Thermodynamics-Solutions-FA.pdf Thermodynamics-Solutions-EN.pdf \
+              --title "$TAG" --generate-notes
+          fi

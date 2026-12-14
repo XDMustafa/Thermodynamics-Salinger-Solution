@@ -1,0 +1,53 @@
+name: Error report
+description: Report a mistake in a solution, a figure or the errata
+title: "[error] Problem X-Y: "
+labels: ["error"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve the solutions. Please do **not** paste the problem text or scans from the book; refer to the problem by its number.
+  - type: input
+    id: problem
+    attributes:
+      label: Problem number
+      description: For example 3-18 or 4-25 (b)
+      placeholder: "3-18 (a)"
+    validations:
+      required: true
+  - type: dropdown
+    id: edition
+    attributes:
+      label: Edition
+      options:
+        - Persian
+        - English
+        - Both
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Type of error
+      options:
+        - Wrong number or calculation
+        - Wrong physics or reasoning
+        - Figure
+        - Typo or wording
+        - Errata entry (book key or printed statement)
+        - Checked against the printed book (confirm or correct a reconstructed value)
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What is wrong and what should it be?
+      description: Show the corrected value or step if you can.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: PDF version
+      description: The release tag of the PDF you used, if any
+      placeholder: "v1.0"

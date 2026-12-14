@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Questions and discussion
+    url: https://github.com/XDMustafa/Thermodynamics-Salinger-Solution/discussions
+    about: Ask about a solution or suggest an idea
+  - name: Errata
+    url: https://github.com/XDMustafa/Thermodynamics-Salinger-Solution/blob/main/ERRATA.md
+    about: Known errors in the book's answer key and printed statements

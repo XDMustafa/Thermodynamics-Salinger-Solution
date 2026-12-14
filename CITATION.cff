@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use these solutions, please cite them as below."
+type: software
+title: "Thermodynamics Solution Manual — Sears & Salinger (Persian and English editions)"
+abstract: >-
+  Step-by-step worked solutions, typeset in LaTeX with TikZ figures, to the problems in
+  Sears and Salinger, Thermodynamics, Kinetic Theory, and Statistical Thermodynamics.
+  Unofficial; not affiliated with the publisher or the authors.
+authors:
+  - name: "S. Mustafa"
+    alias: "XDMustafa"
+repository-code: "https://github.com/XDMustafa/Thermodynamics-Salinger-Solution"
+license: CC-BY-SA-4.0
+version: "1.0"
+date-released: "2026-12-15"
+keywords:
+  - thermodynamics
+  - solutions
+  - physics
+  - latex
+  - persian
+references:
+  - type: book
+    title: "Thermodynamics, Kinetic Theory, and Statistical Thermodynamics"
+    authors:
+      - family-names: "Sears"
+        given-names: "Francis W."
+      - family-names: "Salinger"
+        given-names: "Gerhard L."
+    edition: "3"
+    publisher:
+      name: "Addison-Wesley"
+    year: 1975
