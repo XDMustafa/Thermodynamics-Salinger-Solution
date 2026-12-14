@@ -1,0 +1,1500 @@
+% =====================================================================
+%  فصل ۴ — چند نتیجه از قانون اول (مسائل ۴-۱ تا ۴-۳۹)
+%  قرارداد علامت کتاب: W کاری است که سیستم انجام می‌دهد، \dbar W = P\,dV
+%  مقدار ماده برحسب kilomole، R = 8.314\times10^3 J kilomole^{-1} K^{-1}
+%  موارد «بازسازی‌شده» هنوز با کتاب چاپی تأیید نشده‌اند.
+% =====================================================================
+
+% ---------------------------------------------------------------------
+\problem{4-1}{گاز وان دروالز: سطح $u$–$T$–$v$ و $c_P-c_v$}
+\begin{statement}
+\dade{گاز واندروالس: $u = c_vT - a/v + \text{const}$ با $c_v$ ثابت}
+\khaste{(الف) سطح $u$--$T$--$v$؛ (ب) اثبات
+$c_P - c_v = \dfrac{R}{1 - 2a(v-b)^2/RTv^3}$.}
+\end{statement}
+
+\begin{keyidea}
+در هم‌حجم‌ها $u$ برحسب $T$ خطی با شیب $c_v$ است و در هم‌دماها $u$ با افزایش $v$ مثل $-a/v$ بالا
+می‌رود. برای (ب) از معادله‌ی (۴-۶) کتاب استفاده می‌کنیم:
+$c_P - c_v = \left[\pd{u}{v}{T} + P\right]\pd{v}{T}{P}$.
+\end{keyidea}
+
+\band{الف} $\pd{u}{T}{v} = c_v$ ثابت است، پس هر برش هم‌حجم خط راستی با شیب یکسان است. همچنین
+$\pd{u}{v}{T} = a/v^2 > 0$، پس هر برش هم‌دما منحنی صعودی‌ای است که با بزرگ شدن $v$ به مجانب
+$u = c_vT + \text{const}$ می‌رسد. سطح از کنار هم گذاشتن این دو خانواده ساخته می‌شود.
+
+\begin{shakl}
+\begin{tikzpicture}[x={(1.25cm,0cm)}, y={(0.62cm,0.5cm)}, z={(0cm,0.75cm)}]
+  \draw[->, cG] (0,0,0) -- (3.4,0,0) node[right] {$v$};
+  \draw[->, cG] (0,0,0) -- (0,3.6,0) node[above right] {$T$};
+  \draw[->, cG] (0,0,-2.2) -- (0,0,3.4) node[above] {$u$};
+  \foreach \Tq in {0.5,1.0,1.5,2.0,2.5,3.0}{
+    \draw[solcurve, domain=0.45:3.2, samples=40, variable=\vx] plot ({\vx},{\Tq},{\Tq-1/\vx});
+  }
+  \foreach \vq in {0.5,1.0,2.0,3.2}{
+    \draw[cB, line width=0.7pt] ({\vq},0.5,{0.5-1/\vq}) -- ({\vq},3.0,{3.0-1/\vq});
+  }
+  \node[cA, font=\footnotesize] at (3.5,3.0,3.0) {$T=\text{const}$};
+  \node[cB, font=\footnotesize] at (0.5,3.3,0.6) {$v=\text{const}$};
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{سطح $u = c_vT - a/v$ با $c_v = a = 1$. آبی: هم‌دماها. قرمز: هم‌حجم‌ها، که همه خط‌هایی با شیب
+$c_v$ هستند.}
+
+\band{ب} از معادله‌ی انرژی $\pd{u}{v}{T} = a/v^2$ است و از معادله‌ی حالت
+$P + a/v^2 = RT/(v-b)$. پس
+\[ \pd{u}{v}{T} + P = \frac{RT}{v-b}. \]
+برای $\pd{v}{T}{P}$ از معادله‌ی حالت $(P + a/v^2)(v-b) = RT$ در فشار ثابت دیفرانسیل می‌گیریم:
+\[ \left[-\frac{2a}{v^3}(v-b) + \left(P + \frac{a}{v^2}\right)\right]dv = R\,dT
+   \;\Longrightarrow\;
+   \pd{v}{T}{P} = \frac{R}{\dfrac{RT}{v-b} - \dfrac{2a(v-b)}{v^3}}. \]
+با ضرب این دو:
+\[ c_P - c_v = \frac{RT}{v-b}\cdot\frac{R}{\dfrac{RT}{v-b} - \dfrac{2a(v-b)}{v^3}}
+   = \boxed{\frac{R}{1 - \dfrac{2a(v-b)^2}{RTv^3}}} \]
+وقتی $a\to0$ یا $v\to\infty$، مخرج به $1$ می‌رسد و نتیجه‌ی گاز کامل $c_P - c_v = R$ به دست می‌آید.
+
+\begin{finalanswer}
+(الف) هم‌حجم‌ها خط‌های موازی با شیب $c_v$ هستند و هم‌دماها منحنی‌های $-a/v$.
+(ب) رابطه‌ی خواسته‌شده ثابت شد. کلید برای این مسئله جوابی ندارد.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-2}{گاز با معادله‌ی حالت $(P+b)v = RT$}
+\begin{statement}
+\dade{$(P + b)v = RT$،\quad $u = aT + bv + u_0$}
+\khaste{(الف) $c_v$؛ (ب) $c_P - c_v = R$؛ (ج) $Tv^{R/c_v} = \text{const}$ با معادله‌ی (۴-۸) کتاب.}
+\end{statement}
+
+\begin{keyidea}
+همه‌ی کمیت‌ها مستقیم از دو معادله به دست می‌آیند: $\pd{u}{T}{v} = a$ و $\pd{u}{v}{T} = b$.
+\end{keyidea}
+
+\band{الف} $c_v = \pd{u}{T}{v} = \boxed{a}$
+
+\band{ب} از معادله‌ی حالت $\pd{v}{T}{P} = R/(P+b)$. پس طبق معادله‌ی (۴-۶):
+\[ c_P - c_v = \left[\pd{u}{v}{T} + P\right]\pd{v}{T}{P} = (b + P)\frac{R}{P+b} = \boxed{R} \]
+
+\band{ج} معادله‌ی (۴-۸): $c_v\pd{T}{v}{s} = -\left[\pd{u}{v}{T} + P\right] = -(P+b) = -RT/v$. پس
+\[ \frac{dT}{T} = -\frac{R}{c_v}\frac{dv}{v}\;\Longrightarrow\; \boxed{Tv^{R/c_v} = \text{مقدار ثابت}} \]
+
+\begin{finalanswer}
+(الف) $c_v = a$، که با کلید یکی است. (ب) $c_P - c_v = R$. (ج) $Tv^{R/c_v} = \text{const}$.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-3}{ماده‌ای با $u - u_0 = 3T^2 + 2v$}
+\begin{statement}
+\dade{$u - u_0 = 3T^2 + 2v$ (یکاهای دلخواه)؛ گرمای داده‌شده در $v$ ثابت: ۵ واحد}
+\khaste{(الف) سطح $u$--$T$--$v$؛ (ب) $\Delta T$ و نمایش فرایند روی سطح؛
+(ج) آیا $\Delta T$ در کاهش بی‌درروی ۲۰٪ حجم تعیین‌پذیر است؟ اگر نه، چه داده‌ای کم است؟}
+\end{statement}
+
+\begin{keyidea}
+در حجم ثابت $\dbar q = du$. برای فرایند بی‌دررو معادله‌ی (۴-۸) به $P$ هم نیاز دارد، و $P$ را فقط معادله‌ی
+حالت می‌دهد، نه معادله‌ی انرژی.
+\end{keyidea}
+
+\band{الف} $\pd{u}{T}{v} = c_v = 6T$ و $\pd{u}{v}{T} = 2$. هم‌حجم‌ها سهمی‌های یکسانی هستند که
+فقط به اندازه‌ی $2v$ بالا رفته‌اند و هم‌دماها خط‌های موازی با شیب $2$ هستند.
+
+\begin{shakl}
+\begin{tikzpicture}[x={(1.25cm,0cm)}, y={(0.7cm,0.55cm)}, z={(0cm,0.32cm)}]
+  \draw[->, cG] (0,0,0) -- (3.4,0,0) node[right] {$v$};
+  \draw[->, cG] (0,0,0) -- (0,2.3,0) node[above right] {$T$};
+  \draw[->, cG] (0,0,0) -- (0,0,15) node[above] {$u-u_0$};
+  \foreach \vq in {0,1,2,3}{
+    \draw[solcurve, domain=0:2, samples=30, variable=\tq] plot ({\vq},{\tq},{3*\tq*\tq+2*\vq});
+  }
+  \foreach \tq in {0.5,1.0,1.5,2.0}{
+    \draw[cG, line width=0.6pt] (0,{\tq},{3*\tq*\tq}) -- (3,{\tq},{3*\tq*\tq+6});
+  }
+  \draw[cB, line width=1.8pt, domain=0.8:1.5, samples=20, variable=\tq] plot (2,{\tq},{3*\tq*\tq+4});
+  \node[soldot] at (2,0.8,5.92) {};
+  \node[soldot] at (2,1.5,10.75) {};
+  \node[cB, font=\footnotesize, right] at (2.1,1.5,10.75) {$T_f$};
+  \node[cB, font=\footnotesize, right] at (2.1,0.8,5.4) {$T_i$};
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{سطح $u - u_0 = 3T^2 + 2v$. آبی: هم‌حجم‌ها (سهمی). خاکستری: هم‌دماها. قرمز: گرمادهی بند (ب) در
+حجم ثابت، که روی یک هم‌حجم بالا می‌رود.}
+
+\band{ب} در حجم ثابت کاری انجام نمی‌شود و $q = \Delta u = 3(T_f^2 - T_i^2) = 3(T_f - T_i)(T_f + T_i)$. با $q = 5$:
+\[ \boxed{\Delta T = T_f - T_i = \frac{5}{3(T_f + T_i)}} \]
+اگر فقط $T_i$ معلوم باشد، $T_f = \sqrt{T_i^2 + 5/3}$.
+
+\band{ج} \textbf{نمی‌توان.} از معادله‌ی (۴-۸):
+\[ c_v\pd{T}{v}{s} = -\left[\pd{u}{v}{T} + P\right]\;\Longrightarrow\; 6T\,dT = -(2 + P)\,dv. \]
+برای انتگرال‌گیری باید $P$ را برحسب $T$ و $v$ بدانیم. \textbf{داده‌ی لازم: معادله‌ی حالت ماده}، $P = P(T,v)$.
+معادله‌ی انرژی به‌تنهایی کافی نیست.
+
+\begin{finalanswer}
+(ب) $\Delta T = 5/[3(T_f + T_i)]$، که با کلید یکی است (در کلید اندیس $i$ به شکل $r$ خوانده شده است).
+(ج) نمی‌توان، چون معادله‌ی حالت لازم است.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-4}{برازش خطی $c_P$ مس و تغییر آنتالپی}
+\begin{statement}
+\dade{مس بالای $500\unit{K}$:\quad $c_P \approx a + bT$ (از شکل ۳-۱۰ کتاب)؛\quad $P = 1\unit{atm}$،\quad $T: 500\to1200\unit{K}$}
+\khaste{(الف) $a$ و $b$؛ (ب) $\Delta h$.}
+\end{statement}
+
+\begin{tip}
+خوانش‌های $c_P$ از طرح شکل ۳-۱۰ کتاب گرفته شده‌اند (همان طرح فصل ۳). دقت خوانش از روی شکل حدود
+$\pm0.2\times10^3$ است، پس رقم سوم $a$ و $b$ قطعی نیست.
+کلید $a = 24.0$ و $b = 6.9\times10^{-3}$ داده است. این عددها برای mole هستند و برای kilomole باید در $10^3$
+ضرب شوند. با این ضریب‌ها $c_P(1200) = 32.3\times10^3$ می‌شود که از منحنی شکل ($29\times10^3$) خیلی بالاتر است.
+$\Delta h$ کلید ($2.03\times10^4\unit{J\,mole^{-1}}$) هم با $a$ و $b$ خود کلید نمی‌خواند، چون آن‌ها $2.09\times10^4$ می‌دهند.
+\end{tip}
+
+\begin{keyidea}
+در فشار ثابت $dh = c_P\,dT$. پس $\Delta h$ مساحت زیر منحنی $c_P(T)$ است و برای $c_P$ خطی، مساحت یک ذوزنقه.
+خط را با کمترین مربعات از همه‌ی نقطه‌های خوانده‌شده در گستره‌ی $500$ تا $1200\unit{K}$ برازش می‌دهیم.
+\end{keyidea}
+
+\band{الف} نقطه‌های خوانده‌شده از منحنی $c_P$ شکل ۳-۱۰ کتاب:
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+$T$ (K) & $500$ & $600$ & $800$ & $1000$ & $1200$ \\
+$c_P$ ($10^3$ J kilomole$^{-1}$K$^{-1}$) & $26.6$ & $27.2$ & $27.9$ & $28.5$ & $29.0$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+با $\bar T = 820\unit{K}$ و $\bar c_P = 27.84\times10^3$:
+\[ b = \frac{\sum(T - \bar T)(c_P - \bar c_P)}{\sum(T - \bar T)^2} = \frac{1096\times10^3}{3.28\times10^5} = 3.34,
+   \qquad a = \bar c_P - b\bar T = 25.1\times10^3 \]
+\[ \boxed{a \approx 25.1\times10^3\unit{J\,kilomole^{-1}K^{-1}},\qquad b \approx 3.3\unit{J\,kilomole^{-1}K^{-2}}} \]
+بیشترین انحراف خط از نقطه‌ها حدود $0.1\times10^3$ است، پس رابطه‌ی خطی در این گستره تقریب خوبی است.
+
+\band{ب}
+\[ \Delta h = \int_{T_1}^{T_2}(a + bT)\,dT = a(T_2 - T_1) + \frac{b}{2}(T_2^2 - T_1^2) \]
+\[ = (25.1\times10^3)(700) + 1.67\,(1.44\times10^6 - 0.25\times10^6) = (1.757 + 0.199)\times10^7
+   \approx \boxed{1.96\times10^{7}\unit{J\,kilomole^{-1}}} \]
+انتگرال‌گیری ذوزنقه‌ای مستقیم روی نقطه‌های جدول هم $1.96\times10^7$ می‌دهد.
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=9cm, height=6.2cm, axis lines=left,
+    xlabel={$T$ (K)}, ylabel={$c_P$ ($10^3$ J kilomole$^{-1}$K$^{-1}$)},
+    xmin=400, xmax=1300, ymin=0, ymax=36]
+  \fill[cA!12] (axis cs:500,0) -- (axis cs:500,26.77) -- (axis cs:1200,29.11) -- (axis cs:1200,0) -- cycle;
+  \addplot[solcurve, domain=450:1250] {25.10 + 0.003341*x};
+  \addplot[cD, dashed, line width=0.9pt, domain=450:1250] {24.0 + 0.0069*x};
+  \addplot[only marks, mark=*, mark size=1.6pt, cB] coordinates
+    {(500,26.6) (600,27.2) (800,27.9) (1000,28.5) (1200,29.0)};
+  \node[font=\footnotesize, cA] at (axis cs:850,14) {$\Delta h$};
+  \node[font=\footnotesize, cA, below] at (axis cs:1050,28.4) {fit};
+  \node[font=\footnotesize, cD, above left] at (axis cs:1200,32.3) {key};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{نقطه‌های قرمز: خوانش از شکل ۳-۱۰ کتاب. آبی: برازش کمترین مربعات. کهربایی خط‌چین: خط کلید
+($a$ و $b$ ضرب در $10^3$) که از منحنی بالا می‌زند. مساحت رنگی برابر $\Delta h$ است.}
+
+\begin{finalanswer}
+(الف) $a\approx25.1\times10^3\unit{J\,kilomole^{-1}K^{-1}}$ و $b\approx3.3\unit{J\,kilomole^{-1}K^{-2}}$.
+(ب) $\Delta h\approx1.96\times10^7\unit{J\,kilomole^{-1}}$.
+\textbf{اختلاف با کلید:} کلید $a = 24.0$، $b = 6.9\times10^{-3}$ و $\Delta h = 2.03\times10^4$ را برحسب mole داده است (ضریب $10^3$).
+پس از اصلاح یکا، $\Delta h$ کلید حدود ۴٪ با این جواب فرق دارد. $b$ کلید تقریباً دو برابر شیب منحنی است و با $a$ خود کلید $\Delta h$ دیگری ($2.09\times10^7$) می‌دهد.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-5}{رابطه‌ی $\pd{h}{P}{T}$ و $\pd{T}{P}{h}$}
+\begin{statement}
+\khaste{اثبات $\pd{h}{P}{T} = -c_P\pd{T}{P}{h}$.}
+\end{statement}
+
+\begin{keyidea}
+رابطه‌ی چرخه‌ای برای سه متغیر $h$، $P$ و $T$.
+\end{keyidea}
+
+\[ \pd{h}{P}{T}\pd{P}{T}{h}\pd{T}{h}{P} = -1
+   \;\Longrightarrow\;
+   \pd{h}{P}{T} = -\pd{h}{T}{P}\pd{T}{P}{h} = \boxed{-c_P\pd{T}{P}{h}} \]
+این همان معادله‌ی (۴-۲۷) کتاب است.
+
+\begin{finalanswer}
+با رابطه‌ی چرخه‌ای و $\pd{h}{T}{P} = c_P$ ثابت شد.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-6}{رابطه‌ی $\pd{u}{T}{P}$}
+\begin{statement}
+\khaste{اثبات $\pd{u}{T}{P} = c_P - P\beta v$.}
+\end{statement}
+
+\begin{keyidea}
+$u = h - Pv$ و در فشار ثابت $P$ از مشتق بیرون می‌آید.
+\end{keyidea}
+
+\[ \pd{u}{T}{P} = \pd{h}{T}{P} - P\pd{v}{T}{P} = \boxed{c_P - P\beta v},
+   \qquad \beta \equiv \frac1v\pd{v}{T}{P}. \]
+
+\begin{finalanswer}
+ثابت شد. $P\beta v$ سهم کار انبساط از گرمای هم‌فشار است.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-7}{سهم انرژی داخلی از گرمای هم‌فشار}
+\begin{statement}
+\dade{رابطه‌ی مسئله‌ی ۴-۶؛ مس در $600\unit{K}$ و $1\unit{atm}$؛ گاز کامل با $c_P = 5R/2$}
+\khaste{مقایسه‌ی $c_P$ و $P\beta v$ برای (الف) مس و (ب) گاز کامل؛ کسر گرمای هم‌فشار صرف‌شده برای افزایش $U$ در (ج) گاز کامل و (د) مس.}
+\end{statement}
+
+\begin{keyidea}
+از مسئله‌ی ۴-۶، کسر گرمای هم‌فشار که به انرژی داخلی می‌رود برابر $(c_P - P\beta v)/c_P$ است. $\beta$ را از شکل ۲-۱۶ کتاب
+و $c_P$ را از شکل ۳-۱۰ کتاب در $600\unit{K}$ می‌خوانیم.
+\end{keyidea}
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=9cm, height=5.8cm, axis lines=left,
+    xlabel={$T$ (K)}, ylabel={$\beta$ ($10^{-5}$ K$^{-1}$)},
+    xmin=0, xmax=1200, ymin=0, ymax=8, xtick={0,200,...,1200}, ytick={0,2,...,8}]
+  \addplot[cB, line width=1.1pt, domain=0:1200, samples=120] {4.5*tanh(x/90) + 0.0021*x};
+  \draw[densely dotted, cG] (axis cs:600,0) -- (axis cs:600,5.76) -- (axis cs:0,5.76);
+  \node[soldot] at (axis cs:600,5.76) {};
+  \node[font=\footnotesize, cB, above left] at (axis cs:600,5.76) {$5.8$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{منحنی $\beta$ مس از طرح شکل ۲-۱۶ کتاب. در $600\unit{K}$، $\beta\approx5.8\times10^{-5}\unit{K^{-1}}$.}
+
+\band{الف} برای مس $v = M/\rho = 63.5/8.93\times10^3 = 7.1\times10^{-3}\unit{m^3\,kilomole^{-1}}$. با $\beta\approx5.8\times10^{-5}\unit{K^{-1}}$:
+\[ P\beta v = (1.013\times10^5)(5.8\times10^{-5})(7.1\times10^{-3}) \approx \boxed{4.1\times10^{-2}\unit{J\,kilomole^{-1}K^{-1}}} \]
+در برابر $c_P\approx\boxed{27.2\times10^3\unit{J\,kilomole^{-1}K^{-1}}}$، یعنی $P\beta v/c_P\approx1.5\times10^{-6}$.
+
+\band{ب} برای گاز کامل $\beta = 1/T$ و $Pv = RT$، پس $P\beta v = \boxed{R}$ در برابر $c_P = \boxed{5R/2}$.
+
+\band{ج} $\dfrac{c_P - R}{c_P} = \dfrac{c_v}{c_P} = \dfrac35 = \boxed{0.60}$
+
+\band{د} $1 - 1.5\times10^{-6}$: \textbf{تقریباً همه‌ی} گرما صرف انرژی داخلی می‌شود، چون انبساط جامد بسیار ناچیز است.
+
+\begin{finalanswer}
+(الف) $c_P\approx27.2\times10^3$ و $P\beta v\approx4.1\times10^{-2}$ \quad (ب) $5R/2$ و $R$ \quad (ج) $0.60$ \quad
+(د) تقریباً همه. با کلید یکی است. کلید $4.02\times10^{-2}$ داده و اختلاف در حد دقت خواندن $\beta$ از شکل است.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-8}{آنتالپی گاز $(P+b)v = RT$}
+\begin{statement}
+\dade{گاز مسئله‌ی ۴-۲}
+\khaste{(الف) $h = (a + R)T + \text{const}$؛ (ب) $c_P$؛ (ج) $T(P + b)^{-R/c_P} = \text{const}$ با معادله‌ی (۴-۱۶) کتاب؛ (د) $\pd{h}{v}{P} = c_PT/v$.}
+\end{statement}
+
+\begin{tip}
+متن چاپی می‌گوید «گاز مسئله‌ی ۴-۷»، ولی گازی با $(P+b)v = RT$ و $u = aT + bv + u_0$ فقط در مسئله‌ی ۴-۲
+است و ۴-۷ درباره‌ی مس است. در صورت بالا ۴-۲ نوشته شد.
+\end{tip}
+
+\begin{keyidea}
+$h = u + Pv$ و در این گاز $(P + b)v = RT$، پس جمله‌ی $bv$ انرژی داخلی دقیقاً با $Pv$ ترکیب می‌شود.
+\end{keyidea}
+
+\band{الف} $h = aT + bv + u_0 + Pv = aT + (P + b)v + u_0 = \boxed{(a + R)T + u_0}$
+
+\band{ب} $c_P = \pd{h}{T}{P} = \boxed{a + R}$، که با مسئله‌ی ۴-۲ ($c_v = a$ و $c_P - c_v = R$) هم‌خوان است.
+
+\band{ج} چون $h$ فقط تابع $T$ است، $\pd{h}{P}{T} = 0$. معادله‌ی (۴-۱۶):
+\[ c_P\pd{T}{P}{s} = -\left[\pd{h}{P}{T} - v\right] = v = \frac{RT}{P + b}
+   \;\Longrightarrow\; \frac{dT}{T} = \frac{R}{c_P}\frac{dP}{P + b} \]
+\[ \Longrightarrow\;\boxed{T(P + b)^{-R/c_P} = \text{مقدار ثابت}} \]
+
+\band{د} $\pd{h}{v}{P} = c_P\pd{T}{v}{P} = c_P\dfrac{P + b}{R} = \boxed{\dfrac{c_PT}{v}}$
+
+\begin{finalanswer}
+(الف) $h = (a+R)T + \text{const}$ \quad (ب) $c_P = a + R$، که با کلید یکی است \quad
+(ج) $T(P+b)^{-R/c_P} = \text{const}$ \quad (د) $c_PT/v$.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-9}{مشتق‌های $h$ برحسب $P$ و $v$}
+\begin{statement}
+\khaste{هم‌ارز معادلات (۴-۱۸) و (۴-۱۹) کتاب برای $h(P, v)$.}
+\end{statement}
+
+\begin{keyidea}
+معادلات (۴-۱۸) و (۴-۱۹) از نوشتن $u(T,v)$ و تغییر متغیر به $(P,v)$ به دست آمدند. برای $h$ طبیعی است
+که از $h(T,P)$ شروع کنیم، که مشتق‌هایش $c_P$ و $\pd{h}{P}{T}$ هستند.
+\end{keyidea}
+
+از $dh = c_P\,dT + \pd{h}{P}{T}dP$ و $dT = \pd{T}{P}{v}dP + \pd{T}{v}{P}dv$:
+\[ dh = \left[c_P\pd{T}{P}{v} + \pd{h}{P}{T}\right]dP + c_P\pd{T}{v}{P}dv. \]
+پس
+\[ \boxed{\pd{h}{v}{P} = c_P\pd{T}{v}{P}},\qquad
+   \boxed{\pd{h}{P}{v} = c_P\pd{T}{P}{v} + \pd{h}{P}{T}} \]
+اولی شبیه (۴-۱۸) است (همان معادله‌ی (۴-۲۳) کتاب) و دومی شبیه (۴-۱۹).
+
+\begin{finalanswer}
+$\pd{h}{v}{P} = c_P\pd{T}{v}{P}$ و $\pd{h}{P}{v} = c_P\pd{T}{P}{v} + \pd{h}{P}{T}$.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-10}{اثبات معادلات (۴-۲۲) تا (۴-۲۵)}
+\begin{statement}
+\khaste{استخراج معادلات (۴-۲۲) تا (۴-۲۵) کتاب.}
+\end{statement}
+
+معادلات کتاب:
+\[ \text{(4-22)}\ \pd{u}{P}{v} = c_v\pd{T}{P}{v},\qquad \text{(4-23)}\ \pd{h}{v}{P} = c_P\pd{T}{v}{P}, \]
+\[ \text{(4-24)}\ \dbar q = c_P\pd{T}{v}{P}dv + c_v\pd{T}{P}{v}dP,\qquad
+   \text{(4-25)}\ c_v\pd{P}{v}{s} = c_P\pd{P}{v}{T}. \]
+
+\begin{keyidea}
+(۴-۲۲) و (۴-۲۳) قاعده‌ی زنجیره‌ای‌اند. برای (۴-۲۴)، $\dbar q$ را به صورت $A\,dv + B\,dP$ می‌نویسیم و
+$A$ و $B$ را از دو فرایند ساده (هم‌فشار و هم‌حجم) پیدا می‌کنیم. (۴-۲۵) حالت $\dbar q = 0$ است.
+\end{keyidea}
+
+\band{۴-۲۲} با $u(T,v)$ و $v$ ثابت: $\pd{u}{P}{v} = \pd{u}{T}{v}\pd{T}{P}{v} = c_v\pd{T}{P}{v}$.
+
+\band{۴-۲۳} با $h(T,P)$ و $P$ ثابت: $\pd{h}{v}{P} = \pd{h}{T}{P}\pd{T}{v}{P} = c_P\pd{T}{v}{P}$.
+
+\band{۴-۲۴} $\dbar q = du + P\,dv$ و $u = u(P,v)$، پس
+\[ \dbar q = \pd{u}{P}{v}dP + \left[\pd{u}{v}{P} + P\right]dv. \]
+ضریب $dP$ از (۴-۲۲) برابر $c_v\pd{T}{P}{v}$ است. در فشار ثابت $dh = du + P\,dv$، پس
+$\pd{u}{v}{P} + P = \pd{h}{v}{P}$، که از (۴-۲۳) برابر $c_P\pd{T}{v}{P}$ است. بنابراین
+\[ \dbar q = c_P\pd{T}{v}{P}dv + c_v\pd{T}{P}{v}dP. \]
+
+\band{۴-۲۵} در فرایند برگشت‌پذیر بی‌دررو $\dbar q = 0$:
+\[ \pd{P}{v}{s} = -\frac{c_P}{c_v}\,\frac{\pd{T}{v}{P}}{\pd{T}{P}{v}} = \frac{c_P}{c_v}\pd{P}{v}{T}, \]
+چون از رابطه‌ی چرخه‌ای $\pd{P}{v}{T} = -\pd{T}{v}{P}\big/\pd{T}{P}{v}$. پس $c_v\pd{P}{v}{s} = c_P\pd{P}{v}{T}$.
+
+\begin{finalanswer}
+هر چهار معادله ثابت شد. نتیجه‌ی مهم: شیب بی‌دررو در صفحه‌ی $P$–$v$، $\gamma = c_P/c_v$ برابر شیب هم‌دما است.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-11}{گرمای سه مسیر میان دو حالت گاز کامل}
+\begin{statement}
+\dade{گاز کامل با $c_v = 5R/2$؛ سه مسیر $acb$، $adb$، $ab$ از $a$ به $b$ (شکل ۴-۸ کتاب)؛\quad $P_2 = 2P_1$،\quad $v_2 = 2v_1$؛ یک کیلومول}
+\khaste{(الف) $Q$ هر مسیر برحسب $R$ و $T_1$؛ (ب) گرمای ویژه‌ی مولی در مسیر $ab$.}
+\end{statement}
+
+\begin{keyidea}
+دمای هر گوشه از $T = Pv/R$ به دست می‌آید. در هر پاره‌ی هم‌حجم $q = c_v\Delta T$ و در هر پاره‌ی هم‌فشار
+$q = c_P\Delta T$، با $c_P = 7R/2$. در مسیر $a$-$b$، $q = \Delta u + w$ و $w$ مساحت ذوزنقه‌ی زیر خط است.
+\end{keyidea}
+
+\[ T_a = T_1,\qquad T_c = \frac{P_2v_1}{R} = 2T_1,\qquad T_d = \frac{P_1v_2}{R} = 2T_1,\qquad T_b = T_2 = 4T_1 \]
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=8.5cm, height=7cm, axis lines=left,
+    xlabel={$v$}, ylabel={$P$}, xmin=0, xmax=2.9, ymin=0, ymax=2.8,
+    xtick={1,2}, xticklabels={$v_1$,$v_2$}, ytick={1,2}, yticklabels={$P_1$,$P_2$}]
+  \addplot[cG, dashed, domain=0.38:2.8, samples=60] {1/x};
+  \addplot[cG, dashed, domain=1.45:2.8, samples=60] {4/x};
+  \node[font=\footnotesize, cG] at (axis cs:2.7,0.5) {$T_1$};
+  \node[font=\footnotesize, cG] at (axis cs:2.7,1.65) {$T_2$};
+  \addplot[solaux] coordinates {(0,0) (1,1)};
+  \addplot[cA, line width=1.1pt, -{Stealth[length=2.4mm]}] coordinates {(1,1) (1,2) (2,2)};
+  \addplot[cB, line width=1.1pt, -{Stealth[length=2.4mm]}] coordinates {(1,1) (2,1) (2,2)};
+  \addplot[cC, line width=1.1pt, -{Stealth[length=2.4mm]}] coordinates {(1,1) (2,2)};
+  \node[soldot] at (axis cs:1,1) {}; \node[below right, font=\footnotesize] at (axis cs:1,1) {$a$};
+  \node[soldot] at (axis cs:2,2) {}; \node[above right, font=\footnotesize] at (axis cs:2,2) {$b$};
+  \node[soldot] at (axis cs:1,2) {}; \node[above left, font=\footnotesize] at (axis cs:1,2) {$c$};
+  \node[soldot] at (axis cs:2,1) {}; \node[below right, font=\footnotesize] at (axis cs:2,1) {$d$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{بازسازی شکل ۴-۸ کتاب با $P_2 = 2P_1$ و $v_2 = 2v_1$. آبی: $acb$، قرمز: $adb$، سبز: $ab$.}
+
+\band{الف}
+\[ q_{acb} = c_v(T_c - T_a) + c_P(T_b - T_c) = \tfrac52R(T_1) + \tfrac72R(2T_1) = \boxed{\tfrac{19}{2}RT_1} \]
+\[ q_{adb} = c_P(T_d - T_a) + c_v(T_b - T_d) = \tfrac72R(T_1) + \tfrac52R(2T_1) = \boxed{\tfrac{17}{2}RT_1} \]
+در مسیر $a$-$b$: $\Delta u = c_v(3T_1) = \tfrac{15}{2}RT_1$ و
+$w = \tfrac12(P_1 + P_2)(v_2 - v_1) = \tfrac32P_1v_1 = \tfrac32RT_1$، پس
+\[ q_{ab} = \tfrac{15}{2}RT_1 + \tfrac32RT_1 = \boxed{9RT_1} \]
+
+\band{ب} در مسیر $a$-$b$، $P = Av$. پس $Pv = Av^2 = RT$ و $P\,dv = \tfrac12R\,dT$. بنابراین
+$\dbar q = c_v\,dT + \tfrac12R\,dT$ و
+\[ c_{ab} = c_v + \frac R2 = \boxed{3R}, \]
+که با $q_{ab}/\Delta T = 9RT_1/3T_1$ هم یکی است.
+
+\begin{finalanswer}
+$q_{acb} = 19RT_1/2$، $q_{adb} = 17RT_1/2$، $q_{ab} = 9RT_1$ و $c_{ab} = 3R$. با کلید یکی است (پس از اصلاح
+جابه‌جایی برچسب‌ها).
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-12}{شیب‌های بی‌دررو در گاز وان دروالز}
+\begin{statement}
+\dade{گاز واندروالس با معادله‌ی انرژی مسئله‌ی ۴-۱}
+\khaste{اثبات $\pd{T}{v}{s} = \dfrac{\gamma}{v\kappa}\pd{T}{P}{s}$.}
+\end{statement}
+
+\begin{tip}
+\textbf{علامت صورت کتاب.} صورت چاپی علامت منفی ندارد، ولی رابطه‌ی درست
+$\pd{T}{v}{s} = -\dfrac{\gamma}{v\kappa}\pd{T}{P}{s}$ است. در هر ماده‌ی معمولی تراکم بی‌دررو دما را بالا می‌برد، پس
+$\pd{T}{v}{s}<0$ و $\pd{T}{P}{s}>0$. چون $\gamma$ و $v\kappa$ مثبت‌اند، دو طرف رابطه‌ی بدون منفی علامت مخالف دارند.
+وارسی صریح برای گاز وان دروالز در پایان حل آمده است.
+\end{tip}
+
+\begin{keyidea}
+قاعده‌ی زنجیره‌ای در آنتروپی ثابت، به همراه معادله‌ی (۴-۲۵):
+$\pd{P}{v}{s} = \gamma\pd{P}{v}{T} = -\gamma/(v\kappa)$. این رابطه برای هر ماده‌ای درست است و گاز
+وان دروالز فقط یک نمونه است.
+\end{keyidea}
+
+\[ \pd{T}{v}{s} = \pd{T}{P}{s}\pd{P}{v}{s} = \pd{T}{P}{s}\cdot\gamma\pd{P}{v}{T}
+   = \boxed{-\frac{\gamma}{v\kappa}\pd{T}{P}{s}} \]
+چون $\kappa = -\frac1v\pd{v}{P}{T}$.
+
+\textbf{وارسی برای گاز وان دروالز.} از (۴-۸) و مسئله‌ی ۴-۱:
+$\pd{T}{v}{s} = -\dfrac{1}{c_v}\left(\dfrac{a}{v^2} + P\right) = -\dfrac{RT}{c_v(v-b)}$، که منفی است.
+طرف راست هم با $\pd{T}{P}{s}>0$ منفی می‌شود. اگر از $(\partial T/\partial P)_s = Tv\beta/c_P$ (که در فصل‌های بعد با قانون دوم ثابت می‌شود) و $\gamma = c_P/c_v$ استفاده
+کنیم، طرف راست برابر $-T\beta/(c_v\kappa)$ است. برای گاز وان دروالز $\beta/\kappa = \pd{P}{T}{v} = R/(v-b)$، پس طرف راست
+همان $-RT/[c_v(v-b)]$ می‌شود و دو طرف دقیقاً یکی‌اند.
+
+\begin{finalanswer}
+$\pd{T}{v}{s} = -(\gamma/v\kappa)\pd{T}{P}{s}$ برای هر ماده، از جمله گاز وان دروالز. \textbf{صورت چاپی علامت منفی را ندارد} و
+بدون آن رابطه نادرست است. کلید جوابی ندارد.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-13}{ماده‌ی پارامغناطیس با قانون کوری}
+\begin{statement}
+\dade{ماده‌ی پارامغناطیسی با قانون کوری؛ $U = U(T)$}
+\khaste{اثبات (الف) $\dbar Q = C_M\,dT - \mathcal{H}\,dM$؛ (ب) $\dbar Q = C_{\mathcal H}\,dT - M\,d\mathcal{H}$؛ (ج) $C_{\mathcal H} - C_M = M\mathcal{H}/T$.}
+\end{statement}
+
+\begin{keyidea}
+کار مغناطیسی $\dbar W = -\mathcal{H}\,dM$ است، پس $\dbar Q = dU - \mathcal{H}\,dM$. قانون کوری
+$M = C_C\mathcal{H}/T$ است.
+\end{keyidea}
+
+\band{الف} چون $U = U(T)$، $dU = C_M\,dT$ و $\boxed{\dbar Q = C_M\,dT - \mathcal{H}\,dM}$.
+
+\band{ب} از قانون کوری
+$dM = \dfrac{C_C}{T}d\mathcal{H} - \dfrac{C_C\mathcal H}{T^2}dT = \dfrac{M}{\mathcal H}d\mathcal{H} - \dfrac MT dT$. پس
+\[ \dbar Q = C_M\,dT - M\,d\mathcal{H} + \frac{M\mathcal H}{T}dT = \left(C_M + \frac{M\mathcal H}{T}\right)dT - M\,d\mathcal{H}. \]
+در $\mathcal H$ ثابت، $\dbar Q = C_{\mathcal H}dT$، پس ضریب $dT$ همان $C_{\mathcal H}$ است و
+$\boxed{\dbar Q = C_{\mathcal H}\,dT - M\,d\mathcal{H}}$.
+
+\band{ج} از مقایسه‌ی دو عبارت: $\boxed{C_{\mathcal H} - C_M = M\mathcal{H}/T}$. این رابطه شبیه
+$c_P - c_v = R$ گاز کامل است.
+
+\begin{finalanswer}
+هر سه رابطه ثابت شد. کلید جوابی ندارد.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-14}{ظرفیت‌های گرمایی سیستم یک‌بعدی}
+\begin{statement}
+\dade{سیستم یک‌بعدی (سیم کشیده)؛\quad $H = U - \mathcal{F}L$}
+\khaste{اثبات (الف) $C_L = \pd{U}{T}{L}$؛ (ب) $C_{\mathcal F} = \pd{H}{T}{\mathcal F}$؛ (ج) $C_L\pd{\mathcal F}{L}{S} = C_{\mathcal F}\pd{\mathcal F}{L}{T}$.}
+\end{statement}
+
+\begin{keyidea}
+کار سیستم یک‌بعدی $\dbar W = -\mathcal{F}\,dL$ است، پس $\dbar Q = dU - \mathcal{F}\,dL$. بند (ج) همتای
+معادله‌ی (۴-۲۵) است، با $P\to-\mathcal F$ و $v\to L$.
+\end{keyidea}
+
+\band{الف} در $L$ ثابت $\dbar Q = dU$، پس $C_L = \pd{U}{T}{L}$.
+
+\band{ب} $dH = dU - \mathcal{F}\,dL - L\,d\mathcal{F}$، پس $\dbar Q = dH + L\,d\mathcal{F}$. در $\mathcal F$ ثابت
+$\dbar Q = dH$ و $C_{\mathcal F} = \pd{H}{T}{\mathcal F}$.
+
+\band{ج} $\dbar Q$ را برحسب $dL$ و $d\mathcal F$ می‌نویسیم: $\dbar Q = A\,dL + B\,d\mathcal{F}$. در $\mathcal F$
+ثابت $\dbar Q = C_{\mathcal F}dT = C_{\mathcal F}\pd{T}{L}{\mathcal F}dL$، پس $A = C_{\mathcal F}\pd{T}{L}{\mathcal F}$.
+به همین ترتیب در $L$ ثابت، $B = C_L\pd{T}{\mathcal F}{L}$. در فرایند برگشت‌پذیر بی‌دررو:
+\[ \pd{\mathcal F}{L}{S} = -\frac AB = -\frac{C_{\mathcal F}}{C_L}\,\frac{\pd{T}{L}{\mathcal F}}{\pd{T}{\mathcal F}{L}}
+   = \frac{C_{\mathcal F}}{C_L}\pd{\mathcal F}{L}{T} \]
+پس $\boxed{C_L\pd{\mathcal F}{L}{S} = C_{\mathcal F}\pd{\mathcal F}{L}{T}}$.
+
+\begin{finalanswer}
+هر سه رابطه ثابت شد. کلید جوابی ندارد.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-15}{دو مشتق صفر برای گاز کامل}
+\begin{statement}
+\khaste{برای گاز کامل: (الف) $\pd{u}{P}{T} = 0$؛ (ب) $\pd{T}{P}{u} = 0$.}
+\end{statement}
+
+\begin{keyidea}
+انرژی داخلی گاز کامل فقط تابع $T$ است (معادله‌ی (۴-۳۱) کتاب).
+\end{keyidea}
+
+\band{الف} $u = u(T)$، پس در $T$ ثابت، $u$ با $P$ تغییر نمی‌کند: $\pd{u}{P}{T} = 0$.
+
+\band{ب} از رابطه‌ی چرخه‌ای $\pd{T}{P}{u} = -\pd{u}{P}{T}\big/\pd{u}{T}{P} = -0/c_v = 0$، چون
+$c_v$ متناهی است. به زبان ساده: $u$ ثابت یعنی $T$ ثابت.
+
+\begin{finalanswer}
+هر دو مشتق صفرند، چون $u = u(T)$.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-16}{آزمایش ژول با گاز وان دروالز در دو ظرف}
+\begin{statement}
+\dade{دستگاه ژول (شکل ۴-۱ کتاب)، دو ظرف هم‌حجم $V$ با $n_A$ و $n_B$ کیلومول گاز واندروالس، هر دو در $T_1$}
+\khaste{$\Delta T$ پس از بازکردن شیر و رسیدن به تعادل.}
+\end{statement}
+
+\begin{keyidea}
+گاز با محیط گرما مبادله نمی‌کند و حجم کل ثابت است، پس $Q = W = 0$ و $U$ ثابت می‌ماند. برای $n$ کیلومول
+$U = n c_vT - an^2/V + \text{const}$.
+\end{keyidea}
+
+\begin{shakl}
+\begin{tikzpicture}
+  \fill[pattern=north east lines, pattern color=cG] (-0.3,-0.3) rectangle (7.3,3.0);
+  \fill[cA!5] (0,0) rectangle (7,3.0);
+  \draw[cG, line width=0.8pt] (-0.3,3.0) -- (-0.3,-0.3) -- (7.3,-0.3) -- (7.3,3.0);
+  \draw[cG, line width=0.8pt] (0,3.0) -- (0,0) -- (7,0) -- (7,3.0);
+  \draw[cA, dashed, line width=0.6pt] (0,2.6) -- (7,2.6);
+  \draw[line width=1pt] (3.2,1.25) -- (4.3,1.25);
+  \draw[line width=1pt] (3.2,1.35) -- (4.3,1.35);
+  \draw[solcurve, fill=cA!35] (2.4,1.3) circle (0.8);
+  \draw[solcurve, fill=cA!12] (5.1,1.3) circle (0.8);
+  \draw[cB, line width=1pt, fill=white] (3.75,1.3) circle (0.13);
+  \draw[cB, line width=1pt] (3.75,1.43) -- (3.75,1.85);
+  \node[font=\footnotesize, align=center] at (2.4,1.3) {$A$\\ $n_A$};
+  \node[font=\footnotesize, align=center] at (5.1,1.3) {$B$\\ $n_B$};
+  \draw[line width=0.8pt, fill=cB!30] (0.75,0.45) circle (0.16);
+  \draw[line width=0.8pt] (0.67,0.6) -- (0.67,3.4) arc (180:0:0.08) -- (0.83,0.6);
+  \foreach \yq in {1.0,1.3,1.6,1.9,2.2,2.5,2.8,3.1}{\draw[line width=0.5pt] (0.83,\yq) -- (0.98,\yq);}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{بازسازی شکل ۴-۱ کتاب (اساس آزمایش گی‌لوساک-ژول): دو ظرف که با یک لوله‌ی شیردار به هم وصل‌اند، درون
+حمام آب با دیواره‌ی عایق، و دماسنج در سمت چپ. در کتاب ظرف چپ تیره و ظرف راست $B$ است. در این مسئله در هر دو ظرف گاز هست.}
+
+حالت اولیه (دو ظرف جدا) و حالت پایانی ($n = n_A + n_B$ در حجم $2V$):
+\[ U_i = (n_A + n_B)c_vT_1 - \frac{a n_A^2}{V} - \frac{a n_B^2}{V},\qquad
+   U_f = (n_A + n_B)c_vT_2 - \frac{a(n_A + n_B)^2}{2V}. \]
+با $U_f = U_i$:
+\[ (n_A + n_B)c_v\Delta T = \frac{a}{2V}\left[(n_A + n_B)^2 - 2n_A^2 - 2n_B^2\right] = \frac{a}{2V}\left(2n_An_B - n_A^2 - n_B^2\right) \]
+\[ \boxed{\Delta T = \frac{a\,(2n_An_B - n_A^2 - n_B^2)}{2c_vV(n_A + n_B)} = -\frac{a\,(n_A - n_B)^2}{2c_vV(n_A + n_B)}} \]
+$\Delta T\le 0$ است. اگر $n_A = n_B$، چگالی گاز در دو طرف از اول یکسان است و دما تغییر نمی‌کند. در غیر این
+صورت گاز سرد می‌شود.
+
+\begin{finalanswer}
+$\Delta T = -a(n_A - n_B)^2/[2c_vV(n_A + n_B)]$. با کلید یکی است.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-17}{آنتالپی گاز کامل و سطح $h$–$P$–$T$}
+\begin{statement}
+\khaste{برای گاز کامل: (الف) $h - h_0 = c_P(T - T_0)$؛ (ب) سطح $h$--$P$--$T$.}
+\end{statement}
+
+\begin{keyidea}
+برای گاز کامل $h = u + Pv = u(T) + RT$، پس $h$ هم فقط تابع $T$ است.
+\end{keyidea}
+
+\band{الف} $\pd{h}{P}{T} = 0$ و $dh = c_P\,dT$. با $c_P$ ثابت:
+$\boxed{h - h_0 = c_P(T - T_0)}$ (معادله‌ی (۴-۳۶) کتاب).
+
+\band{ب} سطح صفحه‌ای است که در جهت $P$ افقی است. هم‌دماها خط‌هایی موازی محور $P$ هستند و هم‌فشارها
+خط‌هایی یکسان با شیب $c_P$.
+
+\begin{shakl}
+\begin{tikzpicture}[x={(1.2cm,0cm)}, y={(0.65cm,0.5cm)}, z={(0cm,0.8cm)}]
+  \draw[->, cG] (0,0,0) -- (3.5,0,0) node[right] {$T$};
+  \draw[->, cG] (0,0,0) -- (0,3.4,0) node[above right] {$P$};
+  \draw[->, cG] (0,0,0) -- (0,0,3.6) node[above] {$h$};
+  \fill[cA!10] (0.3,0.3,0.3) -- (3,0.3,3) -- (3,3,3) -- (0.3,3,0.3) -- cycle;
+  \foreach \pq in {0.3,1.2,2.1,3.0}{\draw[cB, line width=0.7pt] (0.3,{\pq},0.3) -- (3,{\pq},3);}
+  \foreach \tq in {0.3,1.2,2.1,3.0}{\draw[solcurve] ({\tq},0.3,{\tq}) -- ({\tq},3,{\tq});}
+  \node[cB, font=\footnotesize] at (3.5,1.2,3.1) {$P=\text{const}$};
+  \node[cA, font=\footnotesize] at (1.2,3.6,1.4) {$T=\text{const}$};
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{سطح $h$–$P$–$T$ گاز کامل: صفحه‌ای که با $P$ تغییر نمی‌کند. آبی: هم‌دماها. قرمز: هم‌فشارها با شیب $c_P$.}
+
+\begin{finalanswer}
+(الف) $h - h_0 = c_P(T - T_0)$ \quad (ب) یک صفحه با هم‌دماهای افقی.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-18}{ضرایب ژول و ژول-تامسون گاز وان دروالز}
+\begin{statement}
+\dade{گاز واندروالس با معادله‌ی انرژی مسئله‌ی ۴-۱}
+\khaste{(الف) ضریب ژول $\eta$؛ (ب) $h(v, T)$؛ (ج) ضریب ژول-تامسون $\mu$؛ (د) حد $a = b = 0$ (کمک: مسئله‌ی ۲-۲۲).}
+\end{statement}
+
+\begin{tip}
+در کلید علامت‌ها افتاده یا وارونه‌اند. (الف) کلید $a/(c_vv^2)$ داده، ولی $\eta = -a/(c_vv^2)$ است: در انبساط آزاد
+گاز وان دروالز سرد می‌شود. (ب) کلید جمله‌ی آخر را $-RTv/(v-b)$ داده، که باید $+RTv/(v-b)$ باشد. (ج) کسر
+کلید در md به‌هم‌ریخته است، ولی صورت و مخرجش با جواب زیر یکی‌اند.
+\end{tip}
+
+\begin{keyidea}
+$\eta = \pd{T}{v}{u} = -\pd{u}{v}{T}/c_v$ و $\mu = \pd{T}{P}{h} = -\pd{h}{P}{T}/c_P$. برای (ج)،
+$\pd{h}{P}{T} = \pd{h}{v}{T}\pd{v}{P}{T} = -v\kappa\pd{h}{v}{T}$، که در آن $\kappa$ گاز وان دروالز از مسئله‌ی ۲-۲۲ است:
+$\kappa = \dfrac{v^2(v-b)^2}{RTv^3 - 2a(v-b)^2}$.
+\end{keyidea}
+
+\band{الف} $\pd{u}{v}{T} = a/v^2$، پس $\boxed{\eta = -\dfrac{a}{c_vv^2}}$.
+
+\band{ب} با $Pv = \dfrac{RTv}{v-b} - \dfrac av$:
+\[ \boxed{h = u + Pv = c_vT + \frac{RTv}{v-b} - \frac{2a}{v} + \text{const}} \]
+
+\band{ج} از (ب):
+\[ \pd{h}{v}{T} = \frac{2a}{v^2} - \frac{RTb}{(v-b)^2} = \frac{2a(v-b)^2 - RTbv^2}{v^2(v-b)^2}. \]
+پس
+\[ \mu = \frac{v\kappa}{c_P}\pd{h}{v}{T}
+   = \frac{1}{c_P}\cdot\frac{v^3(v-b)^2}{RTv^3 - 2a(v-b)^2}\cdot\frac{2a(v-b)^2 - RTbv^2}{v^2(v-b)^2} \]
+\[ \boxed{\mu = \frac{2av(v-b)^2 - RTbv^3}{c_P\left[RTv^3 - 2a(v-b)^2\right]}} \]
+در چگالی کم ($v\gg b$) این عبارت به $\mu\approx(2a/RT - b)/c_P$ می‌رسد. پس در دماهای پایین $\mu>0$ است
+(سرمایش در اختناق) و در دماهای بالا $\mu<0$. $c_P$ همان عبارت مسئله‌ی ۴-۱ است.
+
+\band{د} با $a = b = 0$: $\eta = 0$، $h = c_vT + RT = c_PT + \text{const}$ و $\mu = 0$، یعنی رفتار گاز کامل.
+
+\begin{finalanswer}
+(الف) $\eta = -a/(c_vv^2)$ \quad (ب) $h = c_vT + RTv/(v-b) - 2a/v + \text{const}$ \quad
+(ج) $\mu = [2av(v-b)^2 - RTbv^3]/\{c_P[RTv^3 - 2a(v-b)^2]\}$ \quad (د) هر سه به گاز کامل می‌رسند.
+در (الف) و (ب) علامت کلید نادرست است.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-19}{رابطه‌های $h$ با $\mu$، $\beta$ و $\kappa$}
+\begin{statement}
+\khaste{اثبات (الف) $\pd{h}{P}{T} = -\mu c_P$؛ (ب) $\pd{h}{T}{v} = c_P\left[1 - \dfrac{\beta\mu}{\kappa}\right]$؛
+(ج) $\pd{T}{v}{h} = \dfrac{\mu}{v\kappa - \mu v\beta}$؛ (د) $\pd{h}{v}{T} = \dfrac{\mu c_P}{v\kappa}$.}
+\end{statement}
+
+\begin{tip}
+\textbf{علامت صورت کتاب.} صورت چاپی بند (ج) علامت منفی ندارد، ولی محاسبه‌ی زیر علامت منفی می‌دهد:
+$\pd{T}{v}{h} = -\mu/(v\kappa - \mu v\beta)$. وارسی فیزیکی: در اختناق گازی با $\mu>0$ و در $\beta\mu\ll\kappa$، فشار
+پایین می‌آید، حجم زیاد می‌شود و دما پایین می‌آید. پس $\pd{T}{v}{h}<0$، در حالی که عبارت بدون منفی مثبت است.
+\end{tip}
+
+\begin{keyidea}
+همه‌چیز از $dh = c_P\,dT + \pd{h}{P}{T}dP$، تعریف $\mu = \pd{T}{P}{h}$،
+$\pd{P}{T}{v} = \beta/\kappa$ و $\pd{P}{v}{T} = -1/(v\kappa)$ درمی‌آید.
+\end{keyidea}
+
+\band{الف} همان مسئله‌ی ۴-۵ با $\mu\equiv\pd{T}{P}{h}$: $\pd{h}{P}{T} = -c_P\mu$.
+
+\band{ب} $\pd{h}{T}{v} = c_P + \pd{h}{P}{T}\pd{P}{T}{v} = c_P - \mu c_P\dfrac{\beta}{\kappa} = c_P\left[1 - \dfrac{\beta\mu}{\kappa}\right]$.
+
+\band{د} (قبل از ج) $\pd{h}{v}{T} = \pd{h}{P}{T}\pd{P}{v}{T} = (-\mu c_P)\left(-\dfrac{1}{v\kappa}\right) = \dfrac{\mu c_P}{v\kappa}$.
+
+\band{ج} در $h$ ثابت $dT = \mu\,dP$ و $dv = v\beta\,dT - v\kappa\,dP = v(\beta\mu - \kappa)\,dP$. پس
+\[ \pd{T}{v}{h} = \frac{\mu}{v(\beta\mu - \kappa)} = \boxed{-\frac{\mu}{v\kappa - \mu v\beta}}, \]
+که با $-\pd{h}{v}{T}\big/\pd{h}{T}{v}$ از (ب) و (د) هم یکی است.
+
+\begin{finalanswer}
+(الف)، (ب) و (د) ثابت شدند. در (ج) نتیجه‌ی درست $-\mu/(v\kappa - \mu v\beta)$ است و صورت چاپی علامت منفی را ندارد. کلید جوابی ندارد.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-20}{رابطه‌های بی‌درروی گاز کامل}
+\begin{statement}
+\khaste{برای بی‌درروی برگشت‌پذیر گاز کامل: (الف) $TP^{(1-\gamma)/\gamma} = \text{const}$؛ (ب) $Tv^{\gamma-1} = \text{const}$.}
+\end{statement}
+
+\begin{keyidea}
+از معادله‌ی (۴-۱۶) برای (الف) و (۴-۸) برای (ب) استفاده می‌کنیم، با $\pd{h}{P}{T} = \pd{u}{v}{T} = 0$ و
+$R/c_v = \gamma - 1$، $R/c_P = (\gamma-1)/\gamma$.
+\end{keyidea}
+
+\band{الف} $c_P\pd{T}{P}{s} = v = RT/P$، پس
+$\dfrac{dT}{T} = \dfrac{\gamma-1}{\gamma}\dfrac{dP}{P}$ و $\boxed{TP^{(1-\gamma)/\gamma} = \text{const}}$.
+
+\band{ب} $c_v\pd{T}{v}{s} = -P = -RT/v$، پس $\dfrac{dT}{T} = -(\gamma-1)\dfrac{dv}{v}$ و
+$\boxed{Tv^{\gamma-1} = \text{const}}$.
+
+\begin{finalanswer}
+(الف) $TP^{(1-\gamma)/\gamma} = \text{const}$ \quad (ب) $Tv^{\gamma-1} = \text{const}$. کلید جوابی ندارد.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-21}{استوانه‌ی عایق با پیستون و گرمکن}
+\begin{statement}
+\dade{استوانه‌ی عایق با پیستون عایق بی‌اصطکاک (شکل ۴-۹ کتاب)؛ در هر طرف $n$ کیلومول گاز کامل با $(P_0, V_0, T_0)$؛\quad
+$\gamma = 1.5$،\quad $c_v$ ثابت؛ گرمایش آرام سمت چپ تا $P_{\text{راست}} = 27P_0/8$}
+\khaste{برحسب $n$، $c_v$، $T_0$: (الف) کار روی گاز راست؛ (ب) $T$ نهایی راست؛ (ج) $T$ نهایی چپ؛ (د) گرمای داده‌شده به چپ.}
+\end{statement}
+
+\begin{keyidea}
+گاز سمت راست فرایند برگشت‌پذیر بی‌دررو دارد: $PV^\gamma = \text{const}$. فشار دو طرف همیشه برابر است و
+حجم کل $2V_0$ ثابت می‌ماند. کار روی گاز راست برابر افزایش انرژی داخلی آن است.
+\end{keyidea}
+
+\begin{shakl}
+\begin{tikzpicture}
+  \fill[pattern=north east lines, pattern color=cG] (0,0) rectangle (8,2.6);
+  \fill[white] (0.25,0.25) rectangle (7.75,2.35);
+  \fill[pattern=north east lines, pattern color=cG] (3.85,0.25) rectangle (4.15,2.35);
+  \draw[cG, line width=0.8pt] (0,0) rectangle (8,2.6);
+  \draw[cG, line width=0.8pt] (0.25,0.25) rectangle (7.75,2.35);
+  \draw[cG, line width=0.8pt] (3.85,0.25) rectangle (4.15,2.35);
+  \draw[cB, line width=0.9pt] (1.0,3.1) -- (1.0,0.7) -- (1.8,0.7) -- (1.8,0.8);
+  \draw[cB, line width=0.9pt, decorate, decoration={zigzag, segment length=4pt, amplitude=2.5pt}] (1.8,0.8) -- (1.8,1.6);
+  \draw[cB, line width=0.9pt] (1.8,1.6) -- (1.8,3.1);
+  \node[font=\footnotesize] at (2.85,1.55) {$P_0,\ V_0$};
+  \node[font=\footnotesize] at (2.85,1.05) {$T_0$};
+  \node[font=\footnotesize] at (5.95,1.55) {$P_0,\ V_0$};
+  \node[font=\footnotesize] at (5.95,1.05) {$T_0$};
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{بازسازی شکل ۴-۹ کتاب: دیواره‌ها و پیستون عایق (هاشورخورده)، و گرمکن الکتریکی در سمت چپ که سیم‌هایش از
+دیواره‌ی بالا بیرون می‌آیند. حالت اولیه در دو طرف یکسان است.}
+
+\band{ب} (اول بند ب) از $TP^{(1-\gamma)/\gamma} = \text{const}$ و $(\gamma-1)/\gamma = 1/3$:
+\[ T_R = T_0\left(\frac{27}{8}\right)^{1/3} = \boxed{\tfrac32T_0},\qquad
+   V_R = V_0\left(\frac{8}{27}\right)^{1/\gamma} = V_0\left(\frac{8}{27}\right)^{2/3} = \tfrac49V_0. \]
+
+\band{الف} $W_{\text{روی راست}} = \Delta U_R = nc_v(T_R - T_0) = \boxed{\tfrac12nc_vT_0}$.
+
+\band{ج} $V_L = 2V_0 - \tfrac49V_0 = \tfrac{14}{9}V_0$ و $P_L = \tfrac{27}{8}P_0$، پس
+\[ T_L = T_0\frac{P_LV_L}{P_0V_0} = T_0\cdot\frac{27}{8}\cdot\frac{14}{9} = \boxed{5.25\,T_0} \]
+
+\band{د} گاز چپ همان کار را روی گاز راست انجام می‌دهد:
+\[ Q_L = \Delta U_L + W_L = nc_v(5.25 - 1)T_0 + \tfrac12nc_vT_0 = \boxed{4.75\,nc_vT_0} \]
+
+\begin{finalanswer}
+(الف) $nc_vT_0/2$ \quad (ب) $3T_0/2$ \quad (ج) $5.25T_0$ \quad (د) $4.75\,nc_vT_0$. همه با کلید یکی‌اند.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-22}{دمای پایان تراکم در موتور دیزل}
+\begin{statement}
+\dade{هوا،\quad $P_0 = 1\unit{atm}$، دمای اتاق؛\quad $V_f = V_0/15$؛ بی‌درروی برگشت‌پذیر؛\quad $\gamma = 1.4$}
+\khaste{دمای نهایی.}
+\end{statement}
+
+\begin{keyidea}
+$Tv^{\gamma-1} = \text{const}$، معادله‌ی (۴-۴۰).
+\end{keyidea}
+
+\[ T_2 = T_1\left(\frac{v_1}{v_2}\right)^{\gamma-1} = 300\,(15)^{0.4} = 300\,(2.954)\approx\boxed{886\unit{K}} \]
+فشار نهایی هم $P_2 = 15^{1.4}\unit{atm}\approx44\unit{atm}$ است. این دما بالاتر از دمای خوداشتعالی سوخت است و
+به همین دلیل موتور دیزل شمع لازم ندارد.
+
+\begin{finalanswer}
+$T_2\approx886\unit{K}$. کلید $885\unit{K}$ داده، که با کلید یکی است.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-23}{مقایسه‌ی کار تراکم هم‌دما و بی‌دررو}
+\begin{statement}
+\dade{گاز کامل؛ برای مثال عددی: $P_0 = 10^5\unit{N\,m^{-2}}$،\quad $v_0 = 0.5\unit{m^3\,kilomole^{-1}}$،\quad $\gamma = 5/3$؛ دو برابر شدن متغیر مربوط}
+\khaste{مقایسه‌ی کار تراکم هم‌دما و بی‌دررو: (الف) با $\Delta P$ یکسان؛ (ب) با $\Delta V$ یکسان؛ (ج) رسم در $P$--$v$ و توضیح فیزیکی.}
+\end{statement}
+
+\begin{tip}
+با داده‌های چاپی $P_1v_1 = (10^5)(0.5) = 5\times10^4\unit{J\,kilomole^{-1}}$ است. همه‌ی کارهای کلید ($-3.46$، $-2.5$ و
+$-4.43\times10^5$) ضریب $10$ بزرگ‌ترند، یعنی کلید با $P_1v_1 = 5\times10^5$ حساب کرده است. این داده‌ها دمای
+$P_1v_1/R\approx6\unit{K}$ را می‌دهند که برای گاز واقعی غیرفیزیکی است. ولی مقایسه‌ی دو کار فقط به $P_1v_1$ و $\gamma$
+بستگی دارد و نتیجه عوض نمی‌شود.
+\end{tip}
+
+\begin{keyidea}
+کار هم‌دما $w_T = P_1v_1\ln(v_2/v_1)$ و کار بی‌دررو $w_S = (P_2v_2 - P_1v_1)/(1-\gamma)$ است. در بند (الف)
+فشار دو برابر می‌شود و در بند (ب) حجم نصف.
+\end{keyidea}
+
+\band{الف} $P_2 = 2P_1$. هم‌دما: $v_2 = v_1/2$ و
+\[ w_T = -P_1v_1\ln2 = -(5\times10^4)(0.693) = \boxed{-3.47\times10^4\unit{J\,kilomole^{-1}}} \]
+بی‌دررو: $v_2 = v_1\,2^{-1/\gamma} = 0.660\,v_1$ و
+\[ w_S = \frac{P_1v_1\left(2\cdot2^{-0.6} - 1\right)}{1 - \tfrac53} = -\tfrac32(5\times10^4)(0.3195) = \boxed{-2.40\times10^4\unit{J\,kilomole^{-1}}} \]
+$|w_T| > |w_S|$.
+
+\band{ب} $v_2 = v_1/2$. هم‌دما: باز $w_T = \boxed{-3.47\times10^4\unit{J\,kilomole^{-1}}}$. بی‌دررو: $P_2 = 2^{5/3}P_1 = 3.17P_1$ و
+\[ w_S = \frac{P_1v_1\left(2^{2/3} - 1\right)}{1 - \tfrac53} = -\tfrac32(5\times10^4)(0.5874) = \boxed{-4.41\times10^4\unit{J\,kilomole^{-1}}} \]
+$|w_T| < |w_S|$.
+
+\band{ج}
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=9cm, height=7cm, axis lines=left,
+    xlabel={$v/v_1$}, ylabel={$P/P_1$}, xmin=0.4, xmax=1.1, ymin=0.8, ymax=3.4,
+    xtick={0.5,0.66,1}, xticklabels={$0.5$,$0.66$,$1$}, ytick={1,2,3.17}, yticklabels={$1$,$2$,$3.17$}]
+  \addplot[solcurve, domain=0.5:1, samples=60] {1/x};
+  \addplot[cB, line width=1.1pt, domain=0.5:1, samples=60] {x^(-5/3)};
+  \addplot[solaux] coordinates {(0.4,2) (1.1,2)};
+  \addplot[solaux] coordinates {(0.5,0.8) (0.5,3.4)};
+  \node[soldot] at (axis cs:1,1) {};
+  \node[soldot] at (axis cs:0.5,2) {};
+  \node[soldot] at (axis cs:0.66,2) {};
+  \node[soldot] at (axis cs:0.5,3.17) {};
+  \node[font=\footnotesize, cA] at (axis cs:0.8,1.12) {isothermal};
+  \node[font=\footnotesize, cB, above right] at (axis cs:0.7,1.95) {adiabatic};
+  \node[font=\footnotesize, cG, right] at (axis cs:0.5,2.8) {(b) $v_2 = v_1/2$};
+  \node[font=\footnotesize, cG, above] at (axis cs:0.9,2) {(a) $P_2 = 2P_1$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{تراکم هم‌دما (آبی) و بی‌دررو (قرمز) از حالت $(1,1)$. کار تراکم مساحت زیر هر منحنی تا خط‌چین مربوط است.}
+
+در تراکم بی‌دررو دمای گاز بالا می‌رود، پس منحنی بی‌دررو تندتر از هم‌دما است. (الف) برای رسیدن به یک فشار
+معین، گاز بی‌دررو حجم کمتری را جاروب می‌کند ($0.66v_1$ به جای $0.5v_1$)، پس مساحت زیر منحنی‌اش کوچک‌تر است.
+(ب) برای یک تغییر حجم معین، فشار گاز بی‌دررو در تمام مسیر بیشتر است، پس کار بیشتری لازم دارد.
+
+\begin{finalanswer}
+(الف) $w_T = -3.47\times10^4$ و $w_S = -2.40\times10^4\unit{J\,kilomole^{-1}}$ \quad (ب) $w_T = -3.47\times10^4$ و
+$w_S = -4.41\times10^4\unit{J\,kilomole^{-1}}$.
+\textbf{اختلاف با کلید:} همه‌ی عددهای کلید ($-3.46$، $-2.5$ و $-4.43\times10^5$) ضریب $10$ بزرگ‌ترند. جدا از این ضریب، (الف)
+بی‌درروی کلید ($-2.5$) با $\gamma = 5/3$ نمی‌خواند، چون $\gamma = 5/3$ عدد $-2.40$ و $\gamma = 1.4$ عدد $-2.74$ می‌دهد. احتمالاً
+«$2.4$» در کلید بد خوانده شده است.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-24}{سه انبساط از $8\unit{atm}$ تا $1\unit{atm}$}
+\begin{statement}
+\dade{گاز کامل با $c_v = \tfrac32R$؛\quad $P_0 = 8\unit{atm}$،\quad $T_0 = 400\unit{K}$،\quad $V_0 = 4\unit{m^3}$؛\quad $P_f = 1\unit{atm}$}
+\khaste{$V_f$، $T_f$، $W$، $Q$، $\Delta U$ برای (الف) هم‌دمای برگشت‌پذیر؛ (ب) بی‌درروی برگشت‌پذیر؛ (ج) انبساط آزاد در خلأ.}
+\end{statement}
+
+\begin{keyidea}
+$P_iV_i = nRT_i = (8)(1.013\times10^5)(4) = 3.24\times10^6\unit{J}$. در هم‌دما $\Delta U = 0$، در بی‌دررو $Q = 0$ و
+در انبساط آزاد $W = Q = \Delta U = 0$.
+\end{keyidea}
+
+\band{الف} $V_f = 8V_i = 32\unit{m^3}$ و $T_f = 400\unit{K}$.
+$W = Q = P_iV_i\ln8 = (3.24\times10^6)(2.079) = \boxed{6.74\times10^6\unit{J}}$ و $\Delta U = 0$.
+
+\band{ب} $V_f = V_i\,8^{1/\gamma} = 4(8)^{0.6} = 13.9\unit{m^3}$ و $T_f = 400(8)^{-0.4} = 174\unit{K}$.
+\[ W = \frac{P_iV_i - P_fV_f}{\gamma - 1} = \tfrac32\left[3.24\times10^6 - (1.013\times10^5)(13.93)\right] = \boxed{2.75\times10^6\unit{J}} \]
+$Q = 0$ و $\Delta U = -W = -2.75\times10^6\unit{J}$.
+
+\band{ج} گاز کامل در انبساط آزاد: $W = 0$، $Q = 0$، $\Delta U = 0$، پس $T_f = 400\unit{K}$ و $V_f = 32\unit{m^3}$.
+
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+فرایند & $V_f$ (m$^3$) & $T_f$ (K) & $W$ (J) & $Q$ (J) & $\Delta U$ (J) \\
+\midrule
+الف (هم‌دما) & $32$ & $400$ & $6.74\times10^6$ & $6.74\times10^6$ & $0$ \\
+ب (بی‌دررو) & $13.9$ & $174$ & $2.75\times10^6$ & $0$ & $-2.75\times10^6$ \\
+ج (خلأ) & $32$ & $400$ & $0$ & $0$ & $0$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=9cm, height=6.5cm, axis lines=left,
+    xlabel={$V$ (m$^3$)}, ylabel={$P$ (atm)}, xmin=0, xmax=35, ymin=0, ymax=9]
+  \addplot[solcurve, domain=4:32, samples=80] {32/x};
+  \addplot[cB, line width=1.1pt, domain=4:13.93, samples=60] {8*(4/x)^(5/3)};
+  \addplot[cC, densely dotted, line width=1pt] coordinates {(4,8) (32,1)};
+  \node[soldot] at (axis cs:4,8) {};
+  \node[soldot] at (axis cs:32,1) {};
+  \node[soldot] at (axis cs:13.93,1) {};
+  \node[font=\footnotesize, cA] at (axis cs:24,2.0) {(a)};
+  \node[font=\footnotesize, cB] at (axis cs:9.5,1.9) {(b)};
+  \node[font=\footnotesize, cC] at (axis cs:20,5.6) {(c) not a path};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{آبی: هم‌دمای $400\unit{K}$. قرمز: بی‌دررو تا $174\unit{K}$. سبز نقطه‌چین: انبساط آزاد، که مسیر تعادلی ندارد و فقط
+دو حالت ابتدا و انتها را به هم وصل می‌کند.}
+
+\begin{finalanswer}
+جدول بالا. با کلید یکی است. کلید در (الف) $6.73$ و در (ب) $2.74\times10^6$ داده است. این اختلاف در رقم سوم (اینجا و در مسئله‌ی
+بعد) فقط از گرد کردن ثابت‌هاست: اینجا $R = 8.314\times10^3$ و $1\unit{atm} = 1.013\times10^5\unit{N\,m^{-2}}$ به کار رفته است. سرستون $V_e$ در کلید همان $V_f$ است.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-25}{چرخه‌ی چهار فرایندی یک کیلومول گاز کامل}
+\begin{statement}
+\dade{یک کیلومول گاز کامل،\quad $c_v = \tfrac32R$؛ چرخه: هم‌دما و سپس هم‌فشار از $(1\unit{atm}, 273\unit{K})$ تا $(0.5\unit{atm}, 546\unit{K})$؛ بازگشت با هم‌حجم و سپس بی‌دررو (همه برگشت‌پذیر)}
+\khaste{(الف) رسم در $P$--$V$؛ (ب) جدول $\Delta T$، $\Delta V$، $\Delta P$، $W$، $Q$، $\Delta U$، $\Delta H$ برای هر مرحله و کل چرخه؛ (ج) رسم در $V$--$T$ و $U$--$V$.}
+\end{statement}
+
+\begin{tip}
+در کتاب چاپی فشار پایانی «$P = 0$» آمده است. این ممکن نیست: انبساط هم‌دما تا $P = 0$ حجم بی‌نهایت می‌خواهد، و
+هم‌فشار $P = 0$ هم دما را به $546\unit{K}$ نمی‌رساند. هر دو جدول کلید $\Delta P = -0.5\unit{atm}$ را برای فرایند اول
+دارند، پس فشار پایانی $0.5\unit{atm}$ است. همچنین در md فرایند اول «هم‌فشار بی‌دررو» آمده، ولی کلید $\Delta T = 0$ داده
+است، یعنی هم‌دما. «یک مول» هم با $\Delta V = 22.4\unit{m^3}$ کلید فقط برای یک \emph{کیلومول} جور است.
+\textbf{بند (ب) بازسازی‌شده است.} کتاب چاپی از (الف) مستقیم به (ج) می‌رود و از بند (ب) فقط جمله‌ی «آرایش جدولی
+نتایج مفید خواهد بود» مانده است. این جمله و دو جدول کلید نشان می‌دهند که بند (ب) جدول همین هفت کمیت را می‌خواهد.
+\end{tip}
+
+\begin{keyidea}
+چهار حالت را از معادله‌ی حالت پیدا می‌کنیم. حالت ۴ هم روی هم‌حجمِ گذرنده از ۳ است و هم روی بی‌درروی
+گذرنده از ۱: $T_4 = T_1(V_1/V_4)^{\gamma-1}$. سپس $\Delta U = c_v\Delta T$، $\Delta H = c_P\Delta T$ و $W$ هر
+پاره از رابطه‌ی خودش.
+\end{keyidea}
+
+\band{ب} (اول بند ب، چون نمودارها به حالت‌ها نیاز دارند.)
+\[ V_1 = \frac{RT_1}{P_1} = 22.4\unit{m^3},\quad V_2 = 44.8\unit{m^3},\quad V_3 = V_4 = 89.6\unit{m^3} \]
+\[ T_4 = 273\left(\tfrac14\right)^{2/3} = 108.3\unit{K},\qquad P_4 = 0.5\cdot\frac{108.3}{546} = 0.0992\unit{atm} \]
+با $RT_1 = (8.314\times10^3)(273) = 2.270\times10^6\unit{J}$:
+\begin{itemize}
+\item $1\to2$ (هم‌دما): $W = Q = RT_1\ln2 = 1.57\times10^6\unit{J}$.
+\item $2\to3$ (هم‌فشار): $W = R\Delta T = 2.27\times10^6$، $\Delta U = \tfrac32R\Delta T = 3.40\times10^6$،
+$Q = \Delta H = \tfrac52R\Delta T = 5.67\times10^6\unit{J}$.
+\item $3\to4$ (هم‌حجم): $\Delta T = -437.7\unit{K}$، $W = 0$، $Q = \Delta U = -5.46\times10^6$،
+$\Delta H = -9.10\times10^6\unit{J}$.
+\item $4\to1$ (بی‌دررو): $\Delta T = 164.7\unit{K}$، $Q = 0$، $\Delta U = 2.05\times10^6$، $W = -2.05\times10^6$،
+$\Delta H = 3.42\times10^6\unit{J}$.
+\end{itemize}
+
+\begin{center}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccccc}
+\toprule
+فرایند & $\Delta T$ (K) & $\Delta V$ (m$^3$) & $\Delta P$ (atm) & $W$ (J) & $Q$ (J) & $\Delta U$ (J) & $\Delta H$ (J) \\
+\midrule
+$T = \text{const}$ & $0$ & $22.4$ & $-0.5$ & $1.57\times10^6$ & $1.57\times10^6$ & $0$ & $0$ \\
+$P = \text{const}$ & $273$ & $44.8$ & $0$ & $2.27\times10^6$ & $5.67\times10^6$ & $3.40\times10^6$ & $5.67\times10^6$ \\
+$V = \text{const}$ & $-438$ & $0$ & $-0.401$ & $0$ & $-5.46\times10^6$ & $-5.46\times10^6$ & $-9.10\times10^6$ \\
+$Q = 0$ & $165$ & $-67.2$ & $0.901$ & $-2.05\times10^6$ & $0$ & $2.05\times10^6$ & $3.42\times10^6$ \\
+\midrule
+چرخه & $0$ & $0$ & $0$ & $1.79\times10^6$ & $1.79\times10^6$ & $0$ & $0$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+کار خالص چرخه مثبت است: $W = Q = 1.79\times10^6\unit{J}$، و $\Delta U = \Delta H = 0$، چنان که برای هر چرخه باید باشد.
+
+\band{الف}
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=8.6cm, height=6.4cm, axis lines=left,
+    xlabel={$V$ (m$^3$)}, ylabel={$P$ (atm)}, xmin=0, xmax=100, ymin=0, ymax=1.15]
+  \addplot[solcurve, domain=22.4:44.8, samples=50,
+    postaction={decorate, decoration={markings, mark=at position 0.5 with {\arrow{Stealth[length=2.4mm]}}}}] {22.4/x};
+  \addplot[solcurve, -{Stealth[length=2.4mm]}] coordinates {(44.8,0.5) (89.6,0.5)};
+  \addplot[solcurve, -{Stealth[length=2.4mm]}] coordinates {(89.6,0.5) (89.6,0.0992)};
+  \addplot[cB, line width=1.1pt, domain=22.4:89.6, samples=80,
+    postaction={decorate, decoration={markings, mark=at position 0.5 with {\arrowreversed{Stealth[length=2.4mm]}}}}] {(22.4/x)^(5/3)};
+  \node[soldot] at (axis cs:22.4,1) {};      \node[above right, font=\footnotesize] at (axis cs:22.4,1) {1};
+  \node[soldot] at (axis cs:44.8,0.5) {};    \node[above, font=\footnotesize] at (axis cs:44.8,0.5) {2};
+  \node[soldot] at (axis cs:89.6,0.5) {};    \node[above, font=\footnotesize] at (axis cs:89.6,0.5) {3};
+  \node[soldot] at (axis cs:89.6,0.0992) {}; \node[above right, font=\footnotesize] at (axis cs:89.6,0.0992) {4};
+  \node[font=\footnotesize, cB] at (axis cs:45,0.2) {$Q=0$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{چرخه در صفحه‌ی $P$–$V$. جهت ساعتگرد است، پس کار خالص مثبت است.}
+
+\band{ج}
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=7.4cm, height=6.2cm, axis lines=left,
+    xlabel={$T$ (K)}, ylabel={$V$ (m$^3$)}, xmin=0, xmax=600, ymin=0, ymax=100]
+  \addplot[solcurve, -{Stealth[length=2.4mm]}] coordinates {(273,22.4) (273,44.8)};
+  \addplot[solcurve, -{Stealth[length=2.4mm]}] coordinates {(273,44.8) (546,89.6)};
+  \addplot[solcurve, -{Stealth[length=2.4mm]}] coordinates {(546,89.6) (108.3,89.6)};
+  \addplot[cB, line width=1.1pt, domain=108.3:273, samples=60,
+    postaction={decorate, decoration={markings, mark=at position 0.5 with {\arrow{Stealth[length=2.4mm]}}}}] {22.4*(273/x)^1.5};
+  \node[soldot] at (axis cs:273,22.4) {};   \node[right, font=\footnotesize] at (axis cs:273,22.4) {1};
+  \node[soldot] at (axis cs:273,44.8) {};   \node[left, font=\footnotesize] at (axis cs:273,44.8) {2};
+  \node[soldot] at (axis cs:546,89.6) {};   \node[below right, font=\footnotesize] at (axis cs:546,89.6) {3};
+  \node[soldot] at (axis cs:108.3,89.6) {}; \node[below left, font=\footnotesize] at (axis cs:108.3,89.6) {4};
+\end{axis}
+\end{tikzpicture}\quad
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=7.4cm, height=6.2cm, axis lines=left,
+    xlabel={$V$ (m$^3$)}, ylabel={$U - U_0$ ($10^6$ J)}, xmin=0, xmax=100, ymin=0, ymax=7.6]
+  \addplot[solcurve, -{Stealth[length=2.4mm]}] coordinates {(22.4,3.405) (44.8,3.405)};
+  \addplot[solcurve, -{Stealth[length=2.4mm]}] coordinates {(44.8,3.405) (89.6,6.809)};
+  \addplot[solcurve, -{Stealth[length=2.4mm]}] coordinates {(89.6,6.809) (89.6,1.351)};
+  \addplot[cB, line width=1.1pt, domain=22.4:89.6, samples=60,
+    postaction={decorate, decoration={markings, mark=at position 0.5 with {\arrowreversed{Stealth[length=2.4mm]}}}}] {3.405*(22.4/x)^(2/3)};
+  \node[soldot] at (axis cs:22.4,3.405) {}; \node[above left, font=\footnotesize] at (axis cs:22.4,3.405) {1};
+  \node[soldot] at (axis cs:44.8,3.405) {}; \node[below right, font=\footnotesize] at (axis cs:44.8,3.405) {2};
+  \node[soldot] at (axis cs:89.6,6.809) {}; \node[above left, font=\footnotesize] at (axis cs:89.6,6.809) {3};
+  \node[soldot] at (axis cs:89.6,1.351) {}; \node[below left, font=\footnotesize] at (axis cs:89.6,1.351) {4};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{چپ: صفحه‌ی $V$–$T$. هم‌فشار خطی است که امتدادش از مبدأ می‌گذرد. راست: صفحه‌ی $U$–$V$، با $U - U_0 = c_vT$.
+هم‌دما افقی و هم‌حجم قائم است. قرمز: بی‌دررو.}
+
+\begin{finalanswer}
+جدول بند (ب). $W_{\text{چرخه}} = Q_{\text{چرخه}} = 1.79\times10^6\unit{J}$. با هر دو جدول کلید یکی است، جز اختلاف گرد کردن
+در رقم سوم. فشار پایانی $0.5\unit{atm}$ (به جای $0$ در کتاب چاپی) و بند (ب) بازسازی‌شده‌اند.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-26}{بی‌درروی برگشت‌پذیر گاز وان دروالز}
+\begin{statement}
+\dade{گاز واندروالس؛ معادله‌ی (۴-۸) کتاب؛ معادله‌ی انرژی مسئله‌ی ۴-۱}
+\khaste{(الف) هم‌ارز معادلات (۴-۳۸) و (۴-۴۰) کتاب؛ (ب) کار انبساط بی‌درروی برگشت‌پذیر با $\int P\,dv$ و با معادله‌ی انرژی.}
+\end{statement}
+
+\begin{tip}
+در کلید نماها وارونه‌اند: کلید $T(v-b)^{c_v/R}$ و
+$(P + a/v^2)(v-b)^{(c_v+R)/R}$ داده، در حالی که نمای درست $R/c_v$ و $(c_v+R)/c_v$ است. با $a = b = 0$ نتیجه‌ی
+درست به $Tv^{\gamma-1} = \text{const}$ گاز کامل می‌رسد، ولی نمای کلید به $Tv^{1/(\gamma-1)}$.
+\end{tip}
+
+\begin{keyidea}
+برای گاز وان دروالز $\pd{u}{v}{T} + P = a/v^2 + P = RT/(v-b)$، پس (۴-۸) جدایی‌پذیر است.
+\end{keyidea}
+
+\band{الف} $c_v\,dT = -\dfrac{RT}{v-b}dv$، پس
+\[ \boxed{T(v-b)^{R/c_v} = \text{const}}\quad\text{(همتای ۴-۴۰)} \]
+با جانشینی $T = (P + a/v^2)(v-b)/R$:
+\[ \boxed{\left(P + \frac{a}{v^2}\right)(v-b)^{(c_v+R)/c_v} = \text{const}}\quad\text{(همتای ۴-۳۸)} \]
+برای گاز وان دروالز $c_P - c_v\ne R$ (مسئله‌ی ۴-۱)، پس این نما را نمی‌توان $\gamma$ نامید.
+
+\band{ب} \textbf{مستقیم.} با $\delta\equiv(c_v+R)/c_v$ و $K = (P + a/v^2)(v-b)^\delta$:
+\[ w = \int_{v_i}^{v_f}\left[\frac{K}{(v-b)^\delta} - \frac{a}{v^2}\right]dv
+     = -\frac{c_v}{R}\left[K(v-b)^{1-\delta}\right]_{v_i}^{v_f} + \left[\frac av\right]_{v_i}^{v_f}. \]
+چون $K(v-b)^{1-\delta} = (P + a/v^2)(v-b) = RT$:
+\[ \boxed{w = c_v(T_i - T_f) + \frac{a}{v_f} - \frac{a}{v_i}} \]
+\textbf{با معادله‌ی انرژی.} $q = 0$، پس $w = -\Delta u = -\left[c_v(T_f - T_i) - \dfrac{a}{v_f} + \dfrac{a}{v_i}\right]$، که همان است.
+
+\begin{finalanswer}
+(الف) $T(v-b)^{R/c_v} = \text{const}$ و $(P + a/v^2)(v-b)^{(c_v+R)/c_v} = \text{const}$. نماهای کلید وارونه‌اند.
+(ب) $w = c_v(T_i - T_f) + a/v_f - a/v_i$، که با کلید یکی است.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-27}{تابش کاواک}
+\begin{statement}
+\dade{تابش کاواک: $P = aT^4/3$،\quad $U = aT^4V$}
+\khaste{(الف) گرمای لازم برای دو برابر کردن هم‌دمای $V$ برابر $\tfrac43aT^4V$ است؛ (ب) $VT^3$ در فرایند بی‌دررو ثابت است (معادله‌ی ۴-۳ کتاب).}
+\end{statement}
+
+\begin{keyidea}
+$\pd{U}{V}{T} = aT^4$ و $\pd{U}{T}{V} = 4aT^3V$. معادله‌ی (۴-۳) برای کل سیستم:
+$\dbar Q = \pd{U}{T}{V}dT + \left[\pd{U}{V}{T} + P\right]dV$.
+\end{keyidea}
+
+\band{الف} در $T$ ثابت، از $V$ به $2V$:
+\[ Q = \Delta U + W = aT^4(2V - V) + \frac{aT^4}{3}(2V - V) = \boxed{\tfrac43aT^4V} \]
+
+\band{ب} با $\dbar Q = 0$:
+\[ 4aT^3V\,dT + \left(aT^4 + \tfrac13aT^4\right)dV = 0\;\Longrightarrow\;\frac{3\,dT}{T} = -\frac{dV}{V}
+   \;\Longrightarrow\;\boxed{VT^3 = \text{const}} \]
+
+\begin{finalanswer}
+(الف) $Q = \tfrac43aT^4V$ \quad (ب) $VT^3 = \text{const}$.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-28}{چرخه‌ی کارنوی گاز کامل در چهار صفحه}
+\begin{statement}
+\khaste{رسم چرخه‌ی کارنوی گاز کامل در صفحه‌های (الف) $u$--$v$؛ (ب) $u$--$T$؛ (ج) $u$--$h$؛ (د) $P$--$T$.}
+\end{statement}
+
+\begin{keyidea}
+برای گاز کامل $u = c_vT$ و $h = c_PT$ (با صفر مناسب). پس هم‌دماها در هر صفحه‌ای که $u$ یا $h$ دارد مقدار
+ثابتی دارند. بی‌درروها: $Tv^{\gamma-1} = \text{const}$ و $P\propto T^{\gamma/(\gamma-1)}$.
+\end{keyidea}
+
+\band{الف} هم‌دماها خط‌های افقی $u = c_vT_2$ و $u = c_vT_1$ هستند و بی‌درروها منحنی‌های نزولی
+$u\propto v^{1-\gamma}$.
+
+\band{ب و ج} $u = c_vT$ و $h = \gamma u$، پس در هر دو صفحه همه‌ی حالت‌های گاز روی یک خط راست می‌افتند. چرخه
+روی پاره‌خطی بین $T_1$ و $T_2$ جمع می‌شود که در دو بی‌دررو رفت و برگشت می‌شود و هر هم‌دما فقط یک نقطه است.
+این نمودارها مساحتی ندارند و کار را نشان نمی‌دهند.
+
+\band{د} هم‌دماها خط‌های قائم $T = T_2$ و $T = T_1$ هستند و بی‌درروها منحنی‌های صعودی $P\propto T^{5/2}$
+(برای $\gamma = 5/3$).
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=7.4cm, height=6cm, axis lines=left,
+    xlabel={$v$}, ylabel={$u$}, xmin=0, xmax=6.3, ymin=0, ymax=2.6, xtick=\empty, ytick={1,2},
+    yticklabels={$c_vT_1$,$c_vT_2$}]
+  \addplot[solcurve, -{Stealth[length=2.4mm]}] coordinates {(1,2) (2,2)};
+  \addplot[cB, line width=1.1pt, domain=2:5.657, samples=50,
+    postaction={decorate, decoration={markings, mark=at position 0.5 with {\arrow{Stealth[length=2.4mm]}}}}] {2*(2/x)^(2/3)};
+  \addplot[solcurve, -{Stealth[length=2.4mm]}] coordinates {(5.657,1) (2.828,1)};
+  \addplot[cB, line width=1.1pt, domain=1:2.828, samples=50,
+    postaction={decorate, decoration={markings, mark=at position 0.5 with {\arrowreversed{Stealth[length=2.4mm]}}}}] {2*(1/x)^(2/3)};
+  \node[soldot] at (axis cs:1,2) {};     \node[above, font=\footnotesize] at (axis cs:1,2) {$a$};
+  \node[soldot] at (axis cs:2,2) {};     \node[above, font=\footnotesize] at (axis cs:2,2) {$b$};
+  \node[soldot] at (axis cs:5.657,1) {}; \node[above, font=\footnotesize] at (axis cs:5.657,1) {$c$};
+  \node[soldot] at (axis cs:2.828,1) {}; \node[below, font=\footnotesize] at (axis cs:2.828,1) {$d$};
+\end{axis}
+\end{tikzpicture}\quad
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=7.4cm, height=6cm, axis lines=left,
+    xlabel={$T$}, ylabel={$P$}, xmin=0.6, xmax=2.3, ymin=0, ymax=2.3, xtick={1,2},
+    xticklabels={$T_1$,$T_2$}, ytick=\empty]
+  \addplot[solcurve, -{Stealth[length=2.4mm]}] coordinates {(2,2) (2,1)};
+  \addplot[cB, line width=1.1pt, domain=1:2, samples=50,
+    postaction={decorate, decoration={markings, mark=at position 0.5 with {\arrowreversed{Stealth[length=2.4mm]}}}}] {(x/2)^2.5};
+  \addplot[solcurve, -{Stealth[length=2.4mm]}] coordinates {(1,0.1768) (1,0.3536)};
+  \addplot[cB, line width=1.1pt, domain=1:2, samples=50,
+    postaction={decorate, decoration={markings, mark=at position 0.5 with {\arrow{Stealth[length=2.4mm]}}}}] {2*(x/2)^2.5};
+  \node[soldot] at (axis cs:2,2) {};      \node[right, font=\footnotesize] at (axis cs:2,2) {$a$};
+  \node[soldot] at (axis cs:2,1) {};      \node[right, font=\footnotesize] at (axis cs:2,1) {$b$};
+  \node[soldot] at (axis cs:1,0.1768) {}; \node[left, font=\footnotesize] at (axis cs:1,0.1768) {$c$};
+  \node[soldot] at (axis cs:1,0.3536) {}; \node[left, font=\footnotesize] at (axis cs:1,0.3536) {$d$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{چرخه‌ی کارنو با $T_2 = 2T_1$ و $\gamma = 5/3$. چپ: صفحه‌ی $u$–$v$. راست: صفحه‌ی $P$–$T$. آبی: هم‌دماها،
+قرمز: بی‌درروها. در صفحه‌های $u$–$T$ و $u$–$h$ چرخه به یک پاره‌خط تبدیل می‌شود.}
+
+\begin{finalanswer}
+(الف) دو خط افقی و دو منحنی $u\propto v^{1-\gamma}$ \quad (ب) و (ج) یک پاره‌خط \quad
+(د) دو خط قائم و دو منحنی $P\propto T^{\gamma/(\gamma-1)}$.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-29}{چرخه‌ی کارنو در سه سیستم دیگر}
+\begin{statement}
+\khaste{رسم کیفی چرخه‌ی کارنو: (الف) $V$--$T$ برای گاز کامل؛ (ب) $P$--$V$ برای شاره در تعادل با بخار خود؛
+(ج) $\mathcal{E}$--$Z$ برای باتری برگشت‌پذیر با $\mathcal{E} = \mathcal{E}(T)$ و بی‌درروهای دارای شیب مثبت ثابت.}
+\end{statement}
+
+\begin{keyidea}
+در هر سه سیستم، هم‌دماها ساده‌اند. (الف) خط قائم $T = \text{const}$. (ب) فشار بخار فقط تابع $T$ است، پس
+هم‌دما خط افقی است. (ج) $\mathcal{E} = \mathcal{E}(T)$، پس هم‌دما خط افقی است.
+\end{keyidea}
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=5.4cm, height=5cm, axis lines=left, title={(a)},
+    xlabel={$T$}, ylabel={$V$}, xmin=0.6, xmax=2.3, ymin=0, ymax=6.4, xtick={1,2},
+    xticklabels={$T_1$,$T_2$}, ytick=\empty]
+  \addplot[solcurve, -{Stealth[length=2mm]}] coordinates {(2,1) (2,2)};
+  \addplot[cB, line width=1pt, domain=1:2, samples=40] {2*(2/x)^1.5};
+  \addplot[solcurve, -{Stealth[length=2mm]}] coordinates {(1,5.657) (1,2.828)};
+  \addplot[cB, line width=1pt, domain=1:2, samples=40] {(2/x)^1.5};
+\end{axis}
+\end{tikzpicture}
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=5.4cm, height=5cm, axis lines=left, title={(b)},
+    xlabel={$V$}, ylabel={$P$}, xmin=0, xmax=4.4, ymin=0, ymax=2.5, xtick=\empty, ytick=\empty]
+  \addplot[solcurve, -{Stealth[length=2mm]}] coordinates {(1,2) (3,2)};
+  \addplot[cB, line width=1pt, -{Stealth[length=2mm]}] coordinates {(3,2) (3.8,1)};
+  \addplot[solcurve, -{Stealth[length=2mm]}] coordinates {(3.8,1) (1.4,1)};
+  \addplot[cB, line width=1pt, -{Stealth[length=2mm]}] coordinates {(1.4,1) (1,2)};
+  \node[font=\footnotesize, cA, above] at (axis cs:2,2) {$T_2$};
+  \node[font=\footnotesize, cA, below] at (axis cs:2.6,1) {$T_1$};
+\end{axis}
+\end{tikzpicture}
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=5.4cm, height=5cm, axis lines=left, title={(c)},
+    xlabel={$Z$}, ylabel={$\mathcal{E}$}, xmin=0, xmax=4.6, ymin=0, ymax=2.5, xtick=\empty, ytick=\empty]
+  \addplot[solcurve, -{Stealth[length=2mm]}] coordinates {(1,1) (3,1)};
+  \addplot[cB, line width=1pt, -{Stealth[length=2mm]}] coordinates {(3,1) (4,2)};
+  \addplot[solcurve, -{Stealth[length=2mm]}] coordinates {(4,2) (2,2)};
+  \addplot[cB, line width=1pt, -{Stealth[length=2mm]}] coordinates {(2,2) (1,1)};
+  \node[font=\footnotesize, cA, below] at (axis cs:2,1) {$T_2$};
+  \node[font=\footnotesize, cA, above] at (axis cs:3,2) {$T_1$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{طرح کیفی. آبی: هم‌دماها، قرمز: بی‌درروها. (a) گاز کامل، با $V\propto T^{-1/(\gamma-1)}$ روی بی‌درروها.
+(b) شاره و بخارش، با هم‌دماهای افقی. (c) باتری، با فرض $d\mathcal{E}/dT<0$ مثل مسئله‌ی ۴-۳۵ (پس هم‌دمای داغ‌تر پایین‌تر است).}
+
+\begin{finalanswer}
+(الف) دو خط قائم و دو منحنی نزولی \quad (ب) دو خط افقی و دو بی‌درروی تند \quad (ج) یک متوازی‌الاضلاع با
+ضلع‌های افقی و ضلع‌های مایل با شیب مثبت.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-30}{ماشین و یخچال کارنو بین $400$ و $300\unit{K}$}
+\begin{statement}
+\dade{چرخه‌ی کارنو بین $400\unit{K}$ و $300\unit{K}$؛\quad $1200\unit{cal}$ در هر چرخه}
+\khaste{(الف) گرمای دفع‌شده به منبع سرد وقتی ماشین $1200\unit{cal}$ از منبع داغ می‌گیرد؛ (ب) گرمای تحویلی به منبع داغ در حالت یخچال وقتی $1200\unit{cal}$ از منبع سرد گرفته شود؛ (ج) کار در هر مورد.}
+\end{statement}
+
+\begin{keyidea}
+در چرخه‌ی کارنو $Q_2/Q_1 = T_2/T_1$ (معادله‌ی (۴-۴۷)) و $W = Q_2 - Q_1$.
+\end{keyidea}
+
+\band{الف} $Q_1 = 1200\cdot\dfrac{300}{400} = \boxed{900\ \text{cal}}$
+
+\band{ب} $Q_2 = 1200\cdot\dfrac{400}{300} = \boxed{1600\ \text{cal}}$
+
+\band{ج} ماشین: $W = 1200 - 900 = \boxed{300\ \text{cal}}$ کار انجام می‌دهد. یخچال: $W = 1600 - 1200 = \boxed{400\ \text{cal}}$
+کار روی آن انجام می‌شود.
+
+\begin{finalanswer}
+(الف) $900$ کالری \quad (ب) $1600$ کالری \quad (ج) $300$ و $400$ کالری. با کلید یکی است.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-31}{اثر دمای منبع‌ها بر بازده و ضریب عملکرد}
+\begin{statement}
+\khaste{(الف) بیشترین بازده با بیشترین اختلاف دما (منبع داغ ثابت)؛ (ب) اثر بیشتر: افزایش $T_H$ یا کاهش $T_C$؛ (ج) همین دو پرسش برای ضریب عملکرد یخچال کارنو.}
+\end{statement}
+
+\begin{keyidea}
+$\eta = 1 - T_1/T_2$ و $c = T_1/(T_2 - T_1)$، که $T_2$ دمای منبع داغ و $T_1$ دمای منبع سرد است. اثر هر دما
+را با مشتق جزئی می‌سنجیم.
+\end{keyidea}
+
+\band{الف} با $T_2$ ثابت، $\eta = (T_2 - T_1)/T_2$ با اختلاف $T_2 - T_1$ به‌طور خطی زیاد می‌شود. پس پایین‌ترین
+$T_1$ (بیشترین اختلاف) بیشترین بازده را دارد.
+
+\band{ب}
+\[ \pd{\eta}{T_2}{T_1} = \frac{T_1}{T_2^2},\qquad \pd{\eta}{T_1}{T_2} = -\frac{1}{T_2}. \]
+چون $T_1/T_2 < 1$، $\left|\partial\eta/\partial T_1\right| > \partial\eta/\partial T_2$. یعنی \textbf{پایین آوردن
+$T_1$} به اندازه‌ی یک کلوین، بیشتر از بالا بردن $T_2$ به همان اندازه بازده را زیاد می‌کند.
+
+\band{ج} با $T_2$ ثابت، $c = T_1/(T_2 - T_1)$ با کم شدن اختلاف دما زیاد می‌شود: یخچالی که \emph{کمترین}
+اختلاف دما را دارد بهترین است.
+\[ \pd{c}{T_1}{T_2} = \frac{T_2}{(T_2 - T_1)^2},\qquad \pd{c}{T_2}{T_1} = -\frac{T_1}{(T_2 - T_1)^2}. \]
+چون $T_2 > T_1$، \textbf{بالا بردن $T_1$} (دمای فضای سرد) از پایین آوردن $T_2$ مؤثرتر است.
+
+\begin{finalanswer}
+(الف) بیشترین اختلاف دما \quad (ب) پایین آوردن $T_1$، که با کلید یکی است \quad (ج) کمترین اختلاف دما، و بالا بردن $T_1$
+مؤثرتر است.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-32}{رابطه‌ی بازده و ضریب عملکرد}
+\begin{statement}
+\khaste{رابطه‌ی بازده ماشین کارنو و ضریب عملکرد همان چرخه در حالت یخچال؛ آیا ماشین پربازده یخچال خوبی است؟}
+\end{statement}
+
+\begin{tip}
+کلید $\eta c = T_2/T_1$ داده است. با قرارداد کتاب ($T_2$ داغ، $T_1$ سرد) این بزرگ‌تر از ۱ است، در حالی که
+$\eta c = 1 - \eta$ همیشه کمتر از ۱ است. جواب درست $T_1/T_2$ است.
+\end{tip}
+
+\begin{keyidea}
+$\eta = W/Q_2$ و $c = Q_1/W$، پس $\eta c = Q_1/Q_2$.
+\end{keyidea}
+
+\[ \eta c = \frac{Q_1}{Q_2} = \boxed{\frac{T_1}{T_2}},\qquad\text{یا}\qquad c = \frac{1 - \eta}{\eta}. \]
+با نزدیک شدن $\eta$ به ۱، $c$ به صفر می‌رسد. \textbf{پس ماشین با بازده بالا یخچال بدی است:} بازده بالا یعنی
+اختلاف دمای زیاد، و یخچال برای بردن گرما در اختلاف دمای زیاد کار زیادی لازم دارد.
+
+\begin{finalanswer}
+$\eta c = T_1/T_2$، یعنی $c = (1-\eta)/\eta$. ماشین با بازده بالا یخچال خوبی نیست. \textbf{اختلاف با کلید:} کلید $T_2/T_1$ داده که وارونه است.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-33}{دماهای منبع‌های یک ماشین کارنوی گاز تک‌اتمی}
+\begin{statement}
+\dade{گاز کامل با $c_v = \tfrac32R$؛ انبساط هم‌دما: $V_2/V_1 = 2$؛ انبساط بی‌دررو: $V_3/V_2 = 5.7$؛\quad $W = 9\times10^5\unit{J}$ در هر چرخه}
+\khaste{دماهای دو منبع.}
+\end{statement}
+
+\begin{tip}
+صورت مسئله مقدار گاز را نمی‌دهد. یک کیلومول فرض شده است، چون کلید ($\Delta T = 230 - 73 = 157\unit{K}$) با آن جور است.
+\end{tip}
+
+\begin{keyidea}
+کار چرخه $W = nR(T_2 - T_1)\ln(V_b/V_a)$ است و بی‌دررو نسبت دماها را می‌دهد: $T_2/T_1 = (V_c/V_b)^{\gamma-1}$.
+\end{keyidea}
+
+\[ T_2 - T_1 = \frac{W}{nR\ln2} = \frac{9\times10^5}{(1)(8.314\times10^3)(0.693)} = 156.2\unit{K} \]
+\[ \frac{T_2}{T_1} = (5.7)^{2/3} = 3.191 \]
+\[ T_1 = \frac{156.2}{2.191} = \boxed{71.3\unit{K}},\qquad T_2 = 3.191\,T_1 = \boxed{227\unit{K}} \]
+
+\begin{finalanswer}
+$T_2\approx227\unit{K}$ و $T_1\approx71\unit{K}$. کلید $230$ و $73\unit{K}$ داده است. اختلاف حدود ۱٪ است و از گرد کردن
+در کلید می‌آید ($T_2/T_1$ کلید $3.15$ است، در حالی که $(5.7)^{2/3} = 3.19$).
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-34}{بازده و ضریب عملکرد چرخه‌های دو مسئله‌ی پیشین}
+\begin{statement}
+\khaste{بازده و ضریب عملکرد چرخه‌های (الف) مسئله‌ی ۳-۲۶ و (ب) مسئله‌ی ۳-۲۷.}
+\end{statement}
+
+\begin{tip}
+\textbf{ارجاع کتاب نادرست است.} کتاب چاپی هم به مسئله‌های ۳-۲۶ و ۳-۲۷ ارجاع می‌دهد، ولی هیچ‌کدام چرخه‌ی کارنو نیستند:
+۳-۲۶ مسیرهای بین دو حالت در شکل ۳-۱۸ است و ۳-۲۷ چرخه‌ای با یک هم‌حجم، یک هم‌دما و یک بی‌دررو (شکل ۳-۱۹)، و
+در هیچ‌کدام دمایی داده نشده است. جواب زیر برحسب دماهای منبع‌هاست.
+عددهای کلید برای (الف)، یعنی $\eta = 0.25$ و $c = 3$، دقیقاً همان ماشین $400$ و $300\unit{K}$ مسئله‌ی ۴-۳۰ هستند. پس احتمالاً
+ارجاع (الف) به ۴-۳۰ بوده است. برای عددهای (ب) ($T_1/T_2 = 5/6$) مسئله‌ی متناظری در این فصل پیدا نکردم.
+\end{tip}
+
+\begin{keyidea}
+$\eta = 1 - T_1/T_2$ و $c = T_1/(T_2 - T_1) = (1-\eta)/\eta$.
+\end{keyidea}
+
+برای هر چرخه با دماهای $T_2$ (داغ) و $T_1$ (سرد):
+\[ \boxed{\eta = 1 - \frac{T_1}{T_2},\qquad c = \frac{T_1}{T_2 - T_1}} \]
+وارسی کلید: (الف) $\eta = 0.25$ و $c = 3$ و (ب) $\eta = 0.167$ و $c = 5$. هر دو جفت در $c = (1-\eta)/\eta$ صدق
+می‌کنند و به ترتیب به $T_1/T_2 = 3/4$ و $T_1/T_2 = 5/6$ مربوط‌اند.
+
+\begin{finalanswer}
+فرمول کلی بالا. عددهای کلید ($0.25$ و $3$؛ $0.167$ و $5$) با هم سازگارند و (الف) با ماشین مسئله‌ی ۴-۳۰ یکی است. چون
+چرخه‌های ارجاعی کتاب کارنو نیستند، عدد قطعی نمی‌توان داد.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-35}{باتری الکترولیتی به عنوان ماده‌ی کار کارنو}
+\begin{statement}
+\dade{باتری الکترولیتی: $\mathcal{E} = \mathcal{E}_0 - \alpha(T - T_0)$ با $\alpha > 0$؛\quad
+$U - U_0 = \left(\mathcal{E} - T\,\dfrac{d\mathcal{E}}{dT}\right)Z + C_Z(T - T_0)$ با $C_Z$ ثابت}
+\khaste{(الف) چرخه‌ی کارنو در $\mathcal{E}$--$Z$ و جهت کار به‌عنوان ماشین؛ (ب) برابری اندازه‌ی بار منتقل‌شده در دو هم‌دما از روی بازده کارنو.}
+\end{statement}
+
+\begin{keyidea}
+کار باتری $\dbar W = -\mathcal{E}\,dZ$ است. چون $d^2\mathcal{E}/dT^2 = 0$،
+$\pd{U}{Z}{T} = \mathcal{E} - T\,d\mathcal{E}/dT = \mathcal{E}_0 + \alpha T_0$ و $\pd{U}{T}{Z} = C_Z$. پس
+\[ \dbar Q = dU + \dbar W = C_Z\,dT + \alpha T\,dZ. \]
+\end{keyidea}
+
+\band{الف} هم‌دماها خط‌های افقی‌اند، چون $\mathcal{E}$ فقط تابع $T$ است. چون $\alpha > 0$، هم‌دمای داغ‌تر $T_2$
+پایین‌تر از هم‌دمای $T_1$ است. روی بی‌دررو $C_Z\,dT = -\alpha T\,dZ$ و $d\mathcal{E} = -\alpha\,dT$، پس
+\[ \left(\frac{d\mathcal{E}}{dZ}\right)_{\!S} = \frac{\alpha^2T}{C_Z} > 0. \]
+در هم‌دمای $T_2$ گرما جذب می‌شود ($Q_2 = \alpha T_2\Delta Z > 0$) فقط اگر $\Delta Z > 0$ باشد، یعنی بار وارد
+باتری شود. کار خالص $W = -\oint\mathcal{E}\,dZ$ است و برای مثبت بودنش چرخه باید در صفحه‌ی $\mathcal{E}$–$Z$
+\textbf{پادساعتگرد} پیموده شود.
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=8.5cm, height=6.4cm, axis lines=left,
+    xlabel={$Z$}, ylabel={$\mathcal{E}$}, xmin=0, xmax=4.8, ymin=0, ymax=2.6, xtick=\empty,
+    ytick={1,2}, yticklabels={$\mathcal{E}(T_2)$,$\mathcal{E}(T_1)$}]
+  \fill[cA!8] (axis cs:1,1) -- (axis cs:3,1) -- (axis cs:4,2) -- (axis cs:2,2) -- cycle;
+  \addplot[solcurve, -{Stealth[length=2.4mm]}] coordinates {(1,1) (3,1)};
+  \addplot[cB, line width=1.1pt, -{Stealth[length=2.4mm]}] coordinates {(3,1) (4,2)};
+  \addplot[solcurve, -{Stealth[length=2.4mm]}] coordinates {(4,2) (2,2)};
+  \addplot[cB, line width=1.1pt, -{Stealth[length=2.4mm]}] coordinates {(2,2) (1,1)};
+  \node[soldot] at (axis cs:1,1) {}; \node[below left, font=\footnotesize] at (axis cs:1,1) {$a$};
+  \node[soldot] at (axis cs:3,1) {}; \node[below right, font=\footnotesize] at (axis cs:3,1) {$b$};
+  \node[soldot] at (axis cs:4,2) {}; \node[above right, font=\footnotesize] at (axis cs:4,2) {$c$};
+  \node[soldot] at (axis cs:2,2) {}; \node[above left, font=\footnotesize] at (axis cs:2,2) {$d$};
+  \node[font=\footnotesize, cA, below] at (axis cs:2,0.95) {$T_2$, $Q_2$ in};
+  \node[font=\footnotesize, cA, above] at (axis cs:3,2.05) {$T_1$, $Q_1$ out};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{چرخه‌ی کارنوی باتری در جهت ماشین (پادساعتگرد). مساحت رنگی برابر کار خالص است. بی‌درروها کمی خمیده‌اند
+(شیب $\alpha^2T/C_Z$ با $T$ تغییر می‌کند) و اینجا راست کشیده شده‌اند.}
+
+\band{ب} گرمای جذب‌شده در $T_2$ برابر $Q_2 = \alpha T_2\,\Delta Z_{ab}$ و گرمای پس‌داده در $T_1$ برابر
+$|Q_1| = \alpha T_1\,|\Delta Z_{cd}|$ است. بازده کارنو $\eta = 1 - T_1/T_2$ لازم می‌دارد که
+$|Q_1|/Q_2 = T_1/T_2$. پس
+\[ \frac{\alpha T_1|\Delta Z_{cd}|}{\alpha T_2\Delta Z_{ab}} = \frac{T_1}{T_2}\;\Longrightarrow\;\boxed{|\Delta Z_{cd}| = \Delta Z_{ab}} \]
+کار خالص هم $W = \alpha(T_2 - T_1)\Delta Z$ است، که برابر $\mathcal{E}(T_1) - \mathcal{E}(T_2)$ ضرب در $\Delta Z$ است.
+
+\begin{finalanswer}
+(الف) هم‌دماها افقی‌اند، با هم‌دمای داغ پایین‌تر، و بی‌درروها شیب مثبت $\alpha^2T/C_Z$ دارند. جهت ماشین پادساعتگرد است.
+(ب) $|\Delta Z_{cd}| = \Delta Z_{ab}$.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-36}{خنک کردن ساختمان با یخچال کارنو و نیروگاه کارنو}
+\begin{statement}
+\dade{یخچال کارنو:\quad $t_{\text{بیرون}} = 35\degC$،\quad $t_{\text{داخل}} = 20\degC$،\quad موتور $12\times10^3\unit{W}$؛\\
+نیروگاه کارنو بین $500\degC$ و $35\degC$؛ خط انتقال $5\,\Omega$، ولتاژ دریافتی $220\unit{V}$؛ بازده موتور و مولد هر کدام ۹۰٪}
+\khaste{(الف) گرمای خارج‌شده از ساختمان در هر ساعت؛ (ب) سرمایش به ازای واحد گرمای ورودی نیروگاه؛
+(ج) گرمای ورودی نیروگاه در هر ساعت؛ (د) گرمای دفع‌شده‌ی نیروگاه در هر ساعت.}
+\end{statement}
+
+\begin{tip}
+عددهای کلید ($5.5$، $1.52\times10^8$ و $6.06\times10^7\unit{J}$) تقریباً دقیقاً درمی‌آیند اگر اتلاف خط را
+$V^2/R = 220^2/5 = 9.68\unit{kW}$ بگیریم، یعنی گویی $220\unit{V}$ افت ولتاژ روی خط باشد. ولی $220\unit{V}$
+ولتاژ دریافتی است و اتلاف درست $I^2R$ با $I = \mathcal{P}/V$ است. در (الف) هم کلید «$2.34\times10^2$ وات» داده که
+باید $2.34\times10^5$ باشد.
+\end{tip}
+
+\begin{keyidea}
+زنجیره را از انتها به ابتدا دنبال می‌کنیم: کار یخچال، ورودی موتور، اتلاف خط، خروجی مولد، کار نیروگاه، و در
+آخر گرمای ورودی نیروگاه با بازده کارنو.
+\end{keyidea}
+
+\begin{shakl}
+\begin{tikzpicture}[box/.style={draw=cA, line width=0.8pt, fill=cA!6, align=center, font=\footnotesize,
+    minimum height=1.1cm, text width=1.7cm}]
+  \node[box] (P) at (0,0) {plant\\ $\eta = 0.601$};
+  \node[box] (G) at (2.6,0) {generator\\ $90\%$};
+  \node[box] (L) at (5.2,0) {line\\ $5\,\Omega$};
+  \node[box] (M) at (7.8,0) {motor\\ $90\%$};
+  \node[box] (F) at (10.4,0) {refrigerator\\ $c = 19.5$};
+  \draw[->, cA, line width=1pt] (P) -- (G);
+  \draw[->, cA, line width=1pt] (G) -- (L);
+  \draw[->, cA, line width=1pt] (L) -- (M);
+  \draw[->, cA, line width=1pt] (M) -- (F);
+  \draw[<-, cB, line width=1pt] (P.north) -- ++(0,0.7) node[above, font=\footnotesize] {$Q_{\rm in}$};
+  \draw[->, cG, line width=1pt] (P.south) -- ++(0,-0.7) node[below, font=\footnotesize] {$Q_{\rm out}$};
+  \draw[->, cG, line width=1pt] (L.south) -- ++(0,-0.7) node[below, font=\footnotesize] {$I^2R$};
+  \draw[<-, cC, line width=1pt] (F.south) -- ++(0,-0.7) node[below, font=\footnotesize] {from building};
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{زنجیره‌ی انرژی از نیروگاه تا ساختمان.}
+
+\band{الف} $T_1 = 293\unit{K}$ و $T_2 = 308\unit{K}$، پس $c = 293.15/15 = 19.5$ و
+\[ \dot Q_1 = cW = (19.5)(12\times10^3) = 2.35\times10^5\unit{W}\;\Longrightarrow\;\boxed{8.44\times10^8\unit{J}}\ \text{در ساعت} \]
+
+\band{ب} ورودی موتور $12/0.9 = 13.3\unit{kW}$ و جریان $I = 13.3\times10^3/220 = 60.6\unit{A}$. اتلاف خط
+$I^2R = (60.6)^2(5) = 18.4\unit{kW}$، پس خروجی مولد $31.7\unit{kW}$ و کار نیروگاه $31.7/0.9 = 35.2\unit{kW}$ است.
+بازده نیروگاه $\eta = 1 - 308/773 = 0.601$، پس $\dot Q_{\rm in} = 35.2/0.601 = 58.6\unit{kW}$ و
+\[ \frac{\dot Q_1}{\dot Q_{\rm in}} = \frac{234.5}{58.6} = \boxed{4.0} \]
+
+\band{ج} $\dot Q_{\rm in} = 58.6\unit{kW}$، یعنی $\boxed{2.11\times10^8\unit{J}}$ در ساعت.
+
+\band{د} $\dot Q_{\rm out} = 58.6 - 35.2 = 23.4\unit{kW}$، یعنی $\boxed{8.41\times10^7\unit{J}}$ در ساعت.
+
+\begin{finalanswer}
+(الف) $2.35\times10^5\unit{W}$، یعنی $8.44\times10^8\unit{J}$ در ساعت \quad (ب) $4.0$ \quad (ج) $2.11\times10^8\unit{J}$ \quad
+(د) $8.41\times10^7\unit{J}$. \textbf{اختلاف با کلید:} کلید $5.5$، $1.52\times10^8$ و $6.06\times10^7$ داده که با اتلاف
+نادرست $V^2/R$ به دست می‌آید.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-37}{پمپ گرمایی زمینی}
+\begin{statement}
+\dade{پمپ گرمایی کارنو بین $0\degC$ (زمین) و $20\degC$ (داخل)}
+\khaste{گرمای تحویلی به ساختمان به ازای هر $\mathrm{kWh}$ برق.}
+\end{statement}
+
+\begin{tip}
+کلید $13.6$ داده است، که برابر $273/20$، یعنی گرمای گرفته‌شده از \emph{زمین} ($Q_1/W$) است. گرمای تحویلی به
+ساختمان $Q_2 = Q_1 + W$ است و یک واحد بیشتر.
+\end{tip}
+
+\begin{keyidea}
+گرمای تحویلی به ازای هر واحد کار: $Q_2/W = T_2/(T_2 - T_1) = c + 1$.
+\end{keyidea}
+
+\[ \frac{Q_2}{W} = \frac{293.15}{20} = \boxed{14.7} \]
+یعنی هر کیلووات‌ساعت برق $14.7$ کیلووات‌ساعت گرما به ساختمان می‌دهد، که $13.7$ کیلووات‌ساعت آن از زمین می‌آید.
+
+\begin{finalanswer}
+$14.7\unit{kWh}$. \textbf{اختلاف با کلید:} عدد $13.6$ کلید گرمای گرفته‌شده از زمین است، نه گرمای تحویلی به ساختمان.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-38}{توان یخچال خانگی}
+\begin{statement}
+\dade{یخچال:\quad $t_{\text{داخل}} = 5\degC$،\quad $t_{\text{اتاق}} = 20\degC$؛\quad نشت گرما $3\times10^6\unit{J}$ در ۲۴ ساعت؛\quad
+$\mathrm{COP} = 0.6\,\mathrm{COP}_{\text{کارنو}}$؛ برق کیلووات‌ساعتی ۳ ریال؛ ۲۰ کیلوگرم یخ حدود ۷۵ ریال}
+\khaste{توان لازم (وات) و مقایسه‌ی هزینه‌ی روزانه با هزینه‌ی یخ.}
+\end{statement}
+
+\begin{tip}
+\textbf{بازسازی‌شده.} گرما در md به شکل «$۳۲۱۰^6\ \text{°C}$» آمده است. فقط $3\times10^6\unit{J}$ با کلید ($3.1\unit{W}$)
+جور است. این مقدار با گرمای ذوب $3.34\times10^5\unit{J\,kg^{-1}}$ حدود $9\unit{kg}$، یعنی حدود ۲۰ پوند، یخ را ذوب می‌کند
+که با جمله‌ی داخل پرانتز می‌خواند.
+\end{tip}
+
+\begin{keyidea}
+$c = 0.6\,T_1/(T_2 - T_1)$ و توان لازم $\mathcal{P} = \dot Q_1/c$.
+\end{keyidea}
+
+\[ c = 0.6\cdot\frac{278.15}{15} = 11.1,\qquad \dot Q_1 = \frac{3\times10^6}{86400} = 34.7\unit{W},\qquad
+   \mathcal{P} = \frac{34.7}{11.1} = \boxed{3.1\unit{W}} \]
+انرژی روزانه $3.12\times24 = 75\unit{Wh} = 0.075\unit{kWh}$ است و هزینه‌اش $0.075\times3\approx\boxed{0.22\ \text{ریال}}$.
+این برابر $0.22/75\approx\boxed{0.3\%}$ قیمت یخ (۷۵ ریال) است.
+
+\begin{finalanswer}
+$\mathcal{P}\approx3.1\unit{W}$. هزینه‌ی روزانه حدود $0.22$ ریال است، یعنی حدود $0.3\%$ قیمت یخ. هر دو با کلید یکی‌اند.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-39}{گاز $P(v-b) = RT$}
+\begin{statement}
+\dade{$P(v - b) = RT$ با $b$ ثابت}
+\khaste{(الف) $c_P = c_v + R$؛ (ب) $P(v - b)^\gamma = \text{const}$ در بی‌درروی برگشت‌پذیر؛
+(ج) با فرض $\pd{u}{v}{T} = 0$، بازده کارنو با این گاز برابر بازده آن با گاز کامل است.}
+\end{statement}
+
+\begin{keyidea}
+فرض بند (ج)، $\pd{u}{v}{T} = 0$، در (الف) و (ب) هم لازم است. در فصل‌های بعد کتاب با قانون دوم ثابت می‌شود که
+این فرض برای این معادله‌ی حالت درست است. $c_v$ ثابت گرفته می‌شود.
+\end{keyidea}
+
+\band{الف} $\pd{v}{T}{P} = R/P$، پس طبق (۴-۶):
+$c_P - c_v = \left[0 + P\right]\dfrac RP = R$ و $\boxed{c_P = c_v + R}$.
+
+\band{ب} از (۴-۸): $c_v\,dT = -P\,dv = -\dfrac{RT}{v-b}dv$، پس $T(v-b)^{R/c_v} = \text{const}$. با
+$T = P(v-b)/R$ و $1 + R/c_v = c_P/c_v = \gamma$:
+\[ \boxed{P(v-b)^\gamma = \text{const}} \]
+
+\band{ج} با حالت‌های $a$ و $b$ روی هم‌دمای $T_2$ و $c$ و $d$ روی هم‌دمای $T_1$: چون $u = u(T)$،
+\[ Q_2 = \int_a^bP\,dv = RT_2\ln\frac{v_b - b}{v_a - b},\qquad |Q_1| = RT_1\ln\frac{v_c - b}{v_d - b}. \]
+از بی‌درروها $T_2(v_b - b)^{\gamma-1} = T_1(v_c - b)^{\gamma-1}$ و $T_2(v_a - b)^{\gamma-1} = T_1(v_d - b)^{\gamma-1}$.
+با تقسیم این دو: $(v_b - b)/(v_a - b) = (v_c - b)/(v_d - b)$. پس لگاریتم‌ها برابرند و
+\[ \eta = 1 - \frac{|Q_1|}{Q_2} = \boxed{1 - \frac{T_1}{T_2}}, \]
+درست مثل گاز کامل.
+
+\begin{finalanswer}
+(الف) $c_P = c_v + R$ \quad (ب) $P(v-b)^\gamma = \text{const}$ \quad (ج) $\eta = 1 - T_1/T_2$. کلید جوابی ندارد.
+\end{finalanswer}

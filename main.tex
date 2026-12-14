@@ -1,0 +1,191 @@
+% =====================================================================
+%  پاسخنامه‌ی تشریحی ترمودینامیک سیرز و سالینجر
+%  کامپایل با XeLaTeX (دو بار، برای فهرست مطالب):   xelatex main.tex
+%  فایل‌های لازم کنار همین فایل: ch1-part1.tex, ch1-part2.tex, ch2.tex
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[top=2.7cm,bottom=2.5cm,left=2.4cm,right=2.4cm,headheight=18pt,headsep=8mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{array,booktabs}
+\usepackage{needspace}
+
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,patterns,decorations.pathmorphing,decorations.markings,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[colorlinks=true,linkcolor=cA,urlcolor=cA]{hyperref}
+
+% xepersian باید آخرین بسته باشد
+\usepackage{xepersian}
+\settextfont{XB Zar}          % در صورت نبودن: XB Niloofar یا B Nazanin
+\setlatintextfont{Times New Roman}
+\setdigitfont{XB Zar}
+
+% ---------------------------------------------------------------------
+%  رنگ‌ها: یک رنگ اصلی برای ساختار، و چهار رنگ متمایز برای نمودارها
+%  (هر رنگ در چاپ سیاه‌وسفید هم روشنایی متفاوتی دارد)
+% ---------------------------------------------------------------------
+\definecolor{cA}{HTML}{1F4E79}   % آبی تیره: ساختار، منحنی اصلی
+\definecolor{cB}{HTML}{B03A2E}   % قرمز آجری: منحنی دوم، نقطه‌های مهم
+\definecolor{cC}{HTML}{1E7B5C}   % سبز کبود: منحنی سوم
+\definecolor{cD}{HTML}{C07A12}   % کهربایی: منحنی چهارم
+\definecolor{cG}{HTML}{6E6A62}   % خاکستری گرم: خطوط کمکی
+
+% ---------------------------------------------------------------------
+%  ماکروهای فیزیکی
+% ---------------------------------------------------------------------
+\newcommand{\dbar}{{\mathchar'26\mkern-12mu d}}   % دیفرانسیل ناکامل
+\newcommand{\degC}{\,^{\circ}\mathrm{C}}
+\newcommand{\degF}{\,^{\circ}\mathrm{F}}
+\newcommand{\degR}{\,\mathrm{R}}
+\newcommand{\unit}[1]{\,\mathrm{#1}}
+\newcommand{\pd}[3]{\left(\frac{\partial #1}{\partial #2}\right)_{#3}}
+
+% ---------------------------------------------------------------------
+%  صفحه‌آرایی: سربرگ و پابرگ
+% ---------------------------------------------------------------------
+\newcommand{\currentchap}{}
+\newcommand{\currentchapnum}{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\small\color{cA}پاسخنامه‌ی ترمودینامیک سیرز و سالینجر\quad\textbar\quad\currentchap}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{{\color{cA}\hrule height\headrulewidth width\headwidth\vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+
+% ---------------------------------------------------------------------
+%  ساختار پاسخنامه
+% ---------------------------------------------------------------------
+\newcounter{shakl}
+
+% آغاز فصل:  \chapteropener{۲}{معادلات حالت}
+\newcommand{\chapteropener}[2]{%
+  \clearpage
+  \renewcommand{\currentchap}{فصل #1\quad #2}%
+  \renewcommand{\currentchapnum}{#1}%
+  \setcounter{shakl}{0}%
+  \phantomsection
+  \addcontentsline{toc}{section}{فصل #1\quad #2}%
+  \thispagestyle{plain}%
+  \begin{center}
+    \vspace*{1.2cm}
+    {\large\color{cA} فصل #1}\par\vspace{6pt}
+    {\Huge\bfseries #2}\par\vspace{10pt}
+    {\color{cA}\rule{0.3\linewidth}{0.8pt}}\par
+    \vspace{1.4cm}
+  \end{center}}
+
+% عنوان هر مسئله:  \problem{2-8}{عنوان کوتاه}
+\newcommand{\problem}[2]{%
+  \par\addvspace{1.6\baselineskip}%
+  \needspace{9\baselineskip}%
+  \phantomsection
+  \addcontentsline{toc}{subsection}{\lr{#1}\quad #2}%
+  \noindent{\color{cA}\rule{\linewidth}{1pt}}\par\nobreak\vspace{2pt}%
+  \noindent{\large\bfseries\color{cA}مسئله‌ی \lr{#1}}\hfill{\small #2}\par\nobreak
+  \vspace{1pt}\noindent{\color{cA!45}\rule{\linewidth}{0.3pt}}\par\nobreak\vspace{4pt}}
+
+% صورت مسئله: متن کوچک‌تر با یک خط عمودی رنگی در حاشیه
+\newtcolorbox{statement}{enhanced, breakable, sharp corners, frame hidden,
+  colback=white, borderline east={1.4pt}{0pt}{cA},
+  left=0pt, right=4mm, top=0pt, bottom=0pt, boxsep=1pt,
+  fontupper=\small, before skip=2pt, after skip=10pt}
+
+% صورت مسئله فقط به‌صورت داده‌ها و خواسته‌ها (بدون بازتولید متن کتاب)
+\newcommand{\dade}[1]{\par\noindent\textbf{\color{cA}داده‌ها:}\enspace #1\par}
+\newcommand{\khaste}[1]{\par\noindent\textbf{\color{cA}خواسته:}\enspace #1\par}
+
+% ایده‌ی حل: زمینه‌ی آبی بسیار روشن، بدون قاب
+\newtcolorbox{keyidea}[1][ایده‌ی حل]{enhanced, breakable, sharp corners, frame hidden,
+  colback=cA!5, left=3mm, right=3mm, top=2mm, bottom=2mm, boxsep=0pt,
+  before upper={\textbf{\color{cA}#1.}\enspace}, before skip=4pt, after skip=8pt}
+
+% خلاصه‌ی پاسخ: قاب نازک رنگی
+\newtcolorbox{finalanswer}{enhanced, breakable, sharp corners, colback=white,
+  colframe=cA, boxrule=0.6pt, left=3mm, right=3mm, top=2mm, bottom=2mm,
+  boxsep=0pt, before upper={\textbf{\color{cA}خلاصه‌ی پاسخ.}\enspace},
+  before skip=10pt, after skip=4pt}
+
+% تذکر: پاراگراف ریز بدون قاب
+\newenvironment{tip}{\par\smallskip\noindent\small\textbf{\color{cB}تذکر.}\enspace}{\par\smallskip}
+
+% بندهای هر مسئله و برچسب نتیجه
+\newcommand{\band}[1]{\par\medskip\noindent\textbf{\color{cA}(#1)}\enspace}
+\newcommand{\verdict}[1]{{\setlength{\fboxsep}{1.6pt}\setlength{\fboxrule}{0.5pt}%
+  \fcolorbox{cA}{cA!6}{\small #1}}}
+
+% شکل‌ها: TikZ داخل محیط لاتین تا جهت راست‌به‌چپ روی آن اثر نگذارد
+\newenvironment{shakl}{\par\medskip\begin{center}\begin{latin}}{\end{latin}\end{center}}
+% شماره‌ی شکل‌های پاسخنامه با نقطه (۲.۳) تا با شکل‌های کتاب (۲-۳) اشتباه نشود
+\newcommand{\shaklcap}[1]{\refstepcounter{shakl}%
+  \begin{center}\small\textbf{\color{cA}شکل \currentchapnum.\arabic{shakl}.}\enspace #1\end{center}\par\smallskip}
+
+% سبک یکنواخت برای همه‌ی نمودارها
+\tikzset{
+  solcurve/.style={line width=1.1pt, cA},
+  solaux/.style={densely dashed, cG, line width=0.6pt},
+  soldot/.style={circle, fill=cB, inner sep=0pt, minimum size=4.2pt},
+  >={Stealth[length=2.4mm]}}
+\pgfplotsset{
+  solaxis/.style={font=\small, grid=major, grid style={cG!18},
+    axis line style={line width=0.5pt}, tick style={line width=0.4pt, black},
+    every axis label/.append style={font=\small},
+    legend style={font=\footnotesize, draw=cG!50, fill=white},
+    cycle list={{cA,mark=*},{cB,mark=square*},{cC,mark=triangle*},{cD,mark=diamond*}}}}
+
+% ابزار رسم لوله‌ی U و J (فصل ۲)
+\newcommand{\utube}[2]{%
+  \fill[cA!8]  (0,#1) rectangle (7,100);
+  \fill[cG!60] (0,-7) rectangle (7,#1);
+  \fill[cG!60] (45,-7) rectangle (52,#2);
+  \fill[cG!60] (0,-7) rectangle (52,0);
+  \draw[very thick] (0,100) -- (0,-7) -- (52,-7) -- (52,130);
+  \draw[very thick] (7,100) -- (7,0) -- (45,0) -- (45,130);
+  \draw[line width=2pt] (0,100) -- (7,100);}
+\newcommand{\jtube}{%
+  \draw[very thick] (0,2) -- (0,-0.35) -- (2.1,-0.35) -- (2.1,6);
+  \draw[very thick] (0.35,2) -- (0.35,0) -- (1.75,0) -- (1.75,6);
+  \draw[line width=2pt] (0,2) -- (0.35,2);
+  \node[above] at (1.925,6) {atm ($h_0$)};}
+\author{S.Mustafa}
+\begin{document}
+
+% ---------------------------------------------------------------------
+%  صفحه‌ی عنوان
+% ---------------------------------------------------------------------
+\begin{titlepage}
+  \centering
+  \vspace*{3.2cm}
+  {\color{cA}\rule{\linewidth}{1.4pt}}\par\vspace{14pt}
+  {\Huge\bfseries\color{cA} پاسخنامه‌ی تشریحی}\par\vspace{12pt}
+  {\Large ترمودینامیک، نظریه‌ی جنبشی و ترمودینامیک آماری}\par\vspace{8pt}
+  {\large\lr{Francis W. Sears \quad\&\quad Gerhard L. Salinger}}\par\vspace{14pt}
+  {\includegraphics[width=0.6\textwidth]{banner}}\par\vspace{14pt}
+  طراحی شده توسط \lr{Claude Opus 5.5} با بازبینی \lr{S. Mustafa}  
+
+\end{titlepage}
+
+\tableofcontents
+
+% ---------------------------------------------------------------------
+\chapteropener{۱}{مفاهیم اساسی}
+\input{ch1}
+
+\chapteropener{۲}{معادلات حالت}
+\input{ch2}
+
+\chapteropener{۳}{قانون اول ترمودینامیک}
+\input{ch3}
+
+\chapteropener{۴}{چند نتیجه از قانون اول}
+\input{ch4}
+
+\end{document}

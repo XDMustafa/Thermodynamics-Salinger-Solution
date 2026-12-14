@@ -1,0 +1,1482 @@
+% =====================================================================
+%  فصل ۲ — معادلات حالت (مسائل ۲-۱ تا ۲-۳۷)
+% =====================================================================
+
+% ---------------------------------------------------------------------
+\problem{2-1}{نسبت $Pv/T$ بخار آب و محاسبه‌ی $R$}
+\begin{statement}
+\dade{$P$ و $v$ بخار آب در $700$، $1150$ و $1600\degF$:}
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$P$ ($\mathrm{lb\,in^{-2}}$) & $v$ در $700\degF$ & در $1150\degF$ & در $1600\degF$ \\
+\midrule
+$500$  & $1.304$  & $1.888$ & $2.442$ \\
+$1000$ & $0.608$  & $0.918$ & $1.215$ \\
+$2000$ & $0.249$  & $0.449$ & $0.601$ \\
+$3000$ & $0.0984$ & $0.289$ & $0.397$ \\
+$4000$ & $0.0287$ & $0.209$ & $0.294$ \\
+$5000$ & $0.0268$ & $0.161$ & $0.233$ \\
+\bottomrule
+\end{tabular}\\[2pt]
+{\small ($v$ برحسب $\mathrm{ft^3\,lb^{-1}}$)}
+\end{center}
+\khaste{$Pv/T$ در هر نقطه (بدون تبدیل یکا) و نمودار آن برحسب $P$؛ برون‌یابی به $P\to0$؛ $R$ برحسب $\mathrm{J\,kilomole^{-1}\,K^{-1}}$.}
+\end{statement}
+
+\begin{keyidea}
+حد $Pv/T$ وقتی $P\to0$ به دما بستگی ندارد. چون $v$ حجم بر واحد \textbf{جرم} است، این حد برابر
+$R/M$ است؛ برای $R$ باید در $M = 18.02$ ضرب کنیم. دما باید مطلق باشد:
+$T(\degR) = t(\degF) + 459.67$.
+\end{keyidea}
+
+\band{۱} دماهای مطلق: $1159.67$، $1609.67$ و $2059.67\degR$. برای نمونه:
+\[ \frac{Pv}{T} = \frac{500\times1.304}{1159.67} = 0.5622\quad
+   \mathrm{lb\,in^{-2}\,ft^3\,lb^{-1}\,{}^\circ R^{-1}} \]
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$P$ ($\mathrm{lb\,in^{-2}}$) & $700\degF$ & $1150\degF$ & $1600\degF$ \\
+\midrule
+$500$  & $0.5622$ & $0.5865$ & $0.5928$ \\
+$1000$ & $0.5243$ & $0.5703$ & $0.5899$ \\
+$2000$ & $0.4294$ & $0.5579$ & $0.5836$ \\
+$3000$ & $0.2546$ & $0.5386$ & $0.5782$ \\
+$4000$ & $0.0990$ & $0.5194$ & $0.5710$ \\
+$5000$ & $0.1156$ & $0.5001$ & $0.5656$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\band{۲} \textbf{نمودار و برون‌یابی}
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[
+    width=11cm, height=7.5cm,
+    xlabel={$P$ (lb\,in$^{-2}$)},
+    ylabel={$Pv/T$ (lb\,in$^{-2}$\,ft$^3$\,lb$^{-1}$\,$^\circ$R$^{-1}$)},
+    xmin=0, xmax=5200, ymin=0, ymax=0.65,
+    grid=major, grid style={cG!18},
+    legend pos=south west, legend style={font=\footnotesize},
+    scaled x ticks=false]
+  \addplot[very thick, cC, mark=*] coordinates
+    {(500,0.5928) (1000,0.5899) (2000,0.5836) (3000,0.5782) (4000,0.5710) (5000,0.5656)};
+  \addlegendentry{$1600^\circ$F}
+  \addplot[very thick, cA, mark=square*] coordinates
+    {(500,0.5865) (1000,0.5703) (2000,0.5579) (3000,0.5386) (4000,0.5194) (5000,0.5001)};
+  \addlegendentry{$1150^\circ$F}
+  \addplot[very thick, cB, mark=triangle*] coordinates
+    {(500,0.5622) (1000,0.5243) (2000,0.4294) (3000,0.2546) (4000,0.0990) (5000,0.1156)};
+  \addlegendentry{$700^\circ$F}
+  \addplot[dashed, cC, forget plot] coordinates {(0,0.5957) (500,0.5928)};
+  \addplot[dashed, cA, forget plot] coordinates {(0,0.6027) (500,0.5865)};
+  \addplot[dashed, cB,  forget plot] coordinates {(0,0.6001) (500,0.5622)};
+  \node[right, font=\footnotesize] at (axis cs:60,0.625) {$\approx 0.596$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{$Pv/T$ بخار آب برحسب فشار؛ خط‌چین‌ها برون‌یابی تا $P=0$.}
+
+منحنی $1600\degF$ تقریباً خطی و کم‌شیب است و قابل اعتمادترین برون‌یابی را می‌دهد:
+\[ 0.5928 + (0.5928 - 0.5899) = 0.5957
+   \quad\Longrightarrow\quad
+   \boxed{\lim_{P\to0}\frac{Pv}{T}\approx0.596\ \mathrm{lb\,in^{-2}\,ft^3\,lb^{-1}\,{}^\circ R^{-1}}} \]
+
+\begin{tip}
+در $700\degF$، نزدیک دمای بحرانی آب ($705\degF$)، بخار در فشار بالا تقریباً مثل مایع رفتار
+می‌کند و $Pv/T$ شدیداً افت می‌کند. فقط حد $P\to0$ به ثابت گاز می‌رسد.
+\end{tip}
+
+\band{۳} با $1\unit{lb\,in^{-2}} = 6894.8\unit{N\,m^{-2}}$، $1\unit{ft^3} = 0.028317\unit{m^3}$،
+$1\unit{lb} = 0.45359\unit{kg}$ و $1\degR = \tfrac59\unit{K}$:
+\[ \frac{R}{M} = 0.596\times\frac{6894.8\times0.028317}{0.45359\times(5/9)} \approx 461.8\unit{J\,kg^{-1}\,K^{-1}} \]
+\[ R = 18.02\times461.8\approx\boxed{8.32\times10^{3}\unit{J\,kilomole^{-1}\,K^{-1}}} \]
+(مقدار پذیرفته‌شده: $8314$؛ اختلاف حدود $0.1$٪.)
+
+% ---------------------------------------------------------------------
+\problem{2-2}{حجم ویژه‌ی مولی $\mathrm{CO_2}$ در فشار بالا}
+\begin{statement}
+\dade{$\mathrm{CO_2}$،\quad $P = 3\times10^7\unit{N\,m^{-2}}$،\quad $T_1 = 340\unit{K}$ (شکل ۲-۱ کتاب)؛\quad $V = 0.5\unit{m^3}$}
+\khaste{(الف) $v$ از روی نمودار؛ (ب) تعداد کیلومول در کپسول؛ (ج) همین تعداد با فرض گاز کامل.}
+\end{statement}
+
+\begin{keyidea}
+منحنی $T_1$ در شکل ۲-۱ کتاب، مقدار $Pv/T$ را در هر فشار می‌دهد. با دانستن $P$ و $T$:
+\[ v = \left(\frac{Pv}{T}\right)_{\text{شکل}}\times\frac{T}{P}. \]
+\end{keyidea}
+
+\band{الف} از روی منحنی $T_1$ در $P = 3\times10^7\unit{N\,m^{-2}}$ مقدار
+$Pv/T\approx5.0\times10^3\unit{J\,kilomole^{-1}\,K^{-1}}$، یعنی حدود $0.6R$، خوانده می‌شود:
+\[ v = (5.0\times10^{3})\times\frac{340}{3\times10^{7}}\approx\boxed{5.7\times10^{-2}\unit{m^3\,kilomole^{-1}}} \]
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis,
+    width=11cm, height=7.2cm,
+    xlabel={$P$ ($10^7$ N\,m$^{-2}$)},
+    ylabel={$Pv/T$ ($10^3$ J\,kilomole$^{-1}$\,K$^{-1}$)},
+    xmin=0, xmax=8, ymin=0, ymax=10, xtick={0,1,...,8}, ytick={0,2,...,10}]
+  \addplot[solcurve, smooth] coordinates
+    {(0,8.31) (0.5,6.6) (1.0,4.4) (1.5,3.0) (2.0,3.3) (3.0,5.0) (4.0,6.4) (5.5,8.31) (6.6,9.7)};
+  \addplot[line width=1.1pt, cB, smooth] coordinates
+    {(0,8.31) (1,6.6) (2,5.5) (3,5.9) (4,6.8) (5,7.6) (6.5,8.31) (8,9.2)};
+  \addplot[line width=1.1pt, cC, smooth] coordinates
+    {(0,8.31) (1,7.9) (2.5,7.5) (4,7.7) (5.5,8.0) (7.5,8.31) (8,8.4)};
+  \addplot[solaux, domain=0:8] {8.31};
+  \node[above, font=\footnotesize] at (axis cs:1.3,8.31) {$R = 8.3143\times10^3$};
+  \node[below, font=\footnotesize, cG] at (axis cs:7.3,8.25) {ideal gas};
+  \draw[densely dotted, cB] (axis cs:3,0) -- (axis cs:3,5.0) -- (axis cs:0,5.0);
+  \node[soldot] at (axis cs:3,5.0) {};
+  \node[right, font=\footnotesize] at (axis cs:3.05,4.7) {$\approx 5.0$};
+  \node[font=\footnotesize, cA] at (axis cs:1.55,2.5) {$T_1 = 340$ K};
+  \node[font=\footnotesize, cB] at (axis cs:2.4,4.9) {$T_2$};
+  \node[font=\footnotesize, cC] at (axis cs:3.2,7.1) {$T_3$};
+  \node[font=\footnotesize] at (axis cs:6.6,1.2) {$T_3 > T_2 > T_1$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{بازسازی شکل ۲-۱ کتاب برای $\mathrm{CO_2}$. هرچه دما پایین‌تر باشد، فرورفتگی منحنی (اثر جاذبه‌ی
+مولکول‌ها) عمیق‌تر است. نقطه‌ی خوانده‌شده روی $T_1$ با کلید جواب‌های کتاب یکی است.}
+
+\band{ب} \[ n = \frac{V}{v} = \frac{0.5}{5.7\times10^{-2}}\approx\boxed{8.8\unit{kilomole}}\quad(\approx390\unit{kg}) \]
+\band{ج} \[ n = \frac{PV}{RT} = \frac{(3\times10^7)(0.5)}{(8314)(340)}\approx\boxed{5.3\unit{kilomole}} \]
+کپسول در واقعیت حدود $8.8/5.3\approx1.7$ برابر گاز کامل جا می‌دهد. در این ناحیه نیروهای جاذبه‌ی
+بین‌مولکولی غالب‌اند و گاز را «تراکم‌پذیرتر» از گاز کامل می‌کنند: $Pv/RT\approx0.6<1$.
+
+\begin{finalanswer}
+(الف) $v\approx5.7\times10^{-2}\unit{m^3\,kilomole^{-1}}$ \quad (ب) $8.8\unit{kilomole}$ \quad (ج) $5.3\unit{kilomole}$
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{2-3}{گاز کامل در فرایند $P = Av$}
+\begin{statement}
+\dade{گاز کامل، حالت اولیه $(P_1, v_1, T_1)$؛ فرایند $P = Av$ با $A$ ثابت؛\quad $T_1 = 200\unit{K}$}
+\khaste{(الف) $A$ برحسب $P_1$، $T_1$، $R$؛ (ب) رسم در صفحه‌ی $P$--$v$؛ (ج) $T$ وقتی $v$ دو برابر شود.}
+\end{statement}
+
+\begin{keyidea}
+دو رابطه هم‌زمان برقرارند: $Pv = RT$ و $P = Av$. با حذف $P$، دما برحسب $v$ به‌دست می‌آید.
+\end{keyidea}
+
+\band{الف} $A = P_1/v_1$ و $v_1 = RT_1/P_1$:\qquad $\boxed{A = \dfrac{P_1^2}{RT_1}}$
+
+\band{ب} $P = Av$ یک \textbf{خط راست گذرنده از مبدأ} است که هم‌دماهای گرم‌تر را یکی‌یکی قطع می‌کند.
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[
+    width=9cm, height=7cm, axis lines=left,
+    xlabel={$v/v_1$}, ylabel={$P/P_1$},
+    xmin=0, xmax=2.6, ymin=0, ymax=3.2, xtick={1,2}, ytick={1,2,3}]
+  \addplot[very thick, cA, domain=0:2.5] {x};
+  \addplot[thick, dashed, cG, domain=0.32:2.6, samples=80] {1/x};
+  \addplot[thick, dashed, cG, domain=1.26:2.6, samples=80] {4/x};
+  \node[font=\footnotesize, above left] at (axis cs:2.6,0.38) {$T_1$};
+  \node[font=\footnotesize, above left] at (axis cs:2.6,1.54) {$4T_1$};
+  \addplot[only marks, mark=*, cB] coordinates {(1,1) (2,2)};
+  \node[right, font=\footnotesize] at (axis cs:1,1) {1 $(v_1,P_1,T_1)$};
+  \node[left,  font=\footnotesize] at (axis cs:2,2) {2 $(2v_1,2P_1,4T_1)$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{فرایند $P = Av$ و دو هم‌دما.}
+
+\band{ج}
+\[ T = \frac{Pv}{R} = \frac{A}{R}v^2\;\Longrightarrow\;\frac{T}{T_1} = \left(\frac{v}{v_1}\right)^2
+   \;\Longrightarrow\;\boxed{T = 4\times200 = 800\unit{K}} \]
+
+% ---------------------------------------------------------------------
+\problem{2-4}{لوله‌ی U: تخلیه‌ی شاخه‌ی راست}
+\begin{statement}
+\dade{لوله‌ی U شکل ۲-۱۸ کتاب، مقطع $1\unit{cm^2}$؛\quad $P_{\text{atm}} = 750\unit{Torr}$؛ شاخه‌ی چپ مسدود، شاخه‌ی راست به خلأ؛ $T$ ثابت}
+\khaste{(الف) پایین‌آمدن جیوه در شاخه‌ی چپ؛ (ب) فشار هوای محبوس.}
+\end{statement}
+
+\begin{shakl}
+\begin{tikzpicture}[x=0.5mm, y=0.5mm, >={Stealth[length=1.8mm]}, font=\small]
+  \begin{scope}
+    \utube{50}{50}
+    \draw[<->] (-6,0)  -- (-6,50)  node[midway, left] {50 cm};
+    \draw[<->] (-6,50) -- (-6,100) node[midway, left] {50 cm air};
+    \node[above] at (48.5,132) {open: 750 Torr};
+    \node at (26,-20) {initial};
+  \end{scope}
+  \begin{scope}[xshift=55mm]
+    \utube{25}{75}
+    \draw[cB, dashed] (0,50) -- (52,50);
+    \draw[<->] (-6,25) -- (-6,100) node[midway, left] {75 cm air};
+    \draw[<->] (58,25) -- (58,75)  node[midway, right] {$2x = 50$ cm};
+    \node[above] at (48.5,132) {to pump: vacuum};
+    \node at (26,-20) {final};
+  \end{scope}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{شکل ۲-۱۸ کتاب (چپ) و حالت نهایی مسئله‌ی ۲-۴ (راست).}
+
+\begin{keyidea}
+$750\unit{Torr} = 75\unit{cmHg}$. اگر سطح چپ $x$ پایین برود، سطح راست $x$ بالا می‌رود و اختلاف
+سطح $2x$ است. چون بالای شاخه‌ی راست خلأ است، فشار هوای محبوس برابر ستون $2x$ جیوه است.
+\end{keyidea}
+
+\band{الف}
+\[ \text{بویل: } P = \frac{75\times50}{50+x},\qquad \text{هیدروستاتیک: } P = 2x \]
+\[ x^2 + 50x - 1875 = 0\;\Longrightarrow\; x = \frac{-50+\sqrt{10000}}{2} = \boxed{25\unit{cm}} \]
+\band{ب} \[ P = 2x = 50\unit{cmHg} = \boxed{500\unit{Torr}} \]
+
+% ---------------------------------------------------------------------
+\problem{2-5}{لوله‌ی U: گرم کردن هوای محبوس}
+\begin{statement}
+\dade{لوله‌ی U شکل ۲-۱۸ کتاب، شاخه‌ی چپ مسدود؛\quad $T_0 = 300\unit{K}$؛\quad $P_{\text{atm}} = 750\unit{Torr}$؛ طول نهایی ستون هوا $60\unit{cm}$}
+\khaste{(الف) دمای $T$؛ (ب) هم‌دماهای $300\unit{K}$ و $T$ و مسیر فرایند در صفحه‌ی $P$--$v$.}
+\end{statement}
+
+\begin{keyidea}
+شاخه‌ی راست باز است. ستون هوا $10\unit{cm}$ بلندتر می‌شود، پس اختلاف سطح جیوه $20\unit{cm}$ و
+فشار هوای محبوس برابر فشار جو به‌علاوه‌ی این ستون است.
+\end{keyidea}
+
+\band{الف}
+\[ P_1 = 75\unit{cmHg},\; L_1 = 50\unit{cm}\;\longrightarrow\; P_2 = 95\unit{cmHg},\; L_2 = 60\unit{cm} \]
+\[ T = 300\times\frac{95\times60}{75\times50} = \boxed{456\unit{K}} \]
+
+\band{ب} در هر لحظه $P = 75 + 2(L - 50)$؛ چون $v\propto L$، مسیر در صفحه‌ی $P$–$v$ یک خط راست
+است که هم‌دمای $300\unit{K}$ را به هم‌دمای $456\unit{K}$ وصل می‌کند.
+
+\begin{shakl}
+\begin{tikzpicture}[>={Stealth[length=1.8mm]}, font=\small]
+  \begin{scope}[x=0.5mm, y=0.5mm]
+    \utube{40}{60}
+    \draw[cB, dashed] (0,50) -- (52,50);
+    \draw[<->] (-6,40) -- (-6,100) node[midway, left] {60 cm air};
+    \draw[<->] (58,40) -- (58,60)  node[midway, right] {20 cm};
+    \node[above] at (48.5,132) {open: 750 Torr};
+  \end{scope}
+  \begin{axis}[at={(5cm,0)}, width=8cm, height=7cm,
+      xlabel={$V$ (cm$^3$)}, ylabel={$P$ (cmHg)},
+      xmin=40, xmax=70, ymin=60, ymax=110, grid=major, grid style={cG!18}]
+    \addplot[thick, dashed, cG, domain=40:62.5, samples=60] {3750/x};
+    \addplot[thick, dashed, cG, domain=51.8:70,  samples=60] {5700/x};
+    \node[font=\footnotesize] at (axis cs:44,90) {300 K};
+    \node[font=\footnotesize] at (axis cs:66,90) {456 K};
+    \addplot[very thick, cB, -{Stealth[length=2.4mm]}]
+      coordinates {(50,75) (60,95)};
+    \addplot[only marks, mark=*, cB] coordinates {(50,75) (60,95)};
+    \node[below right, font=\footnotesize] at (axis cs:50,75) {1};
+    \node[above left,  font=\footnotesize] at (axis cs:60,95) {2};
+  \end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{لوله در حالت نهایی و مسیر فرایند در صفحه‌ی $P$–$V$.}
+
+% ---------------------------------------------------------------------
+\problem{2-6}{لوله‌ی J: ارتفاع جیوه در شاخه‌ی سربسته}
+\begin{statement}
+\dade{لوله‌ی J شکل ۲-۱۹ کتاب، مقطع یکنواخت، هوای اولیه در فشار جو؛ ریختن جیوه تا پرشدن شاخه‌ی باز؛ $T$ ثابت، هوا گاز کامل؛\quad
+$h_0 = 0.75\unit{m}$،\quad $h_1 = 0.25\unit{m}$،\quad $h_2 = 2.25\unit{m}$}
+\khaste{ارتفاع جیوه در شاخه‌ی سربسته.}
+\end{statement}
+
+\begin{shakl}
+\begin{tikzpicture}[x=0.5cm, y=0.5cm, >={Stealth[length=1.8mm]}, font=\small]
+  \begin{scope}
+    \fill[cA!8] (0,0) rectangle (0.35,2);
+    \jtube
+    \draw[<->] (-0.4,0) -- (-0.4,2) node[midway, left] {$h_1$};
+    \draw[<->] (2.5,0)  -- (2.5,6)  node[midway, right] {$h_2$};
+    \node at (1,-1.2) {before};
+  \end{scope}
+  \begin{scope}[xshift=4.5cm]
+    \fill[cA!8]  (0,1.45) rectangle (0.35,2);
+    \fill[cG!60] (0,-0.35) rectangle (0.35,1.45);
+    \fill[cG!60] (1.75,-0.35) rectangle (2.1,6);
+    \fill[cG!60] (0,-0.35) rectangle (2.1,0);
+    \jtube
+    \draw[<->] (-0.4,0)    -- (-0.4,1.45) node[midway, left] {$y$};
+    \draw[<->] (-0.4,1.45) -- (-0.4,2)    node[midway, left] {$h_1-y$};
+    \draw[<->] (2.5,0)     -- (2.5,6)     node[midway, right] {$h_2$};
+    \node at (1,-1.2) {after};
+  \end{scope}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{شکل ۲-۱۹ کتاب: لوله‌ی J، پیش و پس از ریختن جیوه (به مقیاس نیست).}
+
+\begin{keyidea}
+فشارها را برحسب «ارتفاع جیوه» می‌نویسیم. هوای محبوس از طول $h_1$ با فشار $h_0$ به طول $h_1 - y$
+می‌رسد. در ته لوله فشار دو طرف برابر است.
+\end{keyidea}
+
+\[ P = \frac{h_0h_1}{h_1 - y},\qquad P + y = h_0 + h_2
+   \;\Longrightarrow\; y^2 - (h_0+h_1+h_2)\,y + h_1h_2 = 0 \]
+\[ \boxed{y = \tfrac12\Big[(h_0+h_1+h_2) - \sqrt{(h_0+h_1+h_2)^2 - 4h_1h_2}\Big]} \]
+(ریشه‌ی دیگر از $h_1$ بزرگ‌تر است و معنای فیزیکی ندارد.) برای مقادیر عددی:
+\[ y = \frac{3.25 - \sqrt{8.3125}}{2}\approx\boxed{0.183\unit{m}} \]
+
+% ---------------------------------------------------------------------
+\problem{2-7}{قطر لوله‌ی تخلیه در دو دما}
+\begin{statement}
+\dade{$n$ مول گاز کامل، لوله‌ی تخلیه به قطر $d$ در $4\unit{K}$}
+\khaste{قطر لازم برای همان $n$ در $300\unit{K}$.}
+\end{statement}
+\begin{keyidea}[ایده‌ی حل و فرض‌ها]
+فرض: فشار، سرعت جریان و مدت تخلیه در هر دو حالت یکسان است. حجم عبوری با سطح مقطع لوله، یعنی
+$d^2$، متناسب است و حجم $n$ مول در فشار ثابت با $T$.
+\end{keyidea}
+\[ \left(\frac{d'}{d}\right)^2 = \frac{300}{4} = 75\;\Longrightarrow\;\boxed{d' = \sqrt{75}\,d\approx8.66\,d} \]
+این همان جواب کلید کتاب است.
+\begin{tip}
+اگر فرض کنیم سرعت جریان گاز هم با $\sqrt T$ زیاد می‌شود (مثل سرعت گرمایی مولکول‌ها)، آن‌گاه
+$(d'/d)^2 = \sqrt{75}$ و $d'\approx2.9\,d$. کلید کتاب فرض ساده‌تر بالا را به کار برده است.
+\end{tip}
+
+% ---------------------------------------------------------------------
+\problem{2-8}{پنج فرایند در صفحه‌های $P$–$T$ و $T$–$v$}
+\begin{statement}
+\dade{پنج فرایند $ab$، $bc$، $cd$، $da$، $ac$ برای گاز کامل در صفحه‌ی $P$--$v$ (شکل ۲-۲۰ کتاب)}
+\khaste{(الف) رسم در $P$--$T$؛ (ب) رسم در $T$--$v$؛ (ج) نقاط متناظر $a, b, c, d$ روی سطح $P$--$v$--$T$ (شکل ۲-۲ کتاب).}
+\end{statement}
+\begin{tip}
+در شکل ۲-۲۰، چهار ضلع مستطیل $abcd$ و منحنی هم‌دمای $T$ که از $a$ و $c$ می‌گذرد رسم شده‌اند؛ پنج فرایند
+همین‌ها هستند. جای نقطه‌ها: $a=(v_1,P_2)$، $b=(v_2,P_2)$، $c=(v_2,P_1)$ و $d=(v_1,P_1)$. کلید کتاب برای
+مسئله‌ی ۲-۹ هم همین را تأیید می‌کند: $T_a = T_c = 300\unit{K}$، $T_b = 750\unit{K}$ و $T_d = 120\unit{K}$.
+شکل ۲-۲۰ صفحه‌ی $P$–$v$ است و سطح $P$–$v$–$T$ گاز کامل در شکل ۲-۲ کتاب است، پس در بند (ج) نقطه‌ها
+از شکل ۲-۲۰ روی سطح شکل ۲-۲ برده می‌شوند.
+\end{tip}
+
+\begin{keyidea}
+$a$ و $c$ روی هم‌دمای $T$اند. $a\to b$ هم‌فشار ($P_2$)، $b\to c$ هم‌حجم ($v_2$)، $c\to d$ هم‌فشار
+($P_1$)، $d\to a$ هم‌حجم ($v_1$) و $a\to c$ هم‌دما. با $Pv = RT$:
+هم‌فشار در $P$–$T$ افقی و در $T$–$v$ خطی گذرنده از مبدأ است؛ هم‌حجم در $P$–$T$ خطی گذرنده از
+مبدأ و در $T$–$v$ قائم است؛ هم‌دما در $P$–$T$ قائم و در $T$–$v$ افقی است.
+\end{keyidea}
+
+\[ T_a = T_c = T,\qquad T_b = T\,\frac{P_2}{P_1} > T,\qquad T_d = T\,\frac{P_1}{P_2} < T \]
+
+\begin{shakl}
+\begin{tikzpicture}[scale=0.85, transform shape, font=\small,
+    pt/.style={circle, fill, inner sep=1.5pt},
+    mid/.style={postaction={decorate}, decoration={markings,
+                mark=at position 0.55 with {\arrow{Stealth[length=2.4mm]}}}},
+    isobar/.style={very thick, cA, mid},
+    isochore/.style={very thick, cC, mid},
+    isotherm/.style={very thick, cB, mid}]
+  \begin{scope}[x=0.55cm, y=0.3cm]
+    \draw[->] (0,0) -- (7.5,0) node[right] {$v$};
+    \draw[->] (0,0) -- (0,12)  node[above] {$P$};
+    \coordinate (a) at (2.5,10); \coordinate (b) at (6.25,10);
+    \coordinate (c) at (6.25,4); \coordinate (d) at (2.5,4);
+    \draw[isobar] (a) -- (b);  \draw[isochore] (b) -- (c);
+    \draw[isobar] (c) -- (d);  \draw[isochore] (d) -- (a);
+    \draw[isotherm, domain=2.5:6.25, samples=50] plot (\x, {25/\x});
+    \foreach \p/\pos in {a/above left, b/above right, c/below right, d/below left}
+      \node[pt, label={\pos:$\p$}] at (\p) {};
+    \node[below] at (2.5,0) {$v_1$}; \node[below] at (6.25,0) {$v_2$};
+    \node[left] at (0,4) {$P_1$};    \node[left] at (0,10) {$P_2$};
+  \end{scope}
+  \begin{scope}[xshift=5.5cm, x=0.005cm, y=0.3cm]
+    \draw[->] (0,0) -- (820,0) node[right] {$T$};
+    \draw[->] (0,0) -- (0,12)  node[above] {$P$};
+    \coordinate (a) at (300.7,10); \coordinate (b) at (751.7,10);
+    \coordinate (c) at (300.7,4);  \coordinate (d) at (120.3,4);
+    \draw[densely dotted, cG] (0,0) -- (d)  (0,0) -- (c);
+    \draw[isobar] (a) -- (b);  \draw[isochore] (b) -- (c);
+    \draw[isobar] (c) -- (d);  \draw[isochore] (d) -- (a);
+    \draw[isotherm] (a) -- (c);
+    \foreach \p/\pos in {a/above left, b/above right, c/below right, d/above left}
+      \node[pt, label={\pos:$\p$}] at (\p) {};
+    \node[below] at (120.3,0) {$T_d$}; \node[below] at (300.7,0) {$T$};
+    \node[below] at (751.7,0) {$T_b$};
+    \node[left] at (0,4) {$P_1$};      \node[left] at (0,10) {$P_2$};
+  \end{scope}
+  \begin{scope}[xshift=11cm, x=0.55cm, y=0.0045cm]
+    \draw[->] (0,0) -- (7.5,0) node[right] {$v$};
+    \draw[->] (0,0) -- (0,820) node[above] {$T$};
+    \coordinate (a) at (2.5,300.7);  \coordinate (b) at (6.25,751.7);
+    \coordinate (c) at (6.25,300.7); \coordinate (d) at (2.5,120.3);
+    \draw[densely dotted, cG] (0,0) -- (a)  (0,0) -- (d);
+    \draw[isobar] (a) -- (b);  \draw[isochore] (b) -- (c);
+    \draw[isobar] (c) -- (d);  \draw[isochore] (d) -- (a);
+    \draw[isotherm] (a) -- (c);
+    \foreach \p/\pos in {a/above left, b/above right, c/below right, d/below left}
+      \node[pt, label={\pos:$\p$}] at (\p) {};
+    \node[below] at (2.5,0) {$v_1$};  \node[below] at (6.25,0) {$v_2$};
+    \node[left] at (0,120.3) {$T_d$}; \node[left] at (0,300.7) {$T$};
+    \node[left] at (0,751.7) {$T_b$};
+  \end{scope}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{پنج فرایند در صفحه‌های $P$–$v$، $P$–$T$ و $T$–$v$ (با مقادیر مسئله‌ی ۲-۹). آبی: هم‌فشار، سبز: هم‌حجم، قرمز: هم‌دما.
+شکل ۲-۲۰ کتاب فقط خط‌ها را نشان می‌دهد؛ پیکان‌ها جهت دلخواه $a\to b\to c\to d\to a$ را نشان می‌دهند.}
+
+\band{ج}
+روی سطح $P = RT/v$ (شکل ۲-۲ کتاب) سه دسته خط رسم شده است: \textbf{هم‌دماها} (هذلولی‌هایی در صفحه‌های $T$ ثابت)،
+\textbf{هم‌فشارها} و \textbf{هم‌حجم‌ها} (هر دو روی سطح گاز کامل خط راست‌اند). هر نقطه‌ی سطح، محل تقاطع یک
+خط از هر دسته است:
+\begin{itemize}
+\item $a$: تقاطع هم‌فشار $P_2$، هم‌حجم $v_1$ و هم‌دمای $T$؛
+\item $b$: تقاطع هم‌فشار $P_2$، هم‌حجم $v_2$ و هم‌دمای $T_b$ (گرم‌ترین نقطه)؛
+\item $c$: تقاطع هم‌فشار $P_1$، هم‌حجم $v_2$ و هم‌دمای $T$؛
+\item $d$: تقاطع هم‌فشار $P_1$، هم‌حجم $v_1$ و هم‌دمای $T_d$ (سردترین نقطه).
+\end{itemize}
+پس $a$ و $c$ روی یک هم‌دما هستند، $b$ روی هم‌دمای بالاتر و $d$ روی هم‌دمای پایین‌تر.
+\begin{shakl}
+\begin{tikzpicture}[x={(0.62cm,-0.22cm)}, y={(0.055cm,0.05cm)}, z={(0cm,0.36cm)}, font=\small,
+    pt/.style={circle, fill, inner sep=1.5pt}]
+  \draw[->] (0,0,0) -- (8.3,0,0) node[below right] {$v$};
+  \draw[->] (0,0,0) -- (0,72,0) node[above right] {$T$};
+  \draw[->] (0,0,0) -- (0,0,12.5) node[above] {$P$};
+  % هم‌دماها روی سطح
+  \foreach \Tiso/\vmin in {10/0.85,25/2.1,40/3.4,62.5/5.2}
+    \draw[cG!70, thin, domain=\vmin:8, samples=40, smooth] plot (\x, \Tiso, {\Tiso/\x});
+  % هم‌حجم‌ها و هم‌فشارها کمکی
+  \draw[cG!70, thin] (2.5,0,0) -- (2.5,30,12);
+  \draw[cG!70, thin] (6.25,0,0) -- (6.25,70,11.2);
+  \draw[cG!70, thin] (1,10,10) -- (7,70,10);
+  \draw[cG!70, thin] (1,4,4) -- (8,32,4);
+  % پنج فرایند
+  \draw[very thick, cA] (2.5,25,10) -- (6.25,62.5,10);
+  \draw[very thick, cC] (6.25,62.5,10) -- (6.25,25,4);
+  \draw[very thick, cA] (6.25,25,4) -- (2.5,10,4);
+  \draw[very thick, cC] (2.5,10,4) -- (2.5,25,10);
+  \draw[very thick, cB, domain=2.5:6.25, samples=40, smooth] plot (\x, 25, {25/\x});
+  \foreach \v/\T/\P/\n/\pos in {2.5/25/10/a/above left, 6.25/62.5/10/b/above right,
+                                6.25/25/4/c/below right, 2.5/10/4/d/below left}
+    \node[pt, label={\pos:$\n$}] at (\v,\T,\P) {};
+  \node[cG, font=\footnotesize, right] at (8,62.5,{62.5/8}) {$T_b$};
+  \node[cG, font=\footnotesize, right] at (8,25,{25/8}) {$T$};
+  \node[cG, font=\footnotesize, right] at (8,10,{10/8}) {$T_d$};
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{نقطه‌های $a$ تا $d$ روی سطح $P$–$v$–$T$ گاز کامل. خطوط خاکستری خطوط شبکه‌ی سطح‌اند (هم‌دماها، هم‌فشارها و
+هم‌حجم‌ها)؛ رنگ‌ها مثل شکل قبل است.}
+
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+نقطه & هم‌فشار & هم‌حجم & هم‌دما \\
+\midrule
+$a$ & $P_2$ & $v_1$ & $T$ \\
+$b$ & $P_2$ & $v_2$ & $T_b$ (بیشترین) \\
+$c$ & $P_1$ & $v_2$ & $T$ \\
+$d$ & $P_1$ & $v_1$ & $T_d$ (کمترین) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ---------------------------------------------------------------------
+\problem{2-9}{مقادیر عددی شکل ۲-۲۰ برای ۴ کیلومول هیدروژن}
+\begin{statement}
+\dade{شکل ۲-۲۰ کتاب؛\quad $P_2 = 10\times10^5\unit{N\,m^{-2}}$،\quad $P_1 = 4\times10^5\unit{N\,m^{-2}}$،\quad
+$v_1 = 2.5\unit{m^3\,kilomole^{-1}}$؛\quad $n = 4$ کیلومول $\mathrm{H_2}$}
+\khaste{(الف) $T$؛ (ب) $v_2$؛ (ج) $T_b$ و $T_d$؛ (د) $V_a$؛ (هـ) جرم هیدروژن.}
+\end{statement}
+\band{الف} \[ T = \frac{P_2v_1}{R} = \frac{(10\times10^5)(2.5)}{8314}\approx\boxed{301\unit{K}} \]
+\band{ب} \[ v_2 = \frac{P_2v_1}{P_1} = \boxed{6.25\unit{m^3\,kilomole^{-1}}} \]
+\band{ج} \[ T_b = \frac{(10\times10^5)(6.25)}{8314}\approx\boxed{752\unit{K}},\qquad
+             T_d = \frac{(4\times10^5)(2.5)}{8314}\approx\boxed{120\unit{K}} \]
+(بررسی: $T_bT_d = T^2$.)
+\band{د} \[ V = nv_1 = 4\times2.5 = \boxed{10\unit{m^3}} \]
+\band{هـ} \[ m = 4\times2.016\approx\boxed{8.06\unit{kg}} \]
+\begin{finalanswer}
+(الف) $T\approx300\unit{K}$ \quad (ب) $v_2 = 6.25\unit{m^3\,kilomole^{-1}}$ \quad (ج) $T_b\approx750\unit{K}$،
+$T_d\approx120\unit{K}$ \quad (د) $10\unit{m^3}$ \quad (هـ) $\approx8\unit{kg}$ (مطابق کلید کتاب).
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{2-10}{کپسول اکسیژن}
+\begin{statement}
+\dade{$\mathrm{O_2}$ (گاز کامل)،\quad $V = 0.5\unit{m^3}$،\quad $P = 1.5\times10^6\unit{N\,m^{-2}}$،\quad $t = 20\degC$}
+\khaste{(الف) تعداد کیلومول؛ (ب) جرم؛ (ج) $P$ در $500\degC$؛ (د) کیلومول قابل خروج در $20\degC$ تا رسیدن $P$ به ۱۰٪ مقدار اولیه.}
+\end{statement}
+\begin{keyidea}
+در هر چهار بند فقط $PV = nRT$ لازم است، با دمای مطلق $T = 293.15\unit{K}$ و وزن مولکولی
+$\mathrm{O_2}$ برابر $32$.
+\end{keyidea}
+\band{الف} \[ n = \frac{PV}{RT} = \frac{(1.5\times10^6)(0.5)}{(8314)(293.15)}\approx\boxed{0.308\unit{kilomole}} \]
+\band{ب} \[ m = nM = 0.308\times32\approx\boxed{9.86\unit{kg}} \]
+\band{ج} حجم و تعداد مول‌ها ثابت‌اند، پس $P\propto T$:
+\[ P = 1.5\times10^6\times\frac{773.15}{293.15}\approx\boxed{3.96\times10^{6}\unit{N\,m^{-2}}} \]
+\band{د} در $V$ و $T$ ثابت، $P\propto n$. وقتی فشار به ۱۰٪ برسد، ۹۰٪ گاز خارج شده است:
+\[ \Delta n = 0.9\times0.308\approx\boxed{0.277\unit{kilomole}} \]
+\begin{finalanswer}
+(الف) $0.308\unit{kilomole}$ \quad (ب) $9.86\unit{kg}$ \quad (ج) $3.96\times10^6\unit{N\,m^{-2}}$ \quad (د) $0.277\unit{kilomole}$
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{2-11}{هوای درون استوانه: سه مسیر}
+\begin{statement}
+\dade{هوا (گاز کامل) در استوانه با پیستون؛\quad $P_0 = 2\times10^7\unit{N\,m^{-2}}$،\quad $V_0 = 0.5\unit{m^3}$،\quad $T_0 = 300\unit{K}$}
+\khaste{$V$ و $T$ نهایی برای سه مسیر تا $P = 1\times10^7\unit{N\,m^{-2}}$:
+(الف) هم‌دما؛ (ب) هم‌حجم؛ (د) هم‌حجم تا $1.5\times10^7\unit{N\,m^{-2}}$ و سپس هم‌دما؛ (هـ) رسم همه در $T$--$V$.}
+\end{statement}
+
+\begin{keyidea}
+هوا گاز کامل است و جرمش ثابت است، پس $PV/T$ ثابت می‌ماند. در هر گام یکی از سه متغیر ثابت است و
+دو متغیر دیگر با یک نسبت ساده تغییر می‌کنند.
+\end{keyidea}
+\band{الف} \textbf{هم‌دما:} $PV$ ثابت است:
+\[ V = 0.5\times\frac{2}{1} = \boxed{1.0\unit{m^3}},\quad T = 300\unit{K} \]
+\band{ب} \textbf{هم‌حجم:} $P/T$ ثابت است:
+\[ T = 300\times\frac12 = \boxed{150\unit{K}},\quad V = 0.5\unit{m^3} \]
+\band{د} \textbf{هم‌حجم، سپس هم‌دما:}
+\[ T = 300\times\frac{1.5}{2} = \boxed{225\unit{K}}\;\longrightarrow\;
+   V = 0.5\times\frac{1.5}{1} = \boxed{0.75\unit{m^3}} \]
+\band{هـ} هر سه حالت نهایی روی هم‌فشار $10^7\unit{N\,m^{-2}}$ قرار دارند، یعنی روی خط $T = 300\,V$
+($T$ برحسب کلوین و $V$ برحسب $\mathrm{m^3}$). گام‌های هم‌دما افقی‌اند و گام‌های هم‌حجم قائم.
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis,
+    width=10.5cm, height=7.5cm, axis lines=left,
+    xlabel={$V$ (m$^3$)}, ylabel={$T$ (K)},
+    xmin=0, xmax=1.2, ymin=0, ymax=360,
+    xtick={0.25,0.5,0.75,1.0}, ytick={150,225,300}]
+  \addplot[solaux, domain=0:1.15] {300*x};
+  \node[font=\footnotesize, cG, rotate=33, anchor=south] at (axis cs:0.35,105) {$P=10^7$ N\,m$^{-2}$};
+  \draw[->, very thick, cA] (axis cs:0.5,300) -- (axis cs:0.995,300);
+  \draw[->, very thick, cC] (axis cs:0.5,300) -- (axis cs:0.5,152);
+  \draw[->, very thick, cB] (axis cs:0.515,294) -- (axis cs:0.515,225) -- (axis cs:0.745,225);
+  \node[soldot, fill=black] at (axis cs:0.5,300) {};
+  \node[above left,  font=\footnotesize] at (axis cs:0.5,300)  {start};
+  \node[above,       font=\footnotesize, cA] at (axis cs:1.0,300)  {(a)};
+  \node[left,        font=\footnotesize, cC] at (axis cs:0.5,150)  {(b)};
+  \node[below right, font=\footnotesize, cB] at (axis cs:0.75,225) {(d)};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{سه مسیر در صفحه‌ی $T$–$V$؛ همه به خط هم‌فشار $10^7\unit{N\,m^{-2}}$ ختم می‌شوند. برچسب‌ها با بندهای کتاب
+یکی‌اند: (a) الف، (b) ب، (d) د.}
+\begin{finalanswer}
+(الف) $1\unit{m^3}$ و $300\unit{K}$ \quad (ب) $150\unit{K}$ و $0.5\unit{m^3}$ \quad (د) $225\unit{K}$ و $0.75\unit{m^3}$
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{2-12}{قانون دالتون و فشار جزئی}
+\begin{statement}
+\dade{حجم $V$، دمای $T$؛ $n_A$ و $n_B$ مول از دو گاز کامل بی‌واکنش}
+\khaste{(الف) $P = P_A + P_B$؛ (ب) $P_A = x_A P$.}
+\end{statement}
+\begin{keyidea}
+فشار جزئی $P_A$ فشاری است که گاز $A$ اگر \textbf{به‌تنهایی} همان حجم را در همان دما پر می‌کرد،
+داشت. در گاز کامل، معادله‌ی حالت فقط به تعداد کل مول‌ها بستگی دارد.
+\end{keyidea}
+
+\begin{shakl}
+\begin{tikzpicture}[font=\small,
+    box/.style={draw, very thick, fill=cA!3, minimum width=2.6cm, minimum height=2.2cm},
+    A/.style={circle, fill=cB, inner sep=1.6pt},
+    B/.style={circle, fill=cA, inner sep=1.6pt}]
+  \node[box, label=above:{$A$ alone}, label=below:{$P_A = n_A RT/V$}] at (0,0) {};
+  \node at (1.75,0) {\Large $+$};
+  \node[box, label=above:{$B$ alone}, label=below:{$P_B = n_B RT/V$}] at (3.5,0) {};
+  \node at (5.25,0) {\Large $=$};
+  \node[box, label=above:{mixture}, label=below:{$P = P_A + P_B$}] at (7,0) {};
+  \foreach \x/\y in {-0.8/0.6, -0.2/-0.5, 0.5/0.3, 0.9/-0.7, -0.6/-0.2, 0.2/0.8} {
+    \node[A] at (\x,\y) {};  \node[A] at (7+\x,\y) {}; }
+  \foreach \x/\y in {-0.9/-0.8, -0.3/0.2, 0.4/-0.3, 0.8/0.7, 0.0/-0.8, -0.7/0.9, 0.6/0.0, -0.1/0.5} {
+    \node[B] at (3.5+\x,\y) {};  \node[B] at (7+\x,\y) {}; }
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{فشار مخلوط برابر مجموع فشارهای جزئی است.}
+
+\band{الف}
+\[ P_A = \frac{n_ART}{V},\quad P_B = \frac{n_BRT}{V},\quad
+   P = \frac{(n_A+n_B)RT}{V} = \frac{n_ART}{V} + \frac{n_BRT}{V}
+   \;\Longrightarrow\;\boxed{P = P_A + P_B} \]
+\band{ب}
+\[ \frac{P_A}{P} = \frac{n_A}{n_A+n_B}\equiv x_A\;\Longrightarrow\;\boxed{P_A = x_AP,\quad P_B = x_BP,\quad x_A + x_B = 1} \]
+
+% ---------------------------------------------------------------------
+\problem{2-13}{درجه‌ی تفکیک بخار ید}
+\begin{statement}
+\dade{درجه‌ی تفکیک $\delta = m_1/m$ (کسر جرمی بخش تک‌اتمی)؛ $M_2$ وزن مولکولی بخش دواتمی؛ داده‌های ید:}
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$t$ ($^\circ$C) & $800$ & $1000$ & $1200$ \\
+$PV/m$ ($\mathrm{J\,kg^{-1}}$) & $3.72\times10^4$ & $5.08\times10^4$ & $7.30\times10^4$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\khaste{(الف) اثبات $PV = (\delta+1)(m/M_2)RT$ با قانون دالتون؛ (ب) $\delta$ برحسب $t$ و نمودار آن.}
+\end{statement}
+\begin{keyidea}
+هر مولکول تفکیک‌شده دو ذره می‌دهد؛ جرم کل ثابت ولی تعداد مول‌ها بیشتر می‌شود. $M_1 = M_2/2$.
+\end{keyidea}
+\band{الف}
+\[ n_1 = \frac{\delta m}{M_2/2} = \frac{2\delta m}{M_2},\quad n_2 = \frac{(1-\delta)m}{M_2}
+   \;\Longrightarrow\; n = (1+\delta)\frac{m}{M_2}
+   \;\Longrightarrow\;\boxed{PV = (\delta+1)\frac{m}{M_2}RT} \]
+\band{ب} $\delta = \dfrac{PV}{m}\cdot\dfrac{M_2}{RT} - 1$ با $M_2 = 253.8$:
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$t$ ($^\circ$C) & $T$ (K) & $PVM_2/mRT$ & $\delta$ \\
+\midrule
+$800$  & $1073.15$ & $1.058$ & $0.058$ \\
+$1000$ & $1273.15$ & $1.218$ & $0.218$ \\
+$1200$ & $1473.15$ & $1.513$ & $0.513$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[
+    width=9cm, height=6.5cm, xlabel={$t$ ($^\circ$C)}, ylabel={$\delta$},
+    xmin=700, xmax=1300, ymin=0, ymax=0.6, grid=major, grid style={cG!18},
+    nodes near coords, point meta=explicit symbolic,
+    every node near coord/.append style={font=\footnotesize, anchor=south east}]
+  \addplot[very thick, cA, mark=*, mark options={cB}, smooth]
+    coordinates {(800,0.058) [0.058] (1000,0.218) [0.218] (1200,0.513) [0.513]};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{درجه‌ی تفکیک بخار ید برحسب دما.}
+\begin{finalanswer}
+$\delta\approx0.06$ در $800\degC$، $0.22$ در $1000\degC$ و $0.51$ در $1200\degC$ (مطابق کلید کتاب). با گرم شدن،
+تفکیک به سرعت زیاد می‌شود.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{2-14}{فشار $\mathrm{CO_2}$ با گاز کامل و واندروالس}
+\begin{statement}
+\dade{$\mathrm{CO_2}$،\quad $t = 137\degC$،\quad $v = 0.0700\unit{m^3\,kilomole^{-1}}$}
+\khaste{$P$ با (الف) گاز کامل؛ (ب) واندروالس؛ (ج) $Pv/T$ هر دو و مقایسه با شکل ۲-۱ کتاب.}
+\end{statement}
+\begin{keyidea}
+\[ P = \frac{RT}{v-b} - \frac{a}{v^2} \]
+ثابت‌های $\mathrm{CO_2}$ از جدول ۲-۱ کتاب: $a = 366\times10^3\unit{J\,m^3\,kilomole^{-2}}$ و
+$b = 0.0429\unit{m^3\,kilomole^{-1}}$. دمای مطلق $T = 410.15\unit{K}$ است.
+\end{keyidea}
+\band{الف} $RT = 8314\times410.15 = 3.410\times10^6\unit{J\,kilomole^{-1}}$:
+\[ P = \frac{RT}{v} = \frac{3.410\times10^6}{0.0700}\approx\boxed{4.87\times10^{7}\unit{N\,m^{-2}}} \]
+\band{ب} دو جمله‌ی معادله را جدا حساب می‌کنیم:
+\[ \frac{RT}{v-b} = \frac{3.410\times10^6}{0.0271} = 12.58\times10^7,\qquad
+   \frac{a}{v^2} = \frac{3.66\times10^5}{0.0049} = 7.47\times10^7 \]
+\[ P\approx\boxed{5.11\times10^{7}\unit{N\,m^{-2}}} \]
+جمله‌ی حجم مولکول‌ها ($b$) فشار را حدود ۲٫۶ برابر بالا می‌برد و جمله‌ی جاذبه ($a/v^2$) بیشتر این
+افزایش را خنثی می‌کند. نتیجه فقط حدود ۵٪ بیشتر از گاز کامل است.
+\band{ج} \textbf{مقادیر محاسبه‌شده:}
+\[ \text{کامل: } \frac{Pv}{T} = R = 8.31\times10^3,\qquad
+   \text{واندروالس: } \frac{(5.11\times10^7)(0.0700)}{410.15}\approx8.72\times10^3\quad
+   \mathrm{J\,kilomole^{-1}\,K^{-1}} \]
+\textbf{مقادیر تجربی از شکل ۲-۱.} روی منحنی $T_2 = 137\degC$ در همان دو فشار می‌خوانیم:
+\[ P = 4.87\times10^7:\;\; \frac{Pv}{T}\approx7.5\times10^3,\qquad
+   P = 5.11\times10^7:\;\; \frac{Pv}{T}\approx7.7\times10^3 . \]
+هر دو مقدار محاسبه‌شده بیشتر از تجربه‌اند: گاز کامل حدود ۱۱٪ و واندروالس حدود ۱۴٪. پس در این چگالی بالا
+(حدود $630\unit{kg\,m^{-3}}$، نزدیک چگالی مایع) معادله‌ی واندروالس از گاز کامل هم بدتر عمل می‌کند.
+
+\textbf{مقایسه‌ی دقیق‌تر در همان حجم ویژه.} گاز واقعی در $v = 0.0700$ نقطه‌ای از منحنی $T_2$ است که
+\[ \frac{Pv}{T} = \frac{0.0700}{410.15}\,P = 1.71\times10^{-4}\,P \]
+باشد. این یک خط راست از مبدأ است. محل برخورد آن با منحنی $T_2$، فشار واقعی را می‌دهد:
+\[ P_{\text{تجربی}}\approx4.0\times10^{7}\unit{N\,m^{-2}},\qquad \left(\frac{Pv}{T}\right)_{\text{تجربی}}\approx6.8\times10^{3}\approx0.82R . \]
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis,
+    width=10.5cm, height=7cm,
+    xlabel={$P$ ($10^7$ N\,m$^{-2}$)},
+    ylabel={$Pv/T$ ($10^3$ J\,kilomole$^{-1}$\,K$^{-1}$)},
+    xmin=0, xmax=6, ymin=4, ymax=10, xtick={0,1,...,6}, ytick={4,5,...,10},
+    legend pos=north west, legend cell align=left]
+  \addplot[line width=1.1pt, cB, smooth] coordinates
+    {(0,8.31) (1,6.6) (2,5.5) (3,5.9) (4,6.8) (5,7.6) (6,8.08)};
+  \addlegendentry{$T_2 = 410$ K (experiment)}
+  \addplot[line width=0.9pt, cC, domain=2.5:5.8] {1.707*x};
+  \addlegendentry{$v = 0.0700$: $Pv/T = 1.71\,P$}
+  \addplot[solaux, domain=0:6, forget plot] {8.31};
+  \addplot[only marks, mark=square*, mark size=2.2pt, cA] coordinates {(4.87,8.31) (5.11,8.72)};
+  \addlegendentry{calculated (ideal, vdW)}
+  \node[soldot] at (axis cs:4.0,6.83) {};
+  \node[below right, font=\footnotesize] at (axis cs:4.0,6.83) {real: $(4.0,\,6.8)$};
+  \node[above left, font=\footnotesize, cA] at (axis cs:4.87,8.31) {ideal};
+  \node[above, font=\footnotesize, cA] at (axis cs:5.11,8.72) {vdW};
+  \draw[densely dotted, cB] (axis cs:4.87,7.5) -- (axis cs:4.87,8.31);
+  \draw[densely dotted, cB] (axis cs:5.11,7.7) -- (axis cs:5.11,8.72);
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{مقایسه با تجربه. مربع‌ها مقادیر محاسبه‌شده‌اند و نقطه‌چین‌ها فاصله‌ی آن‌ها را تا منحنی تجربی در همان
+فشار نشان می‌دهند. حالت واقعی با همین حجم ویژه، محل برخورد خط سبز با منحنی است.}
+\begin{tip}
+کلید کتاب فقط مقادیر محاسبه‌شده را می‌دهد: $8.31\times10^3$ و $8.70\times10^3$. اختلاف با $8.72$ از گرد کردن
+$R$ و $T$ است. عددهای تجربی از خواندن شکل‌اند و تا حدود $\pm0.2\times10^3$ دقت دارند.
+\end{tip}
+\begin{finalanswer}
+(الف) $4.87\times10^7\unit{N\,m^{-2}}$ \quad (ب) $5.11\times10^7\unit{N\,m^{-2}}$ \quad
+(ج) $Pv/T = 8.31\times10^3$ و $8.72\times10^3$، در برابر مقدار تجربی حدود $7.5\times10^3$ تا $7.7\times10^3$ در همان فشارها.
+در همان حجم ویژه، فشار واقعی حدود $4.0\times10^7\unit{N\,m^{-2}}$ است.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{2-15}{تراکم هم‌دمای بخار آب در $-10\degC$}
+\begin{statement}
+\dade{بخار آب در استوانه با پیستون،\quad $t = -10\degC$ (شکل ۲-۱۰ کتاب)}
+\khaste{توصیف تغییرات در تراکم هم‌دما و رسم تقریباً به‌مقیاس در $P$--$v$.}
+\end{statement}
+\begin{keyidea}
+$-10\degC = 263.15\unit{K}$ زیر نقطه‌ی سه‌گانه‌ی آب ($273.16\unit{K}$) است. پس با تراکم، بخار مستقیماً به
+\textbf{یخ} تبدیل می‌شود و از مایع نمی‌گذرد. آب دو ویژگی غیرعادی دارد که بقیه‌ی مسیر را تعیین می‌کند:
+\begin{itemize}
+\item یخ معمولی (یخ \lr{I}) از آب مایع \textbf{کم‌چگال‌تر} است. پس شیب منحنی ذوب منفی است و فشار کافی،
+      یخ را در دمای زیر صفر \textbf{ذوب} می‌کند.
+\item در فشارهای بالا چند شکل بلوری دیگر هست (یخ‌های \lr{III}، \lr{V}، \lr{VI} و \lr{VII})، هر کدام
+      چگال‌تر از قبلی.
+\end{itemize}
+در هر گذار فاز، هم‌دما در صفحه‌ی $P$–$v$ یک \textbf{خط افقی} است: فشار ثابت می‌ماند و حجم کم می‌شود تا
+فاز قبلی تمام شود.
+\end{keyidea}
+
+\band{۱} \textbf{بخار.} $P$ تقریباً مثل گاز کامل با $1/v$ زیاد می‌شود:
+$Pv\approx RT = 8314\times263.15 = 2.19\times10^6\unit{J\,kilomole^{-1}}$.
+
+\band{۲} \textbf{چگالش مستقیم به یخ \lr{I}.} در فشار بخار یخ در $-10\degC$،
+\[ P\approx260\unit{N\,m^{-2}}\ (\approx2\unit{Torr}),\qquad v_{\text{بخار}}\approx\frac{RT}{P}\approx8.4\times10^3\unit{m^3\,kilomole^{-1}}, \]
+بلورهای یخ روی دیواره‌ها تشکیل می‌شوند. فشار ثابت می‌ماند تا همه‌ی بخار یخ شود
+($v_{\text{یخ}}\approx0.0196\unit{m^3\,kilomole^{-1}}$). حجم در این گام حدود $4\times10^5$ برابر کم می‌شود.
+
+\band{۳} \textbf{یخ \lr{I}.} یخ تقریباً تراکم‌ناپذیر است؛ فشار با کاهش اندک حجم بسیار زیاد می‌شود (منحنی تقریباً قائم).
+
+\band{۴} \textbf{ذوب فشاری.} در حدود $1.1\times10^8\unit{N\,m^{-2}}$ ($\approx1100\unit{atm}$) یخ \lr{I} در همان
+$-10\degC$ شروع به ذوب می‌کند. چون مایع چگال‌تر است، حجم در فشار ثابت از حدود $0.0194$ به $0.0172$ کم می‌شود.
+
+\band{۵} \textbf{آب مایع.} مایع فشرده می‌شود و فشار تند بالا می‌رود.
+
+\band{۶} \textbf{انجماد به یخ \lr{V}.} در حدود $4.5\times10^8\unit{N\,m^{-2}}$ مایع دوباره منجمد می‌شود، این بار به یخ \lr{V}
+($v\approx0.0154\to0.0145$). در $-10\degC$ هم‌دما از کنار ناحیه‌ی یخ \lr{III} نمی‌گذرد، چون آن ناحیه فقط بین
+حدود $-22$ و $-17\degC$ با مایع هم‌مرز است.
+
+\band{۷} \textbf{یخ \lr{V} $\to$ یخ \lr{VI}.} در حدود $6.2\times10^8\unit{N\,m^{-2}}$ یک گذار جامد–جامد رخ می‌دهد ($v\approx0.0144\to0.0138$).
+
+\band{۸} \textbf{یخ \lr{VI} $\to$ یخ \lr{VII}.} در حدود $2\times10^9\unit{N\,m^{-2}}$ ($\approx20000\unit{atm}$) آخرین گذار نشان‌داده‌شده
+در شکل کتاب رخ می‌دهد ($v\approx0.0124\to0.0113$). (در داده‌های امروزی، شکل پایدار این فاز در دمای زیر حدود $5\degC$ را
+یخ \lr{VIII} می‌نامند.)
+
+\begin{center}
+\small
+\begin{tabular}{cccc}
+\toprule
+گذار & $P$ ($\mathrm{N\,m^{-2}}$) & $v$ پیش و پس ($\mathrm{m^3\,kilomole^{-1}}$) & جهت تغییر حجم \\
+\midrule
+بخار $\to$ یخ \lr{I} & $2.6\times10^{2}$ & $8.4\times10^3\to0.0196$ & کاهش بسیار زیاد \\
+یخ \lr{I} $\to$ مایع & $1.1\times10^{8}$ & $0.0194\to0.0172$ & کاهش ($\approx11\%$) \\
+مایع $\to$ یخ \lr{V} & $4.5\times10^{8}$ & $0.0154\to0.0145$ & کاهش \\
+یخ \lr{V} $\to$ یخ \lr{VI} & $6.2\times10^{8}$ & $0.0144\to0.0138$ & کاهش \\
+یخ \lr{VI} $\to$ یخ \lr{VII} & $\approx2\times10^{9}$ & $0.0124\to0.0113$ & کاهش \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{رسم «به مقیاس».} فشار از حدود $10^2$ تا $10^{10}\unit{N\,m^{-2}}$ و حجم از حدود $10^4$ تا $10^{-2}$ تغییر می‌کند،
+پس روی محورهای خطی رسم‌شدنی نیست. شکل چپ هر دو محور را لگاریتمی می‌گیرد. شکل راست بخش جامد و مایع را با
+محور $v$ خطی بزرگ‌نمایی می‌کند، چون همه‌ی گذارهای پس از گام ۲ در گستره‌ی باریک $0.011$ تا $0.020$ رخ می‌دهند.
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{loglogaxis}[solaxis,
+    width=8.2cm, height=7.4cm,
+    xlabel={$v$ (m$^3$\,kilomole$^{-1}$)}, ylabel={$P$ (N\,m$^{-2}$)},
+    xmin=0.005, xmax=3e4, ymin=50, ymax=1e10]
+  \addplot[line width=1.1pt, cA, domain=8.4e3:2.5e4, samples=10] {2.19e6/x};
+  \addplot[line width=1.1pt, cB] coordinates {(8.4e3,260) (0.0196,260)};
+  \addplot[line width=1.1pt, cC] coordinates
+    {(0.0196,260) (0.0194,1.1e8) (0.0172,1.1e8) (0.0154,4.5e8) (0.0145,4.5e8)
+     (0.0144,6.2e8) (0.0138,6.2e8) (0.0124,2e9) (0.0113,2e9) (0.0108,6e9)};
+  \draw[solaux] (axis cs:0.009,1e2) rectangle (axis cs:0.022,9e9);
+  \node[font=\footnotesize, cA, above] at (axis cs:9e3,400) {vapor};
+  \node[font=\footnotesize, cB, below] at (axis cs:10,260) {vapor $\to$ ice I};
+  \node[font=\footnotesize, cB, above] at (axis cs:10,260) {$P\approx 260$ N\,m$^{-2}$};
+  \node[font=\footnotesize, cG, right] at (axis cs:0.022,3e6) {see right};
+\end{loglogaxis}
+\end{tikzpicture}\quad
+\begin{tikzpicture}
+\begin{semilogyaxis}[solaxis,
+    width=7.4cm, height=7.4cm,
+    xlabel={$v$ (m$^3$\,kilomole$^{-1}$)},
+    xmin=0.0105, xmax=0.0205, ymin=50, ymax=1e10,
+    xtick={0.011,0.013,0.015,0.017,0.019},
+    xticklabel style={/pgf/number format/fixed, /pgf/number format/precision=3}]
+  \addplot[line width=1.1pt, cB] coordinates {(0.0205,260) (0.0196,260)};
+  \addplot[line width=1.1pt, cC] coordinates {(0.0196,260) (0.0194,1.1e8)};
+  \addplot[line width=1.1pt, cB] coordinates {(0.0194,1.1e8) (0.0172,1.1e8)};
+  \addplot[line width=1.1pt, cD] coordinates {(0.0172,1.1e8) (0.0154,4.5e8)};
+  \addplot[line width=1.1pt, cB] coordinates {(0.0154,4.5e8) (0.0145,4.5e8)};
+  \addplot[line width=1.1pt, cC] coordinates {(0.0145,4.5e8) (0.0144,6.2e8)};
+  \addplot[line width=1.1pt, cB] coordinates {(0.0144,6.2e8) (0.0138,6.2e8)};
+  \addplot[line width=1.1pt, cC] coordinates {(0.0138,6.2e8) (0.0124,2e9)};
+  \addplot[line width=1.1pt, cB] coordinates {(0.0124,2e9) (0.0113,2e9)};
+  \addplot[line width=1.1pt, cC] coordinates {(0.0113,2e9) (0.0108,6e9)};
+  \node[font=\footnotesize, cC, left]  at (axis cs:0.0194,3e5) {ice I};
+  \node[font=\footnotesize, cB, above] at (axis cs:0.0183,1.1e8) {melting};
+  \node[font=\footnotesize, cD, right] at (axis cs:0.0164,2.3e8) {liquid};
+  \node[font=\footnotesize, cB, below] at (axis cs:0.0150,4.5e8) {L$\to$V};
+  \node[font=\footnotesize, cC, right] at (axis cs:0.0145,5.3e8) {V};
+  \node[font=\footnotesize, cB, above] at (axis cs:0.0141,6.2e8) {V$\to$VI};
+  \node[font=\footnotesize, cC, right] at (axis cs:0.0131,1.1e9) {VI};
+  \node[font=\footnotesize, cB, above] at (axis cs:0.01185,2e9) {VI$\to$VII};
+  \node[font=\footnotesize, cC, right] at (axis cs:0.0110,4e9) {VII};
+\end{semilogyaxis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{هم‌دمای $-10\degC$ آب. چپ: کل مسیر روی محورهای لگاریتمی. راست: بزرگ‌نمایی ناحیه‌ی مستطیل خط‌چین با محور
+$v$ خطی. قطعه‌های افقی (قرمز) گذارهای فازند؛ سبز، فازهای جامد؛ کهربایی، آب مایع.}
+
+\begin{finalanswer}
+بخار $\to$ چگالش مستقیم به یخ \lr{I} در $\approx260\unit{N\,m^{-2}}$ $\to$ یخ \lr{I} $\to$ ذوب فشاری در $\approx1.1\times10^8$
+(با کاهش حجم) $\to$ آب مایع $\to$ انجماد به یخ \lr{V} در $\approx4.5\times10^8$ $\to$ یخ \lr{VI} از $\approx6.2\times10^8$ $\to$
+یخ \lr{VII} از $\approx2\times10^9\unit{N\,m^{-2}}$. در هر گذار، فشار ثابت است و حجم کم می‌شود.
+\end{finalanswer}
+
+% =====================================================================
+%  فصل ۲ (ادامه) — مسائل ۲-۱۶ تا ۲-۲۴
+% =====================================================================
+
+% ---------------------------------------------------------------------
+\problem{2-16}{نمودار $P$–$v$ برای $\mathrm{CO_2}$ و گرم کردن $\mathrm{CO_2}$ جامد}
+\begin{statement}
+\dade{$\mathrm{CO_2}$:\quad $T_c = 304.2\unit{K}$،\quad $P_c = 73.0\times10^5\unit{N\,m^{-2}}$،\quad $v_c = 0.094\unit{m^3\,kilomole^{-1}}$؛\\
+در $299\unit{K}$:\quad $P_{\text{بخار}} = 66\times10^5\unit{N\,m^{-2}}$،\quad $v_\ell = 0.063$،\quad $v_g = 0.2\unit{m^3\,kilomole^{-1}}$؛\\
+نقطه‌ی سه‌گانه:\quad $T = 216\unit{K}$،\quad $P = 5.1\times10^5\unit{N\,m^{-2}}$،\quad $v_s = 0.029$،\quad $v_\ell = 0.037\unit{m^3\,kilomole^{-1}}$؛\\
+برای بند (ب): یک مول جامد در ظرفی با $P = 7\times10^7\,V$، گرم‌شدن آرام تا $310\unit{K}$}
+\khaste{(الف) نمودار $P$--$v$ (هم‌ارز شکل ۲-۵ کتاب)؛ (ب) توصیف تغییرات محتوای ظرف.}
+\end{statement}
+
+\begin{center}
+\small
+\textbf{\color{cA}جدول ۲-۳ کتاب: ثابت‌های بحرانی}، همراه با ستون محاسبه‌شده‌ی $Z_c = P_cv_c/RT_c$\par\smallskip
+\begin{tabular}{lcccc}
+\toprule
+ماده & $T_c$ (K) & $P_c$ ($10^5$ N\,m$^{-2}$) & $v_c$ (m$^3$\,kilomole$^{-1}$) & $Z_c$ \\
+\midrule
+هلیوم ۴ & $5.25$ & $2.26$\,$^{*}$ & $0.0578$ & $0.30$ \\
+هلیوم ۳ & $3.34$ & $1.15$ & $0.0726$ & $0.30$ \\
+هیدروژن & $33.3$ & $12.8$ & $0.0650$ & $0.30$ \\
+ازت & $126.2$ & $33.6$ & $0.0901$ & $0.29$ \\
+اکسیژن & $154.8$ & $50.2$ & $0.078$ & $0.30$ \\
+آمونیاک & $405.5$ & $111.0$ & $0.0725$ & $0.24$ \\
+فریون ۱۲ & $384.7$ & $39.7$ & $0.218$ & $0.27$ \\
+\textbf{دی‌اکسیدکربن} & $\mathbf{304.2}$ & $\mathbf{73.0}$ & $\mathbf{0.094}$ & $\mathbf{0.27}$ \\
+دی‌اکسید گوگرد & $430.7$ & $77.8$ & $0.122$ & $0.27$ \\
+آب & $647.4$ & $209.0$ & $0.056$ & $0.22$ \\
+دی‌سولفید کربن & $552$ & $78$ & $0.170$ & $0.29$ \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+{\footnotesize $^{*}$ در تصویر دریافتی $1.16$ خوانده شده است، ولی مقدار استاندارد $2.26\times10^5$ است و $Z_c = 0.30$ را
+می‌دهد (با $1.16$، $Z_c = 0.15$ می‌شد که با همه‌ی گازهای دیگر ناسازگار است). با کتاب چاپی تطبیق دهید.}
+\end{center}
+\begin{tip}
+ستون آخر نشان می‌دهد $Z_c$ برای همه‌ی گازها در گستره‌ی باریک $0.22$ تا $0.30$ است، در حالی که معادله‌ی واندروالس
+مقدار ثابت $3/8 = 0.375$ را پیش‌بینی می‌کند (مسائل ۲-۲۸ و ۲-۲۹). گازهای ساده (هلیوم، هیدروژن، ازت، اکسیژن)
+نزدیک $0.29$ تا $0.30$ هستند و مولکول‌های قطبی (آب، آمونیاک) کمترین مقدار را دارند. برای آب مقدار
+امروزی $P_c = 220.6\times10^5\unit{N\,m^{-2}}$ است و $Z_c = 0.23$ می‌دهد.
+\end{tip}
+
+\begin{keyidea}
+$v_s = 0.029 < v_l = 0.037$، پس $\mathrm{CO_2}$ هنگام انجماد منقبض می‌شود و نمودارش هم‌شکل شکل
+۲-۵ است. برای یک کیلومول $v = V$، پس مسیر بند (ب) خط راست $P = 7\times10^7\,v$ است که از مبدأ
+می‌گذرد.
+\end{keyidea}
+
+\begin{tip}
+در ترجمه «یک مول» آمده است، ولی حجم‌های ویژه‌ی کتاب برحسب کیلومول‌اند و حل با
+\textbf{یک کیلومول} انجام شده است. با همین فرض، خط مسیر از وسط خط دوفازی $299\unit{K}$ و از کنار
+نقطه‌ی بحرانی می‌گذرد.
+\end{tip}
+
+\band{الف} حجم بخار در نقطه‌ی سه‌گانه داده نشده و با تقریب گاز کامل برآورد شده است:
+$v\approx RT/P = (8314)(216)/(5.1\times10^5)\approx3.5\unit{m^3\,kilomole^{-1}}$.
+\begin{shakl}
+\begin{tikzpicture}
+\begin{loglogaxis}[
+    width=11cm, height=8cm,
+    xlabel={$v$ (m$^3$\,kilomole$^{-1}$)}, ylabel={$P$ (N\,m$^{-2}$)},
+    xmin=0.02, xmax=5, ymin=1e5, ymax=2e7,
+    grid=major, grid style={cG!18}]
+  \addplot[very thick, cA, smooth] coordinates
+    {(0.037,5.1e5) (0.0426,1.79e6) (0.0475,3.49e6) (0.055,5.2e6) (0.063,6.6e6) (0.094,7.3e6)};
+  \addplot[very thick, cA, smooth] coordinates
+    {(0.094,7.3e6) (0.2,6.6e6) (0.251,5.2e6) (0.451,3.49e6) (0.944,1.79e6) (3.5,5.1e5)};
+  \addplot[very thick, cC] coordinates {(0.029,5.1e5) (0.0288,2e7)};
+  \addplot[very thick, cC] coordinates {(0.037,5.1e5) (0.0362,2e7)};
+  \addplot[very thick, cC] coordinates {(0.029,5.1e5) (0.0289,1e5)};
+  \addplot[very thick, black] coordinates {(0.029,5.1e5) (3.5,5.1e5)};
+  \addplot[thick, dashed, cA] coordinates {(0.063,6.6e6) (0.2,6.6e6)};
+  \addplot[very thick, cB, domain=0.028:0.12, samples=2] {7e7*x};
+  \addplot[only marks, mark=*, mark size=1.8pt, cB] coordinates
+    {(0.029,2.03e6) (0.037,2.59e6) (0.046,3.22e6) (0.0943,6.6e6) (0.104,7.3e6) (0.115,8.05e6)};
+  \node[font=\scriptsize, cB, above left] at (axis cs:0.029,2.03e6) {1};
+  \node[font=\scriptsize, cB, above left] at (axis cs:0.037,2.59e6) {2};
+  \node[font=\scriptsize, cB, above left] at (axis cs:0.046,3.22e6) {3};
+  \node[font=\scriptsize, cB, above left] at (axis cs:0.0943,6.6e6) {4};
+  \node[font=\scriptsize, cB, above left] at (axis cs:0.104,7.3e6) {5};
+  \node[font=\scriptsize, cB, above left] at (axis cs:0.115,8.05e6) {6};
+  \fill (axis cs:0.094,7.3e6) circle (2pt);
+  \node[font=\footnotesize, above] at (axis cs:0.094,7.6e6) {C};
+  \node[font=\footnotesize] at (axis cs:0.0235,4e6) {S};
+  \node[font=\footnotesize, rotate=90] at (axis cs:0.0325,1.0e6) {S+L};
+  \node[font=\footnotesize] at (axis cs:0.05,1.3e7) {L};
+  \node[font=\footnotesize] at (axis cs:0.22,2.6e6) {L+V};
+  \node[font=\footnotesize] at (axis cs:2,2.5e6) {V};
+  \node[font=\footnotesize] at (axis cs:0.3,2.5e5) {S+V};
+  \node[font=\footnotesize, above] at (axis cs:1.2,5.1e5) {triple line, 216 K};
+  \node[font=\footnotesize, below] at (axis cs:0.112,6.6e6) {299 K};
+  \node[font=\footnotesize, cB, right] at (axis cs:0.12,9e6) {$P = 7\times10^7\,v$};
+\end{loglogaxis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{نمودار $P$–$v$ برای $\mathrm{CO_2}$ (لگاریتمی، تقریبی). نقطه‌های $250$، $273$ و
+$290\unit{K}$ روی منحنی اشباع از داده‌های واقعی‌اند. خط قرمز مسیر بند (ب) است.}
+
+فشار سه‌گانه ($\approx5\unit{atm}$) از $1\unit{atm}$ بیشتر است، پس $\mathrm{CO_2}$ در فشار جو
+مایع نمی‌شود و یخ خشک مستقیم تصعید می‌شود. همچنین
+$P_cv_c/RT_c = (73\times10^5)(0.094)/(8314\times304.2)\approx0.27$، که با $3/8$ در معادله‌ی
+واندروالس فاصله‌ی زیادی دارد.
+
+\band{ب} حالت روی خط $P = 7\times10^7\,v$ به سمت $v$ بزرگ‌تر می‌رود (شماره‌ها مطابق شکل):
+\begin{enumerate}
+\item \textbf{جامد:} $P\approx7\times10^7\times0.029\approx2.0\times10^6\unit{N\,m^{-2}}$، بالای فشار
+سه‌گانه؛ جامد تصعید نمی‌شود.
+\item \textbf{ذوب} در حدود $217\unit{K}$: $v$ از $0.029$ به $0.037$ و $P$ تا حدود $2.6\times10^6$.
+\item \textbf{فقط مایع:} ظرف پر از مایع است و مایع تا حدود $v\approx0.046$ و $P\approx3.2\times10^6$
+منبسط می‌شود.
+\item \textbf{جوشش} از حدود $270\unit{K}$ (برآورد). در $299\unit{K}$،
+$v = 66\times10^5/7\times10^7 = 0.0943$:
+\[ x = \frac{0.0943-0.063}{0.2-0.063}\approx0.23,\qquad
+   \text{کسر حجمی مایع} = \frac{(0.77)(0.063)}{0.0943}\approx0.51 \]
+\item \textbf{نزدیک نقطه‌ی بحرانی:} در $v_c$ فشار خط $6.6\times10^6$ است (کمی زیر $P_c$) و در
+$P = P_c$، $v = 0.104$. مسیر از کنار نقطه‌ی بحرانی و کمی در سمت بخار می‌گذرد: کدری بحرانی و
+ناپدید شدن منیسک در حدود $304\unit{K}$.
+\item \textbf{شاره‌ی فوق‌بحرانی} تا $310\unit{K}$. برآورد واندروالس: $v\approx0.115$،
+$P\approx8.1\times10^6\unit{N\,m^{-2}}$. گاز کامل $v\approx0.19$ و $P\approx1.3\times10^7$ می‌داد.
+\end{enumerate}
+
+\begin{finalanswer}
+جامد $\to$ ذوب ($\approx217\unit{K}$) $\to$ مایع $\to$ مایع + بخار؛ در $299\unit{K}$: $x\approx0.23$ و
+مایع نیمی از ظرف $\to$ ناپدید شدن منیسک نزدیک $304\unit{K}$ $\to$ شاره‌ی فوق‌بحرانی
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{2-17}{جامد همسانگرد: $\beta = 3\alpha$}
+\begin{statement}
+\khaste{اثبات $\beta = 3\alpha$ برای جامد همسانگرد.}
+\end{statement}
+\begin{keyidea}
+$\beta = \frac1V\pd{V}{T}{P}$ و $\alpha = \frac1L\pd{L}{T}{P}$. در جسم همسانگرد، همه‌ی ابعاد خطی
+با یک ضریب $\alpha$ منبسط می‌شوند.
+\end{keyidea}
+برای مکعب $V = L^3$:
+\[ \pd{V}{T}{P} = 3L^2\pd{L}{T}{P}\;\Longrightarrow\;
+   \frac1V\pd{V}{T}{P} = 3\cdot\frac1L\pd{L}{T}{P}\;\Longrightarrow\;\boxed{\beta = 3\alpha} \]
+\begin{shakl}
+\begin{tikzpicture}[x={(1cm,0)}, y={(0,1cm)}, z={(0.5cm,0.35cm)}, font=\small]
+  \def\s{3.6}
+  \draw[cB, thick, dashed]
+    (0,0,0) -- (\s,0,0) -- (\s,\s,0) -- (0,\s,0) -- cycle
+    (\s,0,0) -- (\s,0,\s) -- (\s,\s,\s) -- (\s,\s,0)
+    (0,\s,0) -- (0,\s,\s) -- (\s,\s,\s);
+  \def\c{3}
+  \filldraw[fill=cA!8, draw=cA, very thick]
+    (0,0,0) -- (\c,0,0) -- (\c,\c,0) -- (0,\c,0) -- cycle;
+  \filldraw[fill=cA!14, draw=cA, very thick]
+    (\c,0,0) -- (\c,0,\c) -- (\c,\c,\c) -- (\c,\c,0) -- cycle;
+  \filldraw[fill=cA!4, draw=cA, very thick]
+    (0,\c,0) -- (0,\c,\c) -- (\c,\c,\c) -- (\c,\c,0) -- cycle;
+  \draw[<->] (0,-0.35,0) -- (\c,-0.35,0) node[midway, below] {$L$};
+  \draw[<->, cB] (-0.35,0,0) -- (-0.35,\s,0)
+    node[midway, left] {$L(1+\alpha\,\Delta T)$};
+  \node[align=left, right] at (4.6,1.6,0)
+    {$V = L^3$\\[2pt] $V' = L^3(1+\alpha\,\Delta T)^3$\\[2pt] $\phantom{V'}\approx V(1+3\alpha\,\Delta T)$};
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{مکعب پیش و پس از گرم شدن.}
+برای هر شکل دلخواه: جسم را از مکعب‌های کوچک می‌سازیم. همه‌ی طول‌ها در $\lambda = 1+\alpha\Delta T$
+ضرب می‌شوند و حجم در $\lambda^3$:
+\[ \frac{\Delta V}{V} = (1+\alpha\Delta T)^3 - 1 = 3\alpha\Delta T + 3\alpha^2\Delta T^2 + \alpha^3\Delta T^3
+   \;\xrightarrow{\;\Delta T\to0\;}\; \beta = 3\alpha \]
+\begin{tip}
+در بلور ناهمسانگرد: $\beta = \alpha_1 + \alpha_2 + \alpha_3$.
+\end{tip}
+
+% ---------------------------------------------------------------------
+\problem{2-18}{$\beta$ و $\kappa$ برحسب چگالی}
+\begin{statement}
+\khaste{اثبات (الف) $\beta = -\dfrac1\rho\pd{\rho}{T}{P}$؛ (ب) $\kappa = \dfrac1\rho\pd{\rho}{P}{T}$.}
+\end{statement}
+\begin{keyidea}
+برای جرم ثابت، $\rho = m/V$ و در نتیجه $d\rho/\rho = -dV/V$.
+\end{keyidea}
+\band{الف}
+\[ \pd{\rho}{T}{P} = -\frac{m}{V^2}\pd{V}{T}{P} = -\frac{\rho}{V}\pd{V}{T}{P}
+   \;\Longrightarrow\;\boxed{-\frac1\rho\pd{\rho}{T}{P} = \frac1V\pd{V}{T}{P} = \beta} \]
+\band{ب}
+\[ \pd{\rho}{P}{T} = -\frac{\rho}{V}\pd{V}{P}{T}
+   \;\Longrightarrow\;\boxed{\frac1\rho\pd{\rho}{P}{T} = -\frac1V\pd{V}{P}{T} = \kappa} \]
+(استثنای معروف: آب بین $0$ و $4\degC$، که در آن $\beta<0$.)
+
+% ---------------------------------------------------------------------
+\problem{2-19}{گرم کردن مس در حجم ثابت}
+\begin{statement}
+\dade{مس، $T: 400\to410\unit{K}$، حجم ثابت؛ $\beta$ و $\kappa$ از شکل ۲-۱۶ کتاب}
+\khaste{تغییر فشار لازم.}
+\end{statement}
+\begin{keyidea}
+\[ dV = \beta V\,dT - \kappa V\,dP = 0\;\Longrightarrow\;\pd{P}{T}{V} = \frac{\beta}{\kappa} \]
+\end{keyidea}
+در بازه‌ی $10\unit{K}$، $\beta$ و $\kappa$ را ثابت می‌گیریم و مقدارشان را در $400\unit{K}$ از شکل ۲-۱۶ کتاب
+می‌خوانیم (شکل زیر):
+\[ \beta(400\unit{K})\approx5.3\times10^{-5}\unit{K^{-1}},\qquad \kappa(400\unit{K})\approx8.0\times10^{-12}\unit{m^2\,N^{-1}} \]
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis,
+    width=10.5cm, height=6.8cm, axis y line*=left,
+    xlabel={$T$ (K)}, ylabel={\color{cA}$\kappa$ ($10^{-12}$ m$^2$\,N$^{-1}$)},
+    xmin=0, xmax=1200, ymin=0, ymax=10, xtick={0,200,...,1200}, ytick={0,2,...,10}]
+  \addplot[solcurve, domain=0:1200] {7 + 0.0025*x};
+  \node[above, font=\small, cA] at (axis cs:150,7.4) {$\kappa$};
+  \draw[densely dotted, cG] (axis cs:400,0) -- (axis cs:400,10);
+  \draw[densely dotted, cG] (axis cs:1000,0) -- (axis cs:1000,10);
+  \node[soldot, fill=cA] at (axis cs:400,8.0) {};
+  \node[soldot, fill=cA] at (axis cs:1000,9.5) {};
+\end{axis}
+\begin{axis}[solaxis, grid=none,
+    width=10.5cm, height=6.8cm, axis y line*=right, axis x line=none,
+    ylabel={\color{cB}$\beta$ ($10^{-5}$ K$^{-1}$)},
+    xmin=0, xmax=1200, ymin=0, ymax=8, ytick={0,2,...,8}]
+  \addplot[line width=1.1pt, cB, domain=0:1200, samples=120] {4.5*tanh(x/90) + 0.0021*x};
+  \node[below, font=\small, cB] at (axis cs:700,5.6) {$\beta$};
+  \node[soldot] at (axis cs:400,5.34) {};
+  \node[soldot] at (axis cs:1000,6.6) {};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{بازسازی شکل ۲-۱۶ کتاب: $\kappa$ (محور چپ، آبی) و $\beta$ (محور راست، قرمز) برای مس در فشار یک اتمسفر.
+نقطه‌ها مقدارهایی‌اند که در مسائل ۲-۱۹ و ۲-۳۵ به‌کار رفته‌اند.}
+\[ \Delta P = \frac{\beta}{\kappa}\,\Delta T = \frac{5.3\times10^{-5}}{8.0\times10^{-12}}\times10
+   \approx\boxed{6.6\times10^{7}\unit{N\,m^{-2}}}\quad(\approx650\unit{atm}) \]
+یعنی جلوگیری از انبساط فقط با ۱۰ کلوین گرم شدن، فشاری حدود ۶۵۰ اتمسفر لازم دارد. جامدها تقریباً
+تراکم‌ناپذیرند، پس $\kappa$ بسیار کوچک و نسبت $\beta/\kappa$ بسیار بزرگ است.
+\begin{tip}
+عددها از خواندن شکل به‌دست آمده‌اند و حدود ۵٪ دقت دارند. منحنی $\beta$ در شکل بالا با یک رابطه‌ی تقریبی رسم
+شده است که دو انتهای منحنی کتاب را بازتولید می‌کند: صفر در $0\unit{K}$ و حدود $7\times10^{-5}$ در $1200\unit{K}$.
+\end{tip}
+
+% ---------------------------------------------------------------------
+\problem{2-20}{طراحی دماسنج جیوه‌ای}
+\begin{statement}
+\dade{دماسنج جیوه‌ای نزدیک دمای اتاق؛ $\Delta L = 1\unit{cm}$ به ازای $1\degC$؛\quad $\beta_{\mathrm{Hg}} = 2\times10^{-4}\unit{K^{-1}}$ (ثابت)؛\quad $\beta_{\text{شیشه}} = 0$}
+\khaste{طراحی دماسنج (ابعاد مخزن و لوله).}
+\end{statement}
+\begin{keyidea}
+حجم اضافه‌ی جیوه وارد لوله‌ی مویین می‌شود: $A\,\Delta L = \beta V_0\,\Delta T$.
+\end{keyidea}
+\[ \frac{V_0}{A} = \frac{\Delta L/\Delta T}{\beta} = \frac{0.01}{2\times10^{-4}} = \boxed{50\unit{m}} \]
+یک طراحی مشخص:
+\begin{itemize}
+\item لوله‌ی مویین با قطر داخلی $0.2\unit{mm}$: $A = \pi(0.1\times10^{-3})^2\approx3.14\times10^{-8}\unit{m^2}$
+\item حجم جیوه: $V_0 = 50A\approx1.57\times10^{-6}\unit{m^3} = 1.57\unit{cm^3}$ (حدود $21\unit{g}$)
+\item مخزن کروی: $r = (3V_0/4\pi)^{1/3}\approx0.72\unit{cm}$
+\item طول درجه‌بندی برای $10$ تا $40\degC$: دست‌کم $30\unit{cm}$
+\end{itemize}
+\begin{shakl}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, font=\small]
+  \fill[cG!60] (0,0) circle (0.9);
+  \draw[very thick] (0,0) circle (0.9);
+  \fill[cG!60] (0.85,-0.08) rectangle (6,0.08);
+  \draw[very thick] (0.88,0.15) -- (11,0.15) (0.88,-0.15) -- (11,-0.15);
+  \draw[very thick] (11,-0.15) -- (11,0.15);
+  \foreach \i/\t in {0/20,1/21,2/22,3/23,4/24,5/25,6/26,7/27,8/28} {
+    \draw (3+\i,0.15) -- (3+\i,0.45);
+    \node[above, font=\scriptsize] at (3+\i,0.45) {\t};
+  }
+  \node[above, font=\scriptsize] at (12.2,0.45) {$^\circ$C};
+  \draw[<->] (5,-0.45) -- (6,-0.45) node[midway, below] {1 cm};
+  \node[below] at (0,-1.0) {$V_0 \approx 1.57$ cm$^3$};
+  \node[below, align=center] at (8.5,-0.9)
+    {capillary: $d = 0.2$ mm, $A \approx 3.14\times10^{-8}$ m$^2$\\[2pt]
+     $V_0/A = 1/\beta = 50$ m};
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{طرح دماسنج (به مقیاس نیست).}
+\begin{tip}
+در واقعیت $\beta_{\mathrm{Hg}}\approx1.8\times10^{-4}$ و $\beta_{\mathrm{glass}}\approx0.25\times10^{-4}\unit{K^{-1}}$
+است و دماسنج انبساط ظاهری (تفاضل این دو) را نشان می‌دهد. پس مخزن واقعی حدود $30$٪ بزرگ‌تر لازم
+است: $V_0/A = 0.01/(1.55\times10^{-4})\approx65\unit{m}$.
+\end{tip}
+
+% ---------------------------------------------------------------------
+\problem{2-21}{ضریب انبساط حجمی گاز واندروالس}
+\begin{statement}
+\khaste{برای گاز واندروالس: (الف) اثبات
+$\beta = \dfrac{Rv^2(v-b)}{RTv^3 - 2a(v-b)^2}$؛ (ب) حد $a = b = 0$.}
+\end{statement}
+\begin{keyidea}
+$P(T,v)$ صریح است. با رابطه‌ی چرخه‌ای:
+$\pd{v}{T}{P} = -\pd{P}{T}{v}\Big/\pd{P}{v}{T}$.
+\end{keyidea}
+\band{الف}
+\[ P = \frac{RT}{v-b} - \frac{a}{v^2}\;\Longrightarrow\;
+   \pd{P}{T}{v} = \frac{R}{v-b},\qquad \pd{P}{v}{T} = -\frac{RT}{(v-b)^2} + \frac{2a}{v^3} \]
+\[ \beta = \frac1v\cdot\frac{R/(v-b)}{RT/(v-b)^2 - 2a/v^3}
+   \;\xrightarrow{\;\times\,v^3(v-b)^2\;}\;
+   \boxed{\beta = \frac{Rv^2(v-b)}{RTv^3 - 2a(v-b)^2}} \]
+\band{ب} \[ \beta = \frac{Rv^3}{RTv^3} = \boxed{\frac1T} \]
+(مخرج در نقطه‌ی بحرانی صفر می‌شود، پس در آنجا $\beta\to\infty$.)
+
+% ---------------------------------------------------------------------
+\problem{2-22}{تراکم‌پذیری گاز واندروالس}
+\begin{statement}
+\khaste{برای گاز واندروالس: (الف) اثبات
+$\kappa = \dfrac{v^2(v-b)^2}{RTv^3 - 2a(v-b)^2}$؛ (ب) حد $a = b = 0$.}
+\end{statement}
+\begin{keyidea}
+$\kappa = -\dfrac1v\pd{v}{P}{T} = -\dfrac{1}{v\,(\partial P/\partial v)_T}$، با مشتق مسئله‌ی ۲-۲۱.
+\end{keyidea}
+\band{الف}
+\[ \kappa = \frac1v\cdot\frac{1}{RT/(v-b)^2 - 2a/v^3}
+   = \frac1v\cdot\frac{v^3(v-b)^2}{RTv^3 - 2a(v-b)^2}
+   \;\Longrightarrow\;\boxed{\kappa = \frac{v^2(v-b)^2}{RTv^3 - 2a(v-b)^2}} \]
+(بررسی: $\beta/\kappa = R/(v-b) = \pd{P}{T}{v}$، مطابق مسئله‌ی ۲-۱۹.)
+\band{ب} \[ \kappa = \frac{v^4}{RTv^3} = \frac{v}{RT} = \boxed{\frac1P} \]
+
+% ---------------------------------------------------------------------
+\problem{2-23}{معادله‌ی حالت $P(v-b) = RT$}
+\begin{statement}
+\dade{$P(v-b) = RT$}
+\khaste{(الف) $\beta$ و $\kappa$؛ (ب) بازیابی همین نتایج از مسائل ۲-۲۱ و ۲-۲۲ با $a = 0$.}
+\end{statement}
+\begin{keyidea}
+$v = RT/P + b$ صریح است؛ مستقیم مشتق می‌گیریم.
+\end{keyidea}
+\band{الف}
+\[ \pd{v}{T}{P} = \frac{R}{P} = \frac{v-b}{T},\qquad \pd{v}{P}{T} = -\frac{RT}{P^2} = -\frac{(v-b)^2}{RT} \]
+\[ \boxed{\beta = \frac{v-b}{vT} = \frac{R}{Pv},\qquad \kappa = \frac{(v-b)^2}{RTv} = \frac{v-b}{Pv}} \]
+هر دو کمتر از مقدار گاز کامل ($1/T$ و $1/P$) هستند.
+\band{ب}
+\[ \beta = \frac{Rv^2(v-b)}{RTv^3} = \frac{v-b}{vT}\;\checkmark,\qquad
+   \kappa = \frac{v^2(v-b)^2}{RTv^3} = \frac{(v-b)^2}{RTv}\;\checkmark \]
+
+% ---------------------------------------------------------------------
+\problem{2-24}{معادله‌ی حالت از روی $\kappa$ و $\beta$}
+\begin{statement}
+\dade{$\kappa = a/v$،\quad $\beta = 2bT/v$ ($a, b$ ثابت)؛ حالت مرجع $(P_0, T_0, v_0)$}
+\khaste{(الف) اثبات $v - bT^2 + aP = \text{const}$؛ (ب) مقدار ثابت.}
+\end{statement}
+\begin{keyidea}
+$\beta$ و $\kappa$ دو مشتق جزئی $v(T,P)$ را می‌دهند؛ $dv$ را می‌نویسیم و انتگرال می‌گیریم.
+\end{keyidea}
+\band{الف}
+\[ dv = \beta v\,dT - \kappa v\,dP = 2bT\,dT - a\,dP \]
+کامل بودن: $\partial(2bT)/\partial P = 0 = \partial(-a)/\partial T$. با انتگرال‌گیری:
+\[ v = bT^2 - aP + C\;\Longrightarrow\;\boxed{v - bT^2 + aP = C} \]
+\band{ب}
+\[ \boxed{C = v_0 - bT_0^2 + aP_0}\;\Longrightarrow\; v = v_0 + b\,(T^2 - T_0^2) - a\,(P - P_0) \]
+
+% =====================================================================
+%  فصل ۲ (ادامه) — مسائل ۲-۲۶ تا ۲-۳۰
+% =====================================================================
+
+%  (کتاب مسئله‌ای با شماره‌ی ۲-۲۵ ندارد.)
+
+% ---------------------------------------------------------------------
+\problem{2-26}{مشتق‌های جزئی معادله‌ی حالت میله‌ی کشیده‌شده}
+\begin{statement}
+\dade{$L = L_0\left[1 + \dfrac{\mathcal{F}}{YA} + \alpha(T - T_0)\right]$ (معادله‌ی ۲-۱۲ کتاب)؛ $Y$ مستقل از $T$}
+\khaste{(الف) $\pd{L}{T}{\mathcal{F}}$؛ (ب) $\pd{L}{\mathcal{F}}{T}$؛ (ج) $dT$ لازم برای $L$ ثابت به ازای $d\mathcal{F}$.}
+\end{statement}
+\begin{keyidea}
+میله سیستمی با سه متغیر $\mathcal{F}$، $L$ و $T$ است (مثل $P$، $V$، $T$ برای گاز). $L$ صریح است و
+$L_0$، $A$، $Y$ و $\alpha$ ثابت‌اند.
+\end{keyidea}
+\band{الف} \[ \boxed{\pd{L}{T}{\mathcal{F}} = L_0\alpha} \]
+\band{ب} \[ \boxed{\pd{L}{\mathcal{F}}{T} = \frac{L_0}{YA}}\qquad(\text{قانون هوک}) \]
+\band{ج}
+\[ dL = \frac{L_0}{YA}\,d\mathcal{F} + L_0\alpha\,dT = 0
+   \;\Longrightarrow\;\boxed{dT = -\frac{d\mathcal{F}}{\alpha YA}},\qquad \pd{\mathcal{F}}{T}{L} = -\alpha AY \]
+افزایش کشش میله را بلند می‌کند، پس برای ثابت ماندن طول باید آن را سرد کرد.
+
+% ---------------------------------------------------------------------
+\problem{2-27}{ریل راه‌آهن بدون درز انبساط}
+\begin{statement}
+\dade{ریل بدون درز،\quad $\Delta T = 50\unit{K}$،\quad $A = 3.6\times10^{-3}\unit{m^2}$،\quad $Y = 20\times10^{10}\unit{N\,m^{-2}}$،\quad
+$\alpha = 8\times10^{-6}\unit{K^{-1}}$،\quad $L = 15000\unit{m}$}
+\khaste{(الف) $\Delta\mathcal{F}$ با طول ثابت؛ (ب) $\mathcal{F}_{\max}$ اگر $\mathcal{F}_{\min} = 0$؛ (ج) $\Delta L$ ریل آزاد؛ (د) مشتق‌های جزئی لازم.}
+\end{statement}
+\begin{keyidea}
+طول ثابت: $\pd{\mathcal{F}}{T}{L} = -\alpha AY$. کشش ثابت: $\pd{L}{T}{\mathcal{F}} = L_0\alpha$.
+هر دو مستقل از دما هستند، پس تغییرات محدود خطی‌اند.
+\end{keyidea}
+\band{الف}
+\[ |\Delta\mathcal{F}| = \alpha AY\,\Delta T = (8\times10^{-6})(3.6\times10^{-3})(20\times10^{10})(50)
+   \approx\boxed{2.88\times10^{5}\unit{N}} \]
+(تنش متناظر $\alpha Y\Delta T = 8\times10^7\unit{N\,m^{-2}}$ است.)
+\band{ب} \[ \mathcal{F}_{\max T} = 0 - 2.88\times10^5 = \boxed{-2.88\times10^{5}\unit{N}} \]
+کشش منفی یعنی ریل در روز فشرده است؛ همین نیرو می‌تواند باعث کمانش ریل شود.
+\band{ج} \[ \Delta L = L_0\alpha\,\Delta T = (15000)(8\times10^{-6})(50) = \boxed{6\unit{m}} \]
+\band{د} برای (الف) و (ب) $\pd{\mathcal{F}}{T}{L} = -\alpha AY$ و برای (ج) $\pd{L}{T}{\mathcal{F}} = L_0\alpha$.
+اولی با رابطه‌ی چرخه‌ای از دو مشتق مسئله‌ی ۲-۲۶ به‌دست می‌آید.
+
+% ---------------------------------------------------------------------
+\problem{2-28}{ثابت‌های بحرانی گاز واندروالس}
+\begin{statement}
+\khaste{$P_c$، $v_c$، $T_c$ گاز واندروالس برحسب $a$، $b$، $R$.}
+\end{statement}
+\begin{keyidea}
+نقطه‌ی بحرانی نقطه‌ی عطف افقی هم‌دمای بحرانی است:
+$\pd{P}{v}{T} = 0$ و $\left(\partial^2P/\partial v^2\right)_T = 0$.
+\end{keyidea}
+\[ \pd{P}{v}{T} = -\frac{RT}{(v-b)^2} + \frac{2a}{v^3} = 0\;\Longrightarrow\; RT = \frac{2a(v-b)^2}{v^3} \]
+\[ \left(\frac{\partial^2P}{\partial v^2}\right)_T = \frac{2RT}{(v-b)^3} - \frac{6a}{v^4} = 0\;\Longrightarrow\; RT = \frac{3a(v-b)^3}{v^4} \]
+با تقسیم: $1 = 3(v-b)/2v$، پس $v = 3b$. با جای‌گذاری:
+\[ \boxed{v_c = 3b,\qquad T_c = \frac{8a}{27Rb},\qquad P_c = \frac{a}{27b^2}},\qquad
+   \frac{P_cv_c}{RT_c} = \frac38 = 0.375 \]
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[
+    width=10cm, height=7.5cm,
+    xlabel={$v_r = v/v_c$}, ylabel={$P_r = P/P_c$},
+    xmin=0.4, xmax=3.5, ymin=0, ymax=2, grid=major, grid style={cG!18},
+    legend pos=north east, legend style={font=\footnotesize}]
+  \addplot[very thick, cA, domain=0.45:3.5, samples=200] {8*1.1/(3*x-1) - 3/x^2};
+  \addlegendentry{$T_r = 1.1$}
+  \addplot[very thick, black, domain=0.45:3.5, samples=200] {8*1.0/(3*x-1) - 3/x^2};
+  \addlegendentry{$T_r = 1$}
+  \addplot[very thick, cB, domain=0.45:3.5, samples=200] {8*0.9/(3*x-1) - 3/x^2};
+  \addlegendentry{$T_r = 0.9$}
+  \fill (axis cs:1,1) circle (2.5pt);
+  \node[above right, font=\footnotesize] at (axis cs:1,1) {C};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{هم‌دماهای کاهیده‌ی واندروالس، $P_r = 8T_r/(3v_r - 1) - 3/v_r^2$.}
+
+% ---------------------------------------------------------------------
+\problem{2-29}{ثابت $b$ واندروالس برای $\mathrm{CO_2}$ از دو راه}
+\begin{statement}
+\dade{ثابت‌های بحرانی $\mathrm{CO_2}$ (مسئله‌ی ۲-۱۶)}
+\khaste{$b$ واندروالس از (الف) $v_c$؛ (ب) $T_c$ و $P_c$.}
+\end{statement}
+\begin{keyidea}
+از ۲-۲۸: $v_c = 3b$ و $RT_c/P_c = 8b$. داده‌ها: $T_c = 304.2\unit{K}$،
+$P_c = 73.0\times10^5\unit{N\,m^{-2}}$، $v_c = 0.094\unit{m^3\,kilomole^{-1}}$.
+\end{keyidea}
+\band{الف} \[ b = \frac{v_c}{3} = \frac{0.094}{3}\approx\boxed{0.0313\unit{m^3\,kilomole^{-1}}} \]
+\band{ب} \[ b = \frac{RT_c}{8P_c} = \frac{(8314)(304.2)}{8\times73.0\times10^5}\approx\boxed{0.0433\unit{m^3\,kilomole^{-1}}} \]
+دو مقدار حدود ۳۸٪ با هم فرق دارند. علت این است که برای $\mathrm{CO_2}$ واقعی $P_cv_c/RT_c\approx0.27$ است، نه $3/8 = 0.375$. نسبت دو مقدار
+دقیقاً $(8/3)(P_cv_c/RT_c) = 0.271/0.375 = 0.72$ است. مقدار (ب) به مقدار جدول ۲-۱ ($0.0429$) بسیار نزدیک است، چون کتاب $a$ و $b$ جدول را از $T_c$ و $P_c$ حساب کرده است.
+
+% ---------------------------------------------------------------------
+\problem{2-30}{ثابت‌های بحرانی معادله‌ی دیتریسی}
+\begin{statement}
+\dade{معادله‌ی دیتریسی $P(v-b)\exp(a/vRT) = RT$؛ مقادیر تجربی:}
+\begin{center}
+\begin{tabular}{ccccccc}
+\toprule
+ماده & He & H$_2$ & O$_2$ & CO$_2$ & H$_2$O & Hg \\
+\midrule
+$P_cv_c/RT_c$ & $0.327$ & $0.306$ & $0.292$ & $0.277$ & $0.233$ & $0.909$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\khaste{(الف) اثبات $P_c = a/4e^2b^2$، $v_c = 2b$، $T_c = a/4Rb$؛ (ب) مقایسه‌ی $P_cv_c/RT_c$ با جدول.}
+\end{statement}
+\begin{keyidea}
+با $\ln P$ کار می‌کنیم. وقتی $P' = 0$، داریم $P'' = P\,(\ln P)''$؛ پس در نقطه‌ی بحرانی مشتق اول و
+دوم $\ln P$ نسبت به $v$ صفرند.
+\end{keyidea}
+\band{الف}
+\[ \ln P = \ln RT - \ln(v-b) - \frac{a}{RTv} \]
+\[ -\frac{1}{v-b} + \frac{a}{RTv^2} = 0\;\Rightarrow\; RTv^2 = a(v-b),\qquad
+   \frac{1}{(v-b)^2} - \frac{2a}{RTv^3} = 0\;\Rightarrow\; RTv^3 = 2a(v-b)^2 \]
+با تقسیم: $v = 2(v-b)$، پس $v_c = 2b$؛ سپس $RT_c(4b^2) = ab$، پس $T_c = a/4Rb$، و
+\[ P_c = \frac{RT_c}{v_c-b}\exp\!\left(-\frac{a}{RT_cv_c}\right) = \frac{a}{4b^2}\,e^{-2}
+   \;\Longrightarrow\;\boxed{P_c = \frac{a}{4e^2b^2},\quad v_c = 2b,\quad T_c = \frac{a}{4Rb}} \]
+\band{ب}
+\[ \frac{P_cv_c}{RT_c} = \frac{(a/4e^2b^2)(2b)}{a/4b} = \boxed{\frac{2}{e^2}\approx0.271} \]
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[
+    width=10cm, height=6.5cm, ybar, bar width=16pt,
+    symbolic x coords={He,H2,O2,CO2,H2O},
+    xticklabels={He, H$_2$, O$_2$, CO$_2$, H$_2$O}, xtick=data,
+    ymin=0, ymax=0.42, ylabel={$P_c v_c / R T_c$},
+    nodes near coords, every node near coord/.append style={font=\footnotesize},
+    enlarge x limits=0.15]
+  \addplot[fill=cA!25, draw=black] coordinates
+    {(He,0.327) (H2,0.306) (O2,0.292) (CO2,0.277) (H2O,0.233)};
+  \draw[cB, thick, dashed] (rel axis cs:0,0.893) -- (rel axis cs:1,0.893)
+    node[pos=0.02, above right, font=\footnotesize] {van der Waals: $3/8$};
+  \draw[cA, thick, dashed] (rel axis cs:0,0.645) -- (rel axis cs:1,0.645)
+    node[pos=0.98, above left, font=\footnotesize] {Dieterici: $2/e^2$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{مقادیر تجربی در برابر واندروالس و دیتریسی (جیوه، $0.909$، بیرون از شکل است).}
+برای بیشتر گازها ($0.23$ تا $0.33$)، دیتریسی بسیار بهتر از واندروالس است. برای $\mathrm{CO_2}$ و
+$\mathrm{O_2}$ خطای آن چند درصد است، در حالی که خطای واندروالس ۲۸ تا ۳۵ درصد است. جیوه کاملاً
+استثناست و هیچ‌کدام از دو معادله برایش مناسب نیست.
+
+% =====================================================================
+%  فصل ۲ (ادامه) — مسائل ۲-۳۱ تا ۲-۳۷
+% =====================================================================
+
+% ---------------------------------------------------------------------
+\problem{2-31}{معادله‌ی کاهیده‌ی واندروالس (۲-۳۸)}
+\begin{statement}
+\khaste{استخراج معادله‌ی کاهیده‌ی واندروالس
+$\left(P_r + \dfrac{3}{v_r^2}\right)(3v_r - 1) = 8T_r$.}
+\end{statement}
+\begin{keyidea}
+$P_r = P/P_c$، $v_r = v/v_c$ و $T_r = T/T_c$، با $v_c = 3b$، $P_c = a/27b^2$ و $T_c = 8a/27Rb$
+(مسئله‌ی ۲-۲۸).
+\end{keyidea}
+\[ \left(P + \frac{a}{v^2}\right)(v - b) = RT
+   \;\Longrightarrow\;
+   \left(\frac{a}{27b^2}P_r + \frac{a}{9b^2v_r^2}\right)(3bv_r - b) = \frac{8a}{27b}\,T_r \]
+\[ \frac{a}{27b}\left(P_r + \frac{3}{v_r^2}\right)(3v_r - 1) = \frac{8a}{27b}\,T_r
+   \;\Longrightarrow\;
+   \boxed{\left(P_r + \frac{3}{v_r^2}\right)(3v_r - 1) = 8T_r} \]
+ثابت‌های $a$، $b$ و $R$ حذف شدند: این قانون حالت‌های متناظر است.
+
+% ---------------------------------------------------------------------
+\problem{2-32}{انبساط‌پذیری گاز دیتریسی}
+\begin{statement}
+\dade{رابطه‌ی چرخه‌ای $\pd{V}{P}{T}\pd{P}{T}{V}\pd{T}{V}{P} = -1$؛ معادله‌ی دیتریسی (مسئله‌ی ۲-۳۰)}
+\khaste{(الف) $\beta$ گاز دیتریسی؛ (ب) حد گاز کامل برای $T$ و $v$ بزرگ.}
+\end{statement}
+\begin{keyidea}
+$\pd{v}{T}{P} = -\pd{P}{T}{v}\Big/\pd{P}{v}{T}$. در این نسبت $P$ حذف می‌شود، پس می‌توان
+مشتق‌های $\ln P$ را به کار برد.
+\end{keyidea}
+\band{الف}
+\[ \ln P = \ln R + \ln T - \ln(v-b) - \frac{a}{RTv} \]
+\[ \pd{\ln P}{T}{v} = \frac1T + \frac{a}{RT^2v},\qquad \pd{\ln P}{v}{T} = -\frac{1}{v-b} + \frac{a}{RTv^2} \]
+\[ \beta = \frac1v\cdot\frac{1/T + a/RT^2v}{1/(v-b) - a/RTv^2}
+   \;\xrightarrow{\;\times\,RT^2v^2(v-b)\;}\;
+   \boxed{\beta = \frac{(RTv + a)(v-b)}{T\left[RTv^2 - a(v-b)\right]}} \]
+مخرج در نقطه‌ی بحرانی صفر می‌شود (اولین شرط بحرانی مسئله‌ی ۲-۳۰)، پس آنجا $\beta\to\infty$.
+\band{ب} با $v\gg b$ و $RTv\gg a$: $v - b\to v$ و $e^{a/vRT}\to1$، پس
+\[ \boxed{Pv = RT},\qquad \beta\to\frac{(RTv)(v)}{T\cdot RTv^2} = \boxed{\frac1T} \]
+
+% ---------------------------------------------------------------------
+\problem{2-33}{$\pd{P}{T}{v}$ برای سه معادله‌ی حالت}
+\begin{statement}
+\khaste{$\pd{P}{T}{v}$ برای (الف) واندروالس؛ (ب) $P(v-b) = RT$ (مسئله‌ی ۲-۲۳)؛ (ج) دیتریسی (مسئله‌ی ۲-۳۰).}
+\end{statement}
+\band{الف} $P = \dfrac{RT}{v-b} - \dfrac{a}{v^2}$:\qquad $\boxed{\pd{P}{T}{v} = \dfrac{R}{v-b}}$
+
+\band{ب} $P = \dfrac{RT}{v-b}$:\qquad $\boxed{\pd{P}{T}{v} = \dfrac{R}{v-b}}$\quad
+(همان (الف)، چون $a/v^2$ به $T$ بستگی ندارد.)
+
+\band{ج}
+\[ \pd{P}{T}{v} = P\pd{\ln P}{T}{v} = P\left(\frac1T + \frac{a}{RT^2v}\right)
+   \;\Longrightarrow\;
+   \boxed{\pd{P}{T}{v} = \frac{R}{v-b}\left(1 + \frac{a}{RTv}\right)e^{-a/RTv}} \]
+در حد $a/RTv\to0$، هر سه به $R/v$ی گاز کامل می‌رسند.
+
+% ---------------------------------------------------------------------
+\problem{2-34}{رابطه‌ی چرخه‌ای برای ماده‌ی پارامغناطیسی}
+\begin{statement}
+\dade{معادله‌ی حالت ماده‌ی پارامغناطیسی (قانون کوری)}
+\khaste{بررسی رابطه‌ی چرخه‌ای (معادله‌ی ۲-۴۴ کتاب) برای $\pd{M}{\mathcal{H}}{T}$، $\pd{\mathcal{H}}{T}{M}$، $\pd{T}{M}{\mathcal{H}}$.}
+\end{statement}
+\begin{keyidea}
+معادله‌ی حالت (۲-۱۳) کتاب، قانون کوری است: $M = C_C\,\mathcal{H}/T$. معادله‌ی (۲-۴۴) می‌گوید برای هر سه
+متغیری که با یک رابطه به هم بسته‌اند، حاصل‌ضرب سه مشتق چرخه‌ای برابر $-1$ است:
+\[ \pd{x}{y}{z}\pd{y}{z}{x}\pd{z}{x}{y} = -1. \]
+هر مشتق را از حل صریح قانون کوری برای همان متغیر به‌دست می‌آوریم.
+\end{keyidea}
+\[ M = \frac{C_C\mathcal{H}}{T}\Rightarrow\pd{M}{\mathcal{H}}{T} = \frac{C_C}{T},\qquad
+   \mathcal{H} = \frac{MT}{C_C}\Rightarrow\pd{\mathcal{H}}{T}{M} = \frac{M}{C_C},\qquad
+   T = \frac{C_C\mathcal{H}}{M}\Rightarrow\pd{T}{M}{\mathcal{H}} = -\frac{C_C\mathcal{H}}{M^2} \]
+\[ \frac{C_C}{T}\cdot\frac{M}{C_C}\cdot\left(-\frac{C_C\mathcal{H}}{M^2}\right) = -\frac{C_C\mathcal{H}/T}{M}
+   = -\frac{M}{M} = \boxed{-1} \]
+در گام آخر دوباره از قانون کوری ($C_C\mathcal{H}/T = M$) استفاده کردیم.
+
+% ---------------------------------------------------------------------
+\problem{2-35}{رابطه‌ی $\pd{\beta}{P}{T} = -\pd{\kappa}{T}{P}$ و کاربرد آن برای مس}
+\begin{statement}
+\dade{مس در $1\unit{atm}$ و حدود $1000\unit{K}$ (شکل ۲-۱۶ کتاب)؛ فشار نهایی $1000\unit{atm}$؛ $\pd{\beta}{P}{T}$ مستقل از $P$}
+\khaste{(الف) اثبات $\pd{\beta}{P}{T} = -\pd{\kappa}{T}{P}$؛ (ب) برازش خطی $\kappa(T)$؛ (ج) $\pd{\beta}{P}{T}$؛
+(د) $\beta$ در $1000\unit{K}$ و تغییر نسبی حجم در تراکم هم‌دما تا $1000\unit{atm}$.}
+\end{statement}
+\begin{tip}
+در متن کتاب، زیرنویس مشتق سمت راست $M$ چاپ شده است؛ درست آن $P$ است، چون $\kappa$ و $\beta$ در فشار
+ثابت با $T$ تغییر می‌کنند. عددهای مس از شکل ۲-۱۶ کتاب خوانده شده‌اند (بازسازی آن در مسئله‌ی ۲-۱۹ آمده
+است). علاوه بر تغییر حجم، تغییر نسبی $\beta$ را هم حساب کرده‌ام، چون فرض آخر مسئله برای همین است.
+\end{tip}
+\begin{keyidea}
+$dv = \beta v\,dT - \kappa v\,dP$ کامل است:
+$\left[\partial(\beta v)/\partial P\right]_T = \left[\partial(-\kappa v)/\partial T\right]_P$.
+\end{keyidea}
+\band{الف}
+\[ v\pd{\beta}{P}{T} + \beta\pd{v}{P}{T} = v\pd{\beta}{P}{T} - \beta\kappa v \]
+\[ -v\pd{\kappa}{T}{P} - \kappa\pd{v}{T}{P} = -v\pd{\kappa}{T}{P} - \kappa\beta v \]
+\[ \Longrightarrow\;\boxed{\pd{\beta}{P}{T} = -\pd{\kappa}{T}{P}} \]
+\band{ب} در شکل ۲-۱۶، منحنی $\kappa$ تقریباً خط راستی است از حدود $7\times10^{-12}$ در $0\unit{K}$ تا حدود
+$10\times10^{-12}\unit{m^2\,N^{-1}}$ در $1200\unit{K}$:
+\[ \pd{\kappa}{T}{P}\approx\frac{(10-7)\times10^{-12}}{1200}\approx2.5\times10^{-15}\unit{m^2\,N^{-1}\,K^{-1}},\qquad
+   \kappa(1000\unit{K})\approx9.5\times10^{-12}\unit{m^2\,N^{-1}} \]
+\[ \boxed{\kappa(T)\approx9.5\times10^{-12} + 2.5\times10^{-15}\,(T - 1000)\quad(\mathrm{m^2\,N^{-1}})} \]
+\band{ج} \[ \pd{\beta}{P}{T} = -\pd{\kappa}{T}{P}\approx\boxed{-2.5\times10^{-15}\unit{m^2\,N^{-1}\,K^{-1}}} \]
+یعنی فشار، انبساط‌پذیری مس را کم می‌کند. چون $\kappa(T)$ را خطی گرفتیم، این شیب در کل گستره ثابت است.
+\band{د} از شکل ۲-۱۶ در $1000\unit{K}$ (منحنی $\beta$ پس از $200\unit{K}$ تقریباً خطی تا حدود $7\times10^{-5}$ در $1200\unit{K}$ بالا می‌رود):
+\[ \beta(1000\unit{K},\,1\unit{atm})\approx\boxed{6.6\times10^{-5}\unit{K^{-1}}} \]
+افزایش فشار تا $1000\unit{atm}$ یعنی $\Delta P = 999\unit{atm}\approx1.01\times10^{8}\unit{N\,m^{-2}}$.
+
+\textbf{تغییر نسبی حجم.} در دمای ثابت $dV/V = -\kappa\,dP$. با $\kappa(1000\unit{K})\approx9.5\times10^{-12}\unit{m^2\,N^{-1}}$:
+\[ \frac{\Delta V}{V}\approx-\kappa\,\Delta P\approx-(9.5\times10^{-12})(1.01\times10^{8})\approx\boxed{-9.6\times10^{-4}} \]
+یعنی هزار اتمسفر حجم مس را کمتر از یک در هزار کم می‌کند. (تغییر خود $\kappa$ با فشار در این گستره ناچیز است.)
+
+\textbf{تغییر انبساط‌پذیری.} چون $\pd{\beta}{P}{T}$ را مستقل از فشار گرفته‌ایم:
+\[ \Delta\beta = \pd{\beta}{P}{T}\Delta P\approx(-2.5\times10^{-15})(1.01\times10^{8})\approx-2.5\times10^{-7}\unit{K^{-1}},\qquad
+   \boxed{\frac{\Delta\beta}{\beta}\approx-0.38\%} \]
+\begin{finalanswer}
+(ب) $\kappa\approx9.5\times10^{-12}+2.5\times10^{-15}(T-1000)\unit{m^2\,N^{-1}}$ \quad (ج) $(\partial\beta/\partial P)_T\approx-2.5\times10^{-15}\unit{m^2\,N^{-1}\,K^{-1}}$ \quad
+(د) $\beta(1000\unit{K})\approx6.6\times10^{-5}\unit{K^{-1}}$؛ در $1000\unit{atm}$: $\Delta V/V\approx-9.6\times10^{-4}$ و $\Delta\beta/\beta\approx-0.4\%$.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{2-36}{سازگاری داده‌های مسائل ۲-۲۳ و ۲-۲۴}
+\begin{statement}
+\khaste{سازگاری داده‌های مسائل ۲-۲۴ و ۲-۲۵ با رابطه‌ی مسئله‌ی ۲-۳۵.}
+\end{statement}
+\begin{tip}
+کتاب مسئله‌ای با شماره‌ی ۲-۲۵ ندارد؛ شماره‌گذاری از ۲-۲۴ به ۲-۲۶ می‌پرد. دو مسئله‌ی این گروه که $\beta$ و
+$\kappa$ را به‌دست می‌دهند ۲-۲۳ و ۲-۲۴ هستند، پس رابطه را برای هر دو وارسی می‌کنیم.
+\end{tip}
+\begin{keyidea}
+در هر دو مسئله، $\beta$ و $\kappa$ را برحسب $P$، $T$ و $v$ داریم. هنگام مشتق‌گیری باید وابستگی $v$ را هم به
+حساب آورد:
+$\pd{v}{P}{T} = -\kappa v$ و $\pd{v}{T}{P} = \beta v$.
+\end{keyidea}
+\band{۱} \textbf{مسئله‌ی ۲-۲۳: $P(v-b) = RT$.}
+از حل آن مسئله، $\beta = \dfrac{R}{Pv}$ و $\kappa = \dfrac{RT}{P^2v}$ (و $\pd{v}{T}{P} = R/P$، $\pd{v}{P}{T} = -RT/P^2$):
+\[ \pd{\beta}{P}{T} = -\frac{R}{P^2v} - \frac{R}{Pv^2}\pd{v}{P}{T}
+   = -\frac{R}{P^2v} + \frac{R^2T}{P^3v^2}, \]
+\[ \pd{\kappa}{T}{P} = \frac{R}{P^2v} - \frac{RT}{P^2v^2}\pd{v}{T}{P}
+   = \frac{R}{P^2v} - \frac{R^2T}{P^3v^2}. \]
+دو عبارت قرینه‌ی هم‌اند:
+\[ \boxed{\pd{\beta}{P}{T} = -\pd{\kappa}{T}{P}}\;\checkmark \]
+\band{۲} \textbf{مسئله‌ی ۲-۲۴: $\kappa = a/v$ و $\beta = 2bT/v$.}
+در $T$ ثابت، $\beta$ فقط از راه $v$ با $P$ تغییر می‌کند، و $\pd{v}{P}{T} = -\kappa v = -a$ و $\pd{v}{T}{P} = \beta v = 2bT$:
+\[ \pd{\beta}{P}{T} = -\frac{2bT}{v^2}\pd{v}{P}{T} = -\frac{2bT}{v^2}(-a) = \frac{2abT}{v^2},\qquad
+   \pd{\kappa}{T}{P} = -\frac{a}{v^2}\pd{v}{T}{P} = -\frac{a}{v^2}(2bT) = -\frac{2abT}{v^2} \]
+\[ \boxed{\pd{\beta}{P}{T} = \frac{2abT}{v^2} = -\pd{\kappa}{T}{P}}\;\checkmark \]
+\begin{finalanswer}
+در هر دو مسئله رابطه‌ی $(\partial\beta/\partial P)_T = -(\partial\kappa/\partial T)_P$ برقرار است، پس $\beta$ و $\kappa$
+داده‌شده با یک معادله‌ی حالت سازگارند.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{2-37}{گشتاور مغناطیسی تابع حالت است}
+\begin{statement}
+\khaste{اثبات کامل بودن $dM$ و تابع حالت بودن $M$ برای ماده‌ی پارامغناطیسی.}
+\end{statement}
+\begin{keyidea}
+با $M = C_C\mathcal{H}/T$، دیفرانسیل $dM = X\,d\mathcal{H} + Y\,dT$ وقتی کامل است که طبق معادله‌ی (۲-۴۹)
+$\left(\partial X/\partial T\right)_{\mathcal{H}} = \left(\partial Y/\partial\mathcal{H}\right)_T$ باشد.
+\end{keyidea}
+\[ dM = \pd{M}{\mathcal{H}}{T}d\mathcal{H} + \pd{M}{T}{\mathcal{H}}dT
+      = \frac{C_C}{T}\,d\mathcal{H} - \frac{C_C\mathcal{H}}{T^2}\,dT \]
+\[ \left[\frac{\partial(C_C/T)}{\partial T}\right]_{\mathcal{H}} = -\frac{C_C}{T^2},\qquad
+   \left[\frac{\partial(-C_C\mathcal{H}/T^2)}{\partial\mathcal{H}}\right]_T = -\frac{C_C}{T^2} \]
+دو مشتق متقاطع برابرند، پس $dM$ کامل و $M(\mathcal{H},T)$ تابع حالت است. یعنی تغییر $M$ بین دو حالت به
+مسیر بستگی ندارد:
+\[ \Delta M = \int_1^2 dM = C_C\left(\frac{\mathcal{H}_2}{T_2} - \frac{\mathcal{H}_1}{T_1}\right),\qquad \oint dM = 0. \]

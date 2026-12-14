@@ -1,0 +1,1310 @@
+% =====================================================================
+%  فصل ۱ — بخش اول: مسائل ۱-۱ تا ۱-۱۰
+% =====================================================================
+
+% ---------------------------------------------------------------------
+\problem{1-1}{محدوده‌ی توانایی ترمودینامیک کلاسیک}
+\begin{statement}
+\khaste{آیا ترمودینامیک کلاسیک به‌تنهایی این‌ها را تعیین می‌کند؟
+(الف) $\bar v$ مولکول‌های گاز؛ (ب) رابطه‌ی وابستگی $c_P$ جامد به $P$ با وابستگی $v$ به $T$؛
+(ج) مقدار گشتاور مغناطیسی گاز؛ (د) رابطه‌ی $P$ و $T$ تابش کاواک؛ (هـ) مقدار $c$ جامد.}
+\end{statement}
+
+\begin{keyidea}
+طبق بخش ۱-۱، ترمودینامیک هیچ فرضی درباره‌ی ساختار میکروسکوپی ماده نمی‌کند. بنابراین
+\textbf{روابط کلی میان کمیت‌های ماکروسکوپی} را می‌دهد، اما \textbf{مقدار عددی} خواص یک
+ماده‌ی خاص یا هر کمیت مولکولی را نمی‌دهد. آن مقدارها یا از آزمایش به‌دست می‌آیند یا از
+نظریه‌ی جنبشی و ترمودینامیک آماری.
+\end{keyidea}
+
+\band{الف} \verdict{خیر}\enspace
+«سرعت مولکول» کمیتی میکروسکوپی است و در ترمودینامیک کلاسیک تعریف نمی‌شود. محاسبه‌ی آن
+به مدل مولکولی نیاز دارد؛ نظریه‌ی جنبشی (فصل ۹) نتیجه می‌دهد
+\[ \bar v = \left(\frac{8kT}{\pi m}\right)^{1/2}. \]
+
+\band{ب} \verdict{بله}\enspace
+این یک رابطه‌ی کلی میان دو خاصیت ماکروسکوپی است. با تعریف $c_P = T(\partial s/\partial T)_P$
+و رابطه‌ی ماکسول حاصل از تابع گیبس $dg = -s\,dT + v\,dP$ (فصل ۷):
+\[ \pd{s}{P}{T} = -\pd{v}{T}{P}. \]
+از $c_P$ نسبت به $P$ در $T$ ثابت مشتق می‌گیریم و ترتیب مشتق‌گیری را عوض می‌کنیم:
+\[ \pd{c_P}{P}{T} = T\,\frac{\partial}{\partial T}\pd{s}{P}{T}
+   \quad\Longrightarrow\quad
+   \boxed{\pd{c_P}{P}{T} = -T\left(\frac{\partial^2 v}{\partial T^2}\right)_P} \]
+پس اگر وابستگی حجم جامد به دما را از آزمایش بدانیم، وابستگی گرمای ویژه به فشار بدون هیچ
+مدل مولکولی تعیین می‌شود.
+
+\band{ج} \verdict{خیر}\enspace
+ترمودینامیک می‌تواند گشتاور مغناطیسی را به کمیت‌های دیگر \textbf{مربوط} کند، اما
+\textbf{اندازه‌ی} آن به گشتاور تک‌تک مولکول‌ها و توزیع جهت‌گیری آن‌ها بستگی دارد. معادله‌ی
+حالت $M = C\mathcal{H}/T$ (قانون کوری) و مقدار ثابت $C$ از آزمایش یا مکانیک آماری می‌آیند.
+
+\band{د} \verdict{بله، تا یک ثابت}\enspace
+اگر از الکترومغناطیس بپذیریم که چگالی انرژی تابش $u$ فقط تابع $T$ است و فشار آن
+$P = u/3$ است، آن‌گاه با $U = u(T)\,V$ و «معادله‌ی انرژی» ترمودینامیک داریم
+\[ \pd{U}{V}{T} = T\pd{P}{T}{V} - P
+   \;\Longrightarrow\; u = \frac{T}{3}\frac{du}{dT} - \frac{u}{3}
+   \;\Longrightarrow\; \frac{du}{u} = 4\,\frac{dT}{T}
+   \;\Longrightarrow\; u = aT^4 , \]
+\[ \boxed{P = \tfrac13\,aT^4}. \]
+پس شکل تابعی $P\propto T^4$ (قانون استفان--بولتزمن) نتیجه‌ی ترمودینامیک است، ولی مقدار
+ثابت $a = 8\pi^5k^4/15h^3c^3$ فقط از قانون تابش پلانک (مکانیک آماری کوانتومی) یا آزمایش
+به‌دست می‌آید.
+
+\begin{shakl}
+\begin{tikzpicture}[
+    photon/.style={-{Stealth[length=2mm]}, black, semithick,
+                   decorate, decoration={snake, amplitude=1.2pt,
+                   segment length=6pt, post length=2mm}}]
+  \fill[pattern=north east lines, pattern color=black!45] (-0.3,-0.3) rectangle (4.3,3.3);
+  \fill[white]   (0,0) rectangle (4,3);
+  \draw[thick]   (-0.3,-0.3) rectangle (4.3,3.3);
+  \draw[thick]   (0,0) rectangle (4,3);
+  \fill[white] (3.98,1.35) rectangle (4.32,1.65);
+  \draw (4,1.35) -- (4.3,1.35) (4,1.65) -- (4.3,1.65);
+  \draw[photon] (0.5,0.6) -- (2.0,2.2);
+  \draw[photon] (3.4,0.5) -- (1.8,1.4);
+  \draw[photon] (1.0,2.6) -- (3.3,2.0);
+  \draw[photon] (3.7,1.5) -- (5.3,1.5);
+  \node at (2,0.9) {$u(T),\quad P=u/3$};
+  \node[below] at (2,-0.35) {walls at temperature $T$};
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{کاواکی با دیواره‌هایی در دمای $T$. تابش درون آن مانند «گازی از فوتون‌ها» رفتار می‌کند
+و فشار $u/3$ دارد. روزنه‌ی کوچک فقط برای مشاهده‌ی طیف است.}
+
+\band{هـ} \verdict{خیر}\enspace
+ترمودینامیک فقط رابطه‌ی میان گرماهای ویژه را می‌دهد، مثلاً
+\[ c_P - c_v = \frac{Tv\beta^2}{\kappa}, \]
+اما مقدار خود $c_v$ به ارتعاشات شبکه بستگی دارد و با مدل‌های اینشتین یا دبای (فصل ۱۳) یا با
+اندازه‌گیری تعیین می‌شود.
+
+\begin{finalanswer}
+(الف) خیر \quad (ب) بله: $(\partial c_P/\partial P)_T = -T(\partial^2 v/\partial T^2)_P$ \quad
+(ج) خیر \quad (د) بله، شکل $P = aT^4/3$ (به شرط دانستن $P=u/3$)، ولی نه مقدار $a$ \quad
+(هـ) خیر.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{1-2}{کمیت‌های فزونور و نافزونور}
+\begin{statement}
+\khaste{فزونور یا نافزونور؟ (الف) گشتاور مغناطیسی گاز؛ (ب) میدان $E$ در جامد؛
+(ج) طول سیم؛ (د) کشش سطحی فیلم روغن.}
+\end{statement}
+
+\begin{keyidea}[ایده‌ی حل: آزمون تقسیم]
+سیستمی را که در حال تعادل است با دیواره‌ای فرضی به دو نیمه‌ی مساوی تقسیم کنید. کمیتی که در
+هر نیمه \textbf{نصف} می‌شود (متناسب با جرم است) فزونور است، و کمیتی که در هر نیمه
+\textbf{همان مقدار} قبلی را دارد نافزونور است (بخش ۱-۳).
+\end{keyidea}
+
+\begin{shakl}
+\begin{tikzpicture}[font=\small]
+  \draw[thick, fill=black!4] (0,0) rectangle (4,2.4);
+  \node at (2,1.2) {\large $X,\; Y$};
+  \node[below] at (2,0) {whole system};
+  \draw[->, thick] (4.4,1.2) -- (5.6,1.2) node[midway, above] {partition};
+  \draw[thick, fill=black!4] (6,0) rectangle (10,2.4);
+  \draw[very thick, dashed] (8,0) -- (8,2.4);
+  \node at (7,1.2) {$\tfrac{X}{2},\; Y$};
+  \node at (9,1.2) {$\tfrac{X}{2},\; Y$};
+  \node[below] at (8,0) {two equal halves};
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{کمیت فزونور $X$ (گشتاور مغناطیسی، طول سیم) در هر نیمه نصف می‌شود؛ کمیت نافزونور $Y$
+(میدان $E$، کشش سطحی $\sigma$) تغییر نمی‌کند.}
+
+\band{الف} \verdict{فزونور}\enspace
+گشتاور مغناطیسی کل، مجموع گشتاورهای تک‌تک مولکول‌هاست و با نصف کردن گاز نصف می‌شود.
+در مقابل، \textbf{مغناطش} (گشتاور بر واحد حجم) نافزونور است.
+
+\band{ب} \verdict{نافزونور}\enspace
+میدان الکتریکی در هر نقطه تعریف می‌شود و تقسیم جامد مقدار آن را تغییر نمی‌دهد. کمیت فزونور
+متناظر با آن، گشتاور دوقطبی کل است.
+
+\band{ج} \verdict{فزونور}\enspace
+اگر سیم را در کشش ثابت به دو نیمه تقسیم کنیم، طول هر نیمه نصف طول کل است. طول برای سیم همان
+نقشی را دارد که حجم برای گاز؛ کشش $\mathcal{F}$ نقش فشار را دارد و نافزونور است.
+
+\band{د} \verdict{نافزونور}\enspace
+کشش سطحی $\sigma$ نیرو بر واحد طول است و به اندازه‌ی فیلم بستگی ندارد. کمیت فزونورِ جفت آن،
+مساحت فیلم $A$ است.
+
+\begin{center}
+\small
+\begin{tabular}{ccc}
+\toprule
+کمیت & نوع & جفت آن در عبارت کار \\
+\midrule
+گشتاور مغناطیسی $M$ & فزونور   & $\dbar W = -\mu_0\mathcal{H}\,dM$ \\
+میدان الکتریکی $E$   & نافزونور & جفت گشتاور دوقطبی کل \\
+طول سیم $L$          & فزونور   & $\dbar W = -\mathcal{F}\,dL$ \\
+کشش سطحی $\sigma$    & نافزونور & $\dbar W = -\sigma\,dA$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{tip}
+در هر عبارت کار یک کمیت نافزونور («نیروی تعمیم‌یافته») در دیفرانسیل یک کمیت فزونور
+(«جابه‌جایی تعمیم‌یافته») ضرب می‌شود. این الگو راه سریعی برای تشخیص است.
+\end{tip}
+
+\begin{finalanswer}
+فزونور: (الف) گشتاور مغناطیسی و (ج) طول سیم. \quad
+نافزونور: (ب) میدان الکتریکی و (د) کشش سطحی.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{1-3}{چگالی و حجم ویژه‌ی آب و هوا در یکاهای \lr{MKS}}
+\begin{statement}
+\dade{$\rho_{\text{آب}} = 1\unit{g\,cm^{-3}}$،\quad $\rho_{\text{هوا}} = 0.00129\unit{g\,cm^{-3}}$،\quad
+$M_{\text{هوا}} = 29\unit{kg\,kmol^{-1}}$}
+\khaste{برای آب و هوا در \lr{MKS}: (الف) $\rho$؛ (ب) $v$؛ (ج) حجم ویژه‌ی مولی $\tilde v$.}
+\end{statement}
+
+\begin{keyidea}
+$1\unit{g}=10^{-3}\unit{kg}$ و $1\unit{cm^3}=10^{-6}\unit{m^3}$. حجم ویژه وارون چگالی است،
+$v=1/\rho$، و حجم ویژه‌ی مولی حجم یک کیلومول است: $v = M/\rho$ که $M$ جرم یک کیلومول است.
+(در دستگاه \lr{MKS} کتاب، «مول» یعنی کیلومول.)
+\end{keyidea}
+
+\band{الف} \textbf{چگالی آب:}
+\[ \rho = 1\,\frac{\mathrm g}{\mathrm{cm^3}}\times\frac{10^{-3}\unit{kg}}{1\unit{g}}
+   \times\frac{1\unit{cm^3}}{10^{-6}\unit{m^3}} = \boxed{10^{3}\unit{kg\,m^{-3}}} \]
+
+\band{ب} \textbf{حجم ویژه‌ی آب:}
+\[ v = \frac1\rho = \boxed{10^{-3}\unit{m^3\,kg^{-1}}} \]
+
+\band{ج} \textbf{حجم ویژه‌ی مولی آب.}
+وزن مولکولی $\mathrm{H_2O}$ برابر ۱۸ است، پس جرم یک کیلومول آن $18\unit{kg}$ است:
+\[ v = \frac{18\unit{kg\,kmol^{-1}}}{10^3\unit{kg\,m^{-3}}}
+   = \boxed{18\times10^{-3}\unit{m^3\,kmol^{-1}}} \]
+
+\band{د} \textbf{همین محاسبات برای هوا:}
+\[ \rho = 0.00129\times10^{3} = \boxed{1.29\unit{kg\,m^{-3}}},\qquad
+   v = \frac{1}{1.29} = \boxed{0.775\unit{m^3\,kg^{-1}}}, \]
+\[ v_{\text{مولی}} = \frac{29\unit{kg\,kmol^{-1}}}{1.29\unit{kg\,m^{-3}}} = \boxed{22.5\unit{m^3\,kmol^{-1}}} \]
+
+\begin{center}
+\small
+\begin{tabular}{ccc}
+\toprule
+کمیت & آب & هوا \\
+\midrule
+$\rho$ \;($\mathrm{kg\,m^{-3}}$) & $1.00\times10^{3}$ & $1.29$ \\
+$v$ \;($\mathrm{m^3\,kg^{-1}}$) & $1.00\times10^{-3}$ & $0.775$ \\
+حجم مولی \;($\mathrm{m^3\,kmol^{-1}}$) & $1.80\times10^{-2}$ & $22.5$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{tip}
+کلید کتاب برای هوا $22.4\unit{m^3\,kmol^{-1}}$ داده است؛ اختلاف فقط از گرد کردن است
+($29/1.29 = 22.48$). این عدد همان حجم مولی گاز کامل در $0\degC$ و $1\unit{atm}$ است. حجم مولی
+هوا حدود ۱۲۵۰ برابر آب است، پس فاصله‌ی متوسط مولکول‌ها در گاز حدود
+$\sqrt[3]{1250}\approx 11$ برابر مایع است.
+\end{tip}
+
+% ---------------------------------------------------------------------
+\problem{1-4}{فشار ایستادن بر کف اتاق}
+\begin{statement}
+\khaste{تخمین فشار ایستادن بر کف، برحسب \lr{atm} و \lr{torr}.}
+\end{statement}
+
+\begin{keyidea}
+فشار، بزرگی نیروی عمودی بر واحد سطح است: $P=F/A$ (بخش ۱-۴). نیرو وزن بدن $mg$ است و سطح،
+مساحت تماس کف دو پا با زمین. چون مسئله تخمینی است، مرتبه‌ی بزرگی جواب اهمیت دارد.
+\end{keyidea}
+
+\band{۱} \textbf{فرض‌ها:} $m\approx 70\unit{kg}$، $g=9.8\unit{m\,s^{-2}}$، و کف هر پا تقریباً
+مستطیلی به ابعاد $25\unit{cm}\times10\unit{cm}$:
+\[ A \approx 2\times 250\unit{cm^2} = 5\times10^{-2}\unit{m^2}. \]
+
+\band{۲} \textbf{محاسبه:}
+\[ P = \frac{mg}{A} = \frac{70\times 9.8}{5\times10^{-2}} \approx 1.4\times10^{4}\unit{N\,m^{-2}}. \]
+
+\band{۳} \textbf{تبدیل یکا:} با $1\unit{atm}=1.013\times10^5\unit{N\,m^{-2}}=760\unit{Torr}$:
+\[ P \approx \frac{1.4\times10^4}{1.013\times10^5}\unit{atm} \approx \boxed{0.14\unit{atm}}
+   \approx \boxed{100\unit{Torr}} \]
+
+\begin{tip}
+این فشار \textbf{علاوه بر} فشار جو است. روی یک پا فشار دو برابر می‌شود، و زیر پاشنه‌ی باریک
+کفش ($\approx 1\unit{cm^2}$) به حدود $7\times10^6\unit{N\,m^{-2}}\approx 70\unit{atm}$ می‌رسد.
+\end{tip}
+
+\begin{finalanswer}
+$P\approx 1.4\times10^{4}\unit{N\,m^{-2}}\approx 0.14\unit{atm}\approx 100\unit{Torr}$
+(کلید کتاب: تقریباً $100\unit{Torr}$).
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{1-5}{اتمسفر استاندارد و فشار ستون جیوه}
+\begin{statement}
+\dade{تعریف: $1\unit{atm}$ = ستون جیوه‌ی $76\unit{cm}$ در $0\degC$ و $g=980.665\unit{cm\,s^{-2}}$؛\quad
+برای بند (ب): $\rho = 13.6\unit{g\,cm^{-3}}$، $h = 76\unit{cm}$، $g = 980\unit{cm\,s^{-2}}$}
+\khaste{(الف) نقش دما و $g$ در تعریف؛ (ب) فشار ستون برحسب $\mathrm{N\,m^{-2}}$.}
+\end{statement}
+
+\begin{keyidea}
+فشار در پایین ستون مایع برابر وزن ستون تقسیم بر سطح مقطع است:
+\[ P = \frac{mg}{A} = \frac{(\rho A h)\,g}{A} = \rho g h . \]
+پس ارتفاع به تنهایی فشار را معین نمی‌کند؛ $\rho$ و $g$ هم لازم‌اند.
+\end{keyidea}
+
+\begin{shakl}
+\begin{tikzpicture}[font=\small]
+  \fill[black!35] (-1.6,0) rectangle (1.6,0.6);
+  \draw[thick] (-1.6,1.0) -- (-1.6,0) -- (1.6,0) -- (1.6,1.0);
+  \fill[white] (-0.25,0.25) rectangle (0.25,5.2);
+  \fill[black!35] (-0.25,0.25) rectangle (0.25,4.0);
+  \draw[thick] (-0.25,0.25) -- (-0.25,5.2) arc[start angle=180, end angle=0, radius=0.25]
+               -- (0.25,0.25);
+  \node[right] at (0.35,4.75) {vacuum ($P\approx 0$)};
+  \node[right] at (1.7,0.45) {Hg};
+  \draw[<->] (-0.8,0.6) -- (-0.8,4.0) node[midway, left] {$h$};
+  \draw[solaux] (-1.0,4.0) -- (-0.25,4.0);
+  \draw[solaux] (-1.0,0.6) -- (-0.25,0.6);
+  \node[below] at (0,-0.1) {$P_{\mathrm{atm}} = \rho g h$};
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{فشارسنج جیوه‌ای. فضای بالای ستون تقریباً خلأ است، پس فشار جو با وزن ستون جیوه موازنه می‌شود.}
+
+\band{الف}
+\textbf{دما:} جیوه با گرم شدن منبسط می‌شود (ضریب انبساط حجمی
+$\beta\approx1.8\times10^{-4}\unit{K^{-1}}$)، پس چگالی آن به دما بستگی دارد. مثلاً در
+$20\degC$ چگالی حدود $0.36$\% کمتر از $0\degC$ است، یعنی برای همان فشار ستون حدود
+$0.27\unit{cm}$ بلندتر می‌شود.\\
+\textbf{شتاب گرانی:} فشار از \textbf{وزن} ستون می‌آید و $g$ با عرض جغرافیایی و ارتفاع از سطح دریا
+تغییر می‌کند (حدود $0.5$\% بین استوا و قطب).\\
+بنابراین «۷۶ سانتی‌متر جیوه» فقط وقتی فشار معینی است که $\rho$ (از راه دما) و $g$ معین شده باشند.
+
+\band{ب} با $\rho=13.6\times10^3\unit{kg\,m^{-3}}$، $g=9.80\unit{m\,s^{-2}}$ و $h=0.760\unit{m}$:
+\[ P = \rho g h = (13.6\times10^3)(9.80)(0.760) = 1.0129\times10^{5}
+   \approx \boxed{1.01\times10^{5}\unit{N\,m^{-2}}} \]
+
+\begin{tip}
+مقدار دقیق اتمسفر استاندارد $1.01325\times10^5\unit{N\,m^{-2}}$ است؛ جواب ما فقط حدود $0.03$\%
+با آن اختلاف دارد، چون $\rho$ و $g$ را گرد کرده‌ایم.
+\end{tip}
+
+% ---------------------------------------------------------------------
+\problem{1-6}{سیستم باز و بسته، مرز بی‌دررو و گرمابر}
+\begin{statement}
+\dade{ظرف‌های گاز $A$ و $B$، متصل با لوله‌ی نازک عایق؛ $A$ با مرز بی‌دررو؛
+$B$ در تماس گرمایی با جسم $C$ (شکل ۱-۶ کتاب).}
+\khaste{تشخیص سیستم: (الف) باز و بی‌دررو؛ (ب) باز و گرمابر؛ (ج) بسته و گرمابر؛ (د) بسته و بی‌دررو.}
+\end{statement}
+
+\begin{keyidea}[ایده‌ی حل: دو پرسش برای هر مرز]
+\textbf{۱. آیا ماده از مرز می‌گذرد؟} اگر مرز لوله را قطع کند، گاز می‌تواند از آن عبور کند و
+سیستم \textbf{باز} است؛ اگر همه‌ی گاز ($A$، لوله و $B$) درون مرز باشد، سیستم \textbf{بسته} است.\\
+\textbf{۲. آیا گرما از مرز می‌گذرد؟} تنها جای تبادل گرما دیواره‌ی بین $B$ و $C$ است. اگر مرز از
+این دیواره بگذرد، مرز \textbf{گرمابر} است؛ اگر $C$ کاملاً درون یا کاملاً بیرون مرز بماند و مرز از
+این دیواره نگذرد، مرز \textbf{بی‌دررو} است (بخش‌های ۱-۲ و ۱-۵).
+\end{keyidea}
+
+\begin{shakl}
+\begin{tikzpicture}[scale=0.82, transform shape,
+    bnd/.style={black, very thick, dashed, rounded corners=6pt},
+    apparatus/.pic={
+      \fill[pattern=north east lines, pattern color=black!50] (0,0) rectangle (2,2);
+      \fill[white] (0.2,0.2) rectangle (1.8,1.8);
+      \draw[thick] (0,0) rectangle (2,2) (0.2,0.2) rectangle (1.8,1.8);
+      \draw[thick] (4,0.4) rectangle (5.6,2);
+      \draw[thick, fill=black!12] (4.2,-0.6) rectangle (5.4,0.4);
+      \fill[pattern=north east lines, pattern color=black!50] (2,0.95) rectangle (4,1.45);
+      \fill[white] (1.79,1.12) rectangle (4.03,1.28);
+      \draw (2,0.95) -- (4,0.95)  (2,1.45) -- (4,1.45)
+            (1.8,1.12) -- (4,1.12) (1.8,1.28) -- (4,1.28);
+      \node at (1,1) {\large $A$};
+      \node at (4.8,1.3) {\large $B$};
+      \node at (4.8,-0.1) {$C$};
+    }]
+  \begin{scope}
+    \pic {apparatus};
+    \draw[bnd] (3.3,0.4) -- (3.3,2.35) -- (5.95,2.35) -- (5.95,0.4) -- cycle;
+    \node[font=\bfseries] at (-0.7,2.6) {1};
+  \end{scope}
+  \begin{scope}[xshift=7.5cm]
+    \pic {apparatus};
+    \draw[bnd] (-0.4,-0.4) -- (-0.4,2.4) -- (5.95,2.4) -- (5.95,0.4)
+               -- (2.5,0.4) -- (2.5,-0.4) -- cycle;
+    \node[font=\bfseries] at (-0.7,2.6) {2};
+  \end{scope}
+  \begin{scope}[yshift=-4.5cm]
+    \pic {apparatus};
+    \draw[bnd] (-0.4,-0.95) rectangle (5.95,2.4);
+    \node[font=\bfseries] at (-0.7,2.6) {3};
+  \end{scope}
+  \begin{scope}[xshift=7.5cm, yshift=-4.5cm]
+    \pic {apparatus};
+    \draw[bnd] (-0.4,-0.4) rectangle (3.0,2.4);
+    \node[font=\bfseries] at (-0.7,2.6) {4};
+  \end{scope}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{بازسازی شکل ۱-۶ کتاب: مرز سیستم با خط‌چین. دیواره‌ی هاشورخورده بی‌دررو است و دیواره‌ی
+نازک بین $B$ و $C$ گرمابر.}
+
+\band{۱} \textbf{مرز شامل $B$ و انتهای لوله} \enspace\verdict{باز · گرمابر}\enspace
+مرز لوله را قطع می‌کند (ماده عبور می‌کند) و از دیواره‌ی بین $B$ و $C$ می‌گذرد (گرما عبور می‌کند).
+
+\band{۲} \textbf{مرز شامل $A$، لوله و $B$، بدون $C$} \enspace\verdict{بسته · گرمابر}\enspace
+همه‌ی گاز درون مرز است، ولی گرما از دیواره‌ی $B$--$C$ عبور می‌کند.
+
+\band{۳} \textbf{مرز شامل $A$، لوله، $B$ و $C$} \enspace\verdict{بسته · بی‌دررو}\enspace
+تبادل گرمای $B$ و $C$ اکنون درون سیستم رخ می‌دهد و هیچ چیز از مرز نمی‌گذرد.
+
+\band{۴} \textbf{مرز شامل $A$ و بخشی از لوله} \enspace\verdict{باز · بی‌دررو}\enspace
+مرز لوله را قطع می‌کند، و باقی آن روی دیواره‌ی بی‌دررو و لوله‌ی عایق است.
+
+\begin{center}
+\small
+\begin{tabular}{ccccc}
+\toprule
+شکل & عبور ماده & عبور گرما & نوع سیستم & بند مسئله \\
+\midrule
+۱ & بله & بله & باز، گرمابر & (ب) \\
+۲ & خیر & بله & بسته، گرمابر & (ج) \\
+۳ & خیر & خیر & بسته، بی‌دررو & (د) \\
+۴ & بله & خیر & باز، بی‌دررو & (الف) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{tip}
+کلید کتاب پاسخ بند (الف) را شکل ۴ داده است که با جدول بالا یکی است. چون شکل کتاب را از متن
+بازسازی کرده‌ایم، شماره‌گذاری سه شکل دیگر را با کتاب خودتان تطبیق دهید؛ معیار تشخیص همان دو
+پرسش «ایده‌ی حل» است.
+\end{tip}
+
+\begin{finalanswer}
+(الف) شکل ۴ \quad (ب) شکل ۱ \quad (ج) شکل ۲ \quad (د) شکل ۳
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{1-7}{ترموسکوپ آبی و تعادل گرمایی}
+\begin{statement}
+\dade{ترموسکوپ آبی (ویژگی دماسنجی: چگالی آب، شکل ۱-۷ کتاب)؛ قرائت در هر دو سیستم:
+$\rho = 0.999945\unit{g\,cm^{-3}}$}
+\khaste{(الف) آیا لزوماً در تعادل گرمایی‌اند؟ (ب) در تماس، ارتفاع تغییر می‌کند؟ (ج) افزایش یا کاهش؟}
+\end{statement}
+
+\begin{keyidea}
+یک ویژگی دماسنجی خوب باید تابعی \textbf{یکنوا} از دما باشد تا هر مقدار آن فقط به یک دما مربوط
+شود. چگالی آب در حدود $4\degC$ بیشینه است ($\rho_{\max}\approx0.999972\unit{g\,cm^{-3}}$)، پس هر
+چگالی کمتر از بیشینه به \textbf{دو} دما مربوط است. در ترموسکوپ، جرم آب ثابت است؛ چگالی کمتر یعنی
+حجم بیشتر، یعنی ستون بلندتر.
+\end{keyidea}
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis,
+    width=10cm, height=6.4cm,
+    xlabel={$t$ ($^\circ$C)}, ylabel={$\rho$ (g\,cm$^{-3}$)},
+    xmin=0, xmax=8, ymin=0, ymax=80,
+    xtick={0,1,...,8}, ytick={0,20,40,60,80},
+    yticklabels={0.999900,0.999920,0.999940,0.999960,0.999980},
+    clip=true]
+  \addplot[solcurve, domain=1.05:6.95, samples=120] {72 - 8*(x-4)^2};
+  \addplot[solaux, domain=0:8] {45};
+  \draw[densely dotted] (axis cs:2.16,0) -- (axis cs:2.16,45);
+  \draw[densely dotted] (axis cs:5.84,0) -- (axis cs:5.84,45);
+  \node[soldot] at (axis cs:2.16,45) {};
+  \node[soldot] at (axis cs:5.84,45) {};
+  \node[below right, font=\small] at (axis cs:2.16,45) {$t_1\approx2.2$};
+  \node[below left,  font=\small] at (axis cs:5.84,45) {$t_2\approx5.8$};
+  \node[above, font=\small] at (axis cs:4,72) {maximum near $4^\circ$C};
+  \node[right, font=\footnotesize] at (axis cs:6.3,47.5) {$0.999945$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{چگالی آب در نزدیکی بیشینه‌اش، با تقریب سهمی $\rho\approx0.999972-8\times10^{-6}(t-4)^2$.
+خط‌چین افقی، چگالی خوانده‌شده در هر دو سیستم است.}
+
+\band{الف} \verdict{خیر}\enspace
+با تقریب سهمی:
+\[ (t-4)^2 = \frac{0.999972-0.999945}{8\times10^{-6}} \approx 3.4
+   \;\Longrightarrow\; \boxed{t_1\approx 2.2\degC,\qquad t_2\approx 5.8\degC} \]
+(جدول‌های چگالی آب هم همین دو دما را می‌دهند.) ممکن است هر دو سیستم در یک دما باشند، ولی ممکن
+هم هست یکی در $2.2\degC$ و دیگری در $5.8\degC$ باشد. پس یکسان بودن خواندن ترموسکوپ، تعادل
+گرمایی را تضمین نمی‌کند. این مثال نشان می‌دهد که قانون صفرم فقط وقتی برای مقایسه‌ی دماها به کار
+می‌آید که ویژگی دماسنجی یک‌به‌یک باشد.
+
+\band{ب} \verdict{ممکن است}\enspace
+اگر دو سیستم واقعاً هم‌دما باشند، با تماس گرمایی هیچ تغییری رخ نمی‌دهد و ارتفاع ثابت می‌ماند.
+اگر یکی در $t_1$ و دیگری در $t_2$ باشد، گرما از سیستم گرم‌تر به سردتر می‌رود تا هر دو به دمای
+مشترک $t_f$ برسند که $t_1 < t_f < t_2$؛ در این حالت خواندن ترموسکوپ تغییر می‌کند.
+
+\band{ج} \verdict{کاهش}\enspace
+بیشینه‌ی منحنی (حدود $4\degC$) بین $t_1$ و $t_2$ است، پس در هر دمای میان آن دو چگالی از
+$0.999945$ بیشتر است:
+\[ \rho(t_f) > 0.999945\unit{g\,cm^{-3}} \;\Longrightarrow\; \text{حجم آب کمتر} \;\Longrightarrow\;
+   \text{ستون کوتاه‌تر}. \]
+
+\begin{finalanswer}
+(الف) نه لزوماً؛ چگالی $0.999945\unit{g\,cm^{-3}}$ هم به $\approx2.2\degC$ مربوط است و هم به
+$\approx5.8\degC$. \quad (ب) اگر دماها برابر باشند تغییری نمی‌کند، وگرنه تغییر می‌کند. \quad
+(ج) ارتفاع کاهش می‌یابد.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{1-8}{دمای نقطه‌ی تصعید $\mathrm{CO_2}$ با چهار دماسنج}
+\begin{statement}
+\dade{داده‌های جدول ۱-۱ کتاب.}
+\khaste{$\theta$ نقطه‌ی تصعید $\mathrm{CO_2}$ با چهار دماسنج: ترموکوپل، پلاتینی، $\mathrm{H_2}$ پرفشار، $\mathrm{H_2}$ کم‌فشار.}
+\end{statement}
+
+\begin{keyidea}
+طبق معادله‌ی (۱-۱)، دمای تجربی هر دماسنج با نسبت ویژگی دماسنجی $X$ به مقدار آن در نقطه‌ی
+سه‌گانه‌ی آب، $X_3$، تعریف می‌شود:
+\[ \theta = 273.16\unit{K}\times\frac{X}{X_3}. \]
+\end{keyidea}
+
+\band{۱} \textbf{داده‌ها از جدول ۱-۱ کتاب:}
+\begin{center}
+\small
+\begin{tabular}{ccccc}
+\toprule
+ & ترموکوپل & پلاتینی & $\mathrm{H_2}$ فشار بالا & $\mathrm{H_2}$ فشار پایین \\
+ & $\mathcal{E}$ (mV) & $R$ ($\Omega$) & $P$ (atm) & $P$ (atm) \\
+\midrule
+تصعید $\mathrm{CO_2}$، $X$ & $3.52$ & $6.65$ & $4.80$ & $0.72$ \\
+نقطه‌ی سه‌گانه، $X_3$ & $6.26$ & $9.83$ & $6.80$ & $1.00$ \\
+\midrule
+$X/X_3$ & $0.562$ & $0.677$ & $0.706$ & $0.720$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\band{۲} \textbf{محاسبه‌ی دماها:}
+\[ \theta_{\text{ترموکوپل}} = 273.16\times\frac{3.52}{6.26} = \boxed{153.6\unit{K}},\qquad
+   \theta_{\text{پلاتینی}} = 273.16\times\frac{6.65}{9.83} = \boxed{184.8\unit{K}}, \]
+\[ \theta_{\mathrm{H_2},\,\text{بالا}} = 273.16\times\frac{4.80}{6.80} = \boxed{192.8\unit{K}},\qquad
+   \theta_{\mathrm{H_2},\,\text{پایین}} = 273.16\times\frac{0.72}{1.00} = \boxed{196.7\unit{K}}. \]
+
+\begin{shakl}
+\begin{tikzpicture}[x=2.2mm, font=\small]
+  % محور: مقدار (θ − 150 K)
+  \draw[line width=0.6pt, ->] (-1,0) -- (53,0) node[right] {$\theta$ (K)};
+  \foreach \v/\l in {0/150,10/160,20/170,30/180,40/190,50/200}
+    {\draw (\v,0.1) -- (\v,-0.1) node[below] {\l};}
+  \foreach \v in {5,15,25,35,45} {\draw (\v,0.06) -- (\v,-0.06);}
+  % دمای پذیرفته‌شده
+  \draw[solaux] (44.7,-1.0) -- (44.7,2.1);
+  \node[below, font=\footnotesize] at (44.7,-1.0) {accepted $T = 194.7$ K};
+  % چهار دماسنج
+  \node[soldot] at (3.6,0) {};  \draw (3.6,0) -- (3.6,0.7)  node[above] {thermocouple, 153.6};
+  \node[soldot] at (34.8,0) {}; \draw (34.8,0) -- (34.8,0.7) node[above] {Pt, 184.8};
+  \node[soldot] at (42.8,0) {}; \draw (42.8,0) -- (42.8,1.5) node[above left=-2pt] {H$_2$ high $P$, 192.8};
+  \node[soldot] at (46.7,0) {}; \draw (46.7,0) -- (46.7,0.7) node[above right=-2pt] {H$_2$ low $P$, 196.7};
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{دمای تجربی یک حالت فیزیکی واحد با چهار دماسنج. خط‌چین، دمای ترمودینامیکی پذیرفته‌شده‌ی
+نقطه‌ی تصعید $\mathrm{CO_2}$ است.}
+
+\begin{tip}
+همه‌ی دماسنج‌ها در نقطه‌ی سه‌گانه بنا به تعریف $273.16\unit{K}$ را نشان می‌دهند، ولی در دمای دیگر
+تا ۴۰ کلوین با هم اختلاف دارند. دو دماسنج گازی به هم نزدیک‌ترند و دماسنج کم‌فشارتر به دمای
+ترمودینامیکی نزدیک‌تر است؛ دقیقاً به همین دلیل کتاب دما را با حد $P_3\to0$ دماسنج گازی تعریف
+می‌کند (معادله‌ی ۱-۲ و شکل ۱-۴).
+\end{tip}
+
+\begin{finalanswer}
+ترموکوپل $153.6\unit{K}$ \quad پلاتینی $184.8\unit{K}$ \quad هیدروژنی فشار بالا $192.8\unit{K}$
+\quad هیدروژنی فشار پایین $196.7\unit{K}$ \quad (کلید کتاب: $153$، $185$، $193$، $197\unit{K}$).
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{1-9}{دماسنج جیوه‌ای و طول ستون}
+\begin{statement}
+\dade{دماسنج جیوه‌ای، $X$ = طول ستون؛\quad $X_3 = 5.00\unit{cm}$ (نقطه‌ی سه‌گانه)؛\quad دقت قرائت $0.01\unit{cm}$}
+\khaste{(الف) $\theta$ در $X = 6.00\unit{cm}$؛ (ب) $X$ در نقطه‌ی بخار؛ (ج) تمیز نقطه‌ی یخ از نقطه‌ی سه‌گانه ممکن است؟}
+\end{statement}
+
+\begin{keyidea}
+از معادله‌ی (۱-۱) با $X_3 = 5.00\unit{cm}$:
+\[ \theta(X) = 273.16\unit{K}\times\frac{X}{5.00\unit{cm}} \quad\Longleftrightarrow\quad
+   X(\theta) = 5.00\unit{cm}\times\frac{\theta}{273.16\unit{K}}. \]
+یعنی هر کلوین معادل $5.00/273.16\approx0.0183\unit{cm}$ تغییر طول ستون است.
+\end{keyidea}
+
+\begin{shakl}
+\begin{tikzpicture}[y=0.75cm, font=\small]
+  \draw[thick, fill=black!35] (0,-0.4) circle[radius=3.2mm];
+  \fill[black!35] (-0.15,-0.3) rectangle (0.15,6.0);
+  \draw[thick] (-0.15,-0.02) -- (-0.15,7.6) arc[start angle=180, end angle=0, radius=1.5mm]
+               -- (0.15,-0.02);
+  \foreach \y/\X/\T in {5.00/5.00\ cm/{triple point, 273.16 K},
+                       6.00/6.00\ cm/{$\theta = 327.8$ K},
+                       6.83/6.83\ cm/{steam point, 373.15 K}}
+    {\draw (0.15,\y) -- (0.45,\y); \draw (-0.15,\y) -- (-0.45,\y);
+     \node[right] at (0.5,\y) {\T}; \node[left] at (-0.5,\y) {$X=$ \X};}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{درجه‌بندی خطی دماسنج جیوه‌ای: طول ستون با دمای تجربی متناسب است.}
+
+\band{الف}
+\[ \theta = 273.16\unit{K}\times\frac{6.00}{5.00} = \boxed{327.8\unit{K}} \]
+
+\band{ب} در نقطه‌ی بخار $\theta_s = 373.15\unit{K}$ است (فرض می‌کنیم مقیاس این دماسنج در نقطه‌ی بخار با
+دمای گاز کامل یکی باشد):
+\[ X_s = 5.00\unit{cm}\times\frac{373.15}{273.16} = \boxed{6.83\unit{cm}} \]
+
+\band{ج} \verdict{خیر}\enspace
+دمای نقطه‌ی یخ ($273.15\unit{K}$) فقط $0.01\unit{K}$ کمتر از نقطه‌ی سه‌گانه است. تغییر متناظر طول ستون:
+\[ \Delta X = 5.00\unit{cm}\times\frac{0.01}{273.16} \approx 1.8\times10^{-4}\unit{cm}, \]
+که حدود ۵۵ بار کوچک‌تر از دقت اندازه‌گیری ($0.01\unit{cm}$) است. با این دقت، کوچک‌ترین اختلاف دمای
+قابل تشخیص $0.01\times273.16/5.00\approx0.55\unit{K}$ است.
+
+\begin{finalanswer}
+(الف) $\theta = 327.8\unit{K}$ \quad (ب) $X_s = 6.83\unit{cm}$ \quad
+(ج) خیر؛ $\Delta X\approx1.8\times10^{-4}\unit{cm}\ll0.01\unit{cm}$.
+\quad (کلید کتاب: $328\unit{K}$، $6.84\unit{cm}$، خیر؛ اختلاف در رقم آخر از گرد کردن است.)
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{1-10}{مقیاس دمای سهموی $t^* = a\theta^2 + b$}
+\begin{statement}
+\dade{$t^* = a\theta^2 + b$ با $\theta$ مسئله‌ی ۱-۹؛\quad $t^*_{\text{یخ}} = 0$،\quad $t^*_{\text{بخار}} = 100$}
+\khaste{(الف) $a$ و $b$؛ (ب) $t^*$ در $X = 7.00\unit{cm}$؛ (ج) $X$ در $t^* = 50$؛ (د) نمودار $t^*(X)$.}
+\end{statement}
+
+\begin{keyidea}
+دو نقطه‌ی ثابت، دو معادله برای دو مجهول $a$ و $b$ می‌دهند. سپس با رابطه‌ی مسئله‌ی قبل،
+$\theta = 273.16\,X/5.00$، کمیت $t^*$ را برحسب $X$ می‌نویسیم. در نقطه‌ی یخ $\theta_i = 273.15\unit{K}$ و
+در نقطه‌ی بخار $\theta_s = 373.15\unit{K}$.
+\end{keyidea}
+
+\band{الف}
+\[ 0 = a(273.15)^2 + b,\qquad 100 = a(373.15)^2 + b. \]
+با کم کردن دو معادله:
+\[ a = \frac{100}{(373.15)^2-(273.15)^2} = \frac{100}{(100)(646.30)} = \frac{1}{646.30}, \]
+\[ \boxed{a = 1.547\times10^{-3}\unit{K^{-2}}},\qquad
+   \boxed{b = -a(273.15)^2 = -115.44}. \]
+
+\band{ب}
+\[ \theta = 273.16\times\frac{7.00}{5.00} = 382.42\unit{K}
+   \;\Longrightarrow\; t^* = \frac{(382.42)^2}{646.30} - 115.44 = 226.29-115.44 = \boxed{110.8} \]
+
+\band{ج}
+\[ \theta^2 = (t^*-b)/a = (50+115.44)\times646.30 = 1.0693\times10^{5}
+   \;\Longrightarrow\;\theta = 327.0\unit{K}, \]
+\[ X = 5.00\unit{cm}\times\frac{327.0}{273.16} = \boxed{5.985\unit{cm}\approx 5.99\unit{cm}} \]
+در یک مقیاس خطی، نیمه‌ی راه نقطه‌ی یخ تا بخار ($\theta=323.15\unit{K}$) در $X=5.915\unit{cm}$ است؛ در
+این مقیاس سهموی، $t^*=50$ در طول بلندتری رخ می‌دهد.
+
+\band{د} با $\theta = (273.16/5.00)\,X = 54.632\,X$:
+\[ t^* = \frac{(54.632)^2}{646.30}\,X^2 - 115.44 \quad\Longrightarrow\quad
+   \boxed{t^* \approx 4.618\,X^2 - 115.44}\qquad (X \text{ برحسب cm}) \]
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis,
+    width=10cm, height=6.8cm, xlabel={$X$ (cm)}, ylabel={$t^*$},
+    xmin=4, xmax=8, ymin=-60, ymax=200, axis lines=left]
+  \addplot[solcurve, domain=4:8, samples=100] {4.618*x^2 - 115.44};
+  \addplot[solaux, domain=4:8] {0};
+  \addplot[only marks, mark=*, mark size=1.8pt, black]
+    coordinates {(5.00,0) (5.985,50) (6.83,100) (7.00,110.8)};
+  \node[below right, font=\footnotesize] at (axis cs:5.00,0)    {ice $(5.00,\,0)$};
+  \node[right, font=\footnotesize] at (axis cs:5.985,50)  {$(5.99,\,50)$};
+  \node[left,  font=\footnotesize] at (axis cs:6.83,100)  {steam $(6.83,\,100)$};
+  \node[right, font=\footnotesize] at (axis cs:7.00,110.8){$(7.00,\,110.8)$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{$t^*$ برحسب طول ستون جیوه: یک سهمی است، نه خط راست؛ پس فاصله‌ی «درجه‌ها» روی ستون یکنواخت نیست.}
+
+\begin{tip}
+کلید کتاب $a\approx1.55\times10^{-3}$، $b\approx-115$، $t^*\approx112$ و $X\approx5.97\unit{cm}$ داده است.
+این اعداد با گرد کردن $a$ و $b$ پیش از جای‌گذاری به‌دست می‌آیند؛ چون $t^*$ تفاضل دو عدد بزرگ
+است، گرد کردن $b$ تا یک واحد خطایی حدود یک درجه ایجاد می‌کند. مقادیر بالا بدون گرد کردن میانی هستند.
+\end{tip}
+
+\begin{finalanswer}
+(الف) $a = 1.547\times10^{-3}\unit{K^{-2}}$، $b = -115.4$ \quad (ب) $t^* = 110.8$ \quad
+(ج) $X \approx 5.99\unit{cm}$ \quad (د) $t^* \approx 4.618X^2-115.4$ (سهمی).
+\end{finalanswer}
+
+% =====================================================================
+%  فصل ۱ — بخش دوم: مسائل ۱-۱۱ تا ۱-۲۲
+% =====================================================================
+
+% ---------------------------------------------------------------------
+\problem{1-11}{مقیاس گازی با عدد ۱۰۰ برای نقطه‌ی بخار}
+\begin{statement}
+\dade{مقیاس گازی حجم‌ثابت: نسبت دماها = $\lim_{P_3\to0}$ نسبت فشارها؛\quad $\theta_{\text{بخار}} \equiv 100$}
+\khaste{(الف) $\theta_{\text{یخ}}$؛ (ب) فاصله‌ی یخ تا بخار.}
+\end{statement}
+
+\begin{keyidea}
+در این تعریف، \textbf{نسبت} دو دما همان نسبت دماهای گاز کامل است و به عددی که به نقطه‌ی مرجع
+می‌دهیم بستگی ندارد. بهترین مقدار تجربی این نسبت (بخش ۱-۶) چنین است:
+\[ \frac{\theta_s}{\theta_i} = \lim_{P\to0}\left(\frac{P_s}{P_i}\right)_V = 1.3661 . \]
+فقط «اندازه‌ی یک درجه» با انتخاب عدد مرجع عوض می‌شود.
+\end{keyidea}
+
+\band{الف}
+\[ \theta_i = \frac{\theta_s}{1.3661} = \frac{100}{1.3661} = \boxed{73.20} \]
+
+\band{ب}
+\[ \theta_s - \theta_i = 100 - 73.20 = \boxed{26.80\ \text{درجه}} \]
+بنابراین هر درجه در این مقیاس معادل $100/26.80 = 3.73\unit{K}$ است.
+
+\begin{tip}
+کلید کتاب $73.3$ و $26.7$ درجه داده است. با نسبت $1.3661$ که خود کتاب در بخش ۱-۶ می‌دهد، مقدار
+درست $73.20$ و $26.80$ است؛ اختلاف رقم آخر احتمالاً از گرد کردن یا خطای چاپی است.
+\end{tip}
+
+\begin{finalanswer}
+(الف) $\theta_i = 73.20$ \quad (ب) $26.80$ درجه.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{1-12}{مقیاس گازی با عدد ۴۹۲ برای نقطه‌ی یخ}
+\begin{statement}
+\dade{همان تعریف نسبتی مسئله‌ی ۱-۱۱، ولی $\theta_{\text{یخ}} \equiv 492$}
+\khaste{(الف) $\theta_{\text{بخار}}$؛ (ب) فاصله‌ی یخ تا بخار.}
+\end{statement}
+
+\begin{keyidea}
+مانند مسئله‌ی قبل، نسبت $\theta_s/\theta_i = 1.3661$ ثابت است؛ این بار عدد نقطه‌ی یخ داده شده است.
+\end{keyidea}
+
+\band{الف}
+\[ \theta_s = 492\times1.3661 = \boxed{672.1} \]
+
+\band{ب}
+\[ \theta_s - \theta_i = 672.1 - 492 = \boxed{180.1\ \text{درجه}} \]
+
+\begin{shakl}
+\begin{tikzpicture}[y=1.15cm, font=\small]
+  \def\yi{2.7315} \def\ys{3.7315}
+  \draw[solaux] (-0.6,\yi) -- (9.6,\yi) node[right] {ice};
+  \draw[solaux] (-0.6,\ys) -- (9.6,\ys) node[right] {steam};
+  \draw[solaux] (-0.6,0) -- (9.6,0) node[right] {absolute zero};
+  \foreach \x/\name/\zero/\ice/\steam in
+      {0/Kelvin/0/273.15/373.15, 4/Problem 1-11/0/73.20/100,
+       8/Problem 1-12/0/492/672.1}
+  { \draw[line width=0.7pt] (\x,0) -- (\x,4.3);
+    \node[above] at (\x,4.3) {\name};
+    \foreach \yy/\val in {0/\zero, \yi/\ice, \ys/\steam}
+      { \draw (\x-0.08,\yy) -- (\x+0.08,\yy);
+        \node[right, fill=white, inner sep=1.5pt] at (\x+0.12,\yy) {\val}; } }
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{سه مقیاس گازی: کلوین، مقیاس مسئله‌ی ۱-۱۱ و مقیاس مسئله‌ی ۱-۱۲. همه‌ی آن‌ها در صفر مطلق صفرند
+و فقط اندازه‌ی درجه در آن‌ها فرق دارد؛ پس نسبت هر دو دما در هر سه مقیاس یکسان است.}
+
+\begin{tip}
+این مقیاس تقریباً همان \textbf{مقیاس رانکین} است (معادله‌ی ۱-۷). در رانکین واقعی نقطه‌ی یخ
+$491.67\degR$ است و فاصله‌ی یخ تا بخار دقیقاً $180$ درجه؛ چون این‌جا ۴۹۲ را دقیق گرفته‌ایم،
+$180.1$ به‌دست آمد.
+\end{tip}
+
+\begin{finalanswer}
+(الف) $\theta_s = 672.1$ \quad (ب) $180.1$ درجه (کلید کتاب: $672$ و $180$).
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{1-13}{مقیاس دمای لگاریتمی $T^* = B\ln CT$}
+\begin{statement}
+\dade{گاز کامل حجم‌ثابت: $P = AT$؛\quad $T^* = B\ln CT$؛\quad $P_3 = 0.1\unit{atm}$؛\quad
+$T^*_3 = 0$،\quad $T^*_{\text{بخار}} = 100$}
+\khaste{(الف) $A, B, C$؛ (ب) $T^*$ در $P = 0.15\unit{atm}$؛ (ج) $P$ در $T^* = 50$؛ (د) $T^*$ در صفر مطلق؛
+(هـ) نمودار $T^*(t)$ برای $-200\degC < t < 200\degC$.}
+\end{statement}
+
+\begin{keyidea}
+شرط $T^*=0$ در نقطه‌ی سه‌گانه یعنی $\ln(CT_3) = 0$، یعنی $C = 1/T_3$. پس
+\[ \boxed{T^* = B\ln\frac{T}{T_3} = B\ln\frac{P}{P_3}}, \]
+که تساوی دوم از $P = AT$ نتیجه می‌شود. شرط نقطه‌ی بخار، $B$ را معین می‌کند.
+\end{keyidea}
+
+\band{الف}
+\[ A = \frac{P_3}{T_3} = \frac{0.1\unit{atm}}{273.16\unit{K}} = \boxed{3.66\times10^{-4}\unit{atm\,K^{-1}}},\qquad
+   C = \frac{1}{T_3} = \boxed{3.66\times10^{-3}\unit{K^{-1}}}, \]
+\[ 100 = B\ln\frac{373.15}{273.16} = B\,(0.3119)\;\Longrightarrow\; \boxed{B = 320.6\ \text{درجه}} \]
+
+\band{ب}
+\[ T^* = 320.6\,\ln\frac{0.15}{0.10} = 320.6\,\ln1.5 = \boxed{130.0}\qquad
+   (\text{معادل } T = 409.7\unit{K}) \]
+
+\band{ج}
+\[ P = P_3\,e^{T^*/B} = 0.1\unit{atm}\times e^{50/320.6} = 0.1\times1.169 = \boxed{0.117\unit{atm}}\qquad
+   (T = 319.3\unit{K}) \]
+
+\band{د}
+\[ T\to0\;\Longrightarrow\;\ln\frac{T}{T_3}\to-\infty\;\Longrightarrow\;\boxed{T^*\to-\infty} \]
+در این مقیاس صفر مطلق در منفی بی‌نهایت است.
+
+\band{هـ} با $T = t + 273.15$:
+\[ T^* = 320.6\,\ln\frac{t+273.15}{273.16}. \]
+\begin{center}
+\small
+\begin{tabular}{cccccc}
+\toprule
+$t$ ($^\circ$C) & $-200$ & $-100$ & $0$ & $100$ & $200$ \\
+\midrule
+$T^*$ & $-422.4$ & $-146.2$ & $\approx 0$ & $100.0$ & $176.1$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis,
+    width=10cm, height=6.8cm, xlabel={$t$ ($^\circ$C)}, ylabel={$T^*$},
+    xmin=-200, xmax=200, ymin=-450, ymax=200, xtick={-200,-100,...,200}]
+  \addplot[solcurve, domain=-200:200, samples=150] {320.6*ln((x+273.15)/273.16)};
+  \addplot[solaux, domain=-200:200] {x};
+  \addplot[only marks, mark=*, mark size=1.8pt, black] coordinates {(0.01,0) (100,100)};
+  \node[below right, font=\footnotesize] at (axis cs:0.01,0)  {triple point};
+  \node[below right, font=\footnotesize] at (axis cs:100,100) {steam point};
+  \node[font=\footnotesize, rotate=22] at (axis cs:-120,-95) {$T^* = t$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{مقیاس لگاریتمی $T^*$ برحسب دمای سلسیوس. خط‌چین $T^*=t$ برای مقایسه است. در دماهای پایین درجه‌ها
+بسیار «بزرگ» می‌شوند و منحنی هنگام نزدیک شدن به $-273.15\degC$ به سمت منفی بی‌نهایت می‌رود.}
+
+\begin{tip}
+شکل منحنی به $P_3$ بستگی ندارد؛ $P_3$ فقط در مقدار $A$ و در تبدیل فشار به دما (بندهای ب و ج)
+وارد می‌شود. کلید کتاب نیز $A = 3.66\times10^{-4}$، $B=321$، $T^*=130$ و $P = 0.12\unit{atm}$ داده است.
+\end{tip}
+
+\begin{finalanswer}
+(الف) $A = 3.66\times10^{-4}\unit{atm\,K^{-1}}$، $B = 320.6$، $C = 3.66\times10^{-3}\unit{K^{-1}}$ \quad
+(ب) $T^* = 130$ \quad (ج) $P = 0.117\unit{atm}$ \quad (د) $T^*\to-\infty$.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{1-14}{ترموکوپل با نیروی محرکه‌ی درجه‌ی دوم}
+\begin{statement}
+\dade{$\mathcal{E} = \alpha t + \beta t^2$ (\lr{mV})، پیوندگاه مرجع در نقطه‌ی یخ؛\quad $\alpha = 0.50$،\quad
+$\beta = -1.0\times10^{-3}$؛\quad $t^* = a\mathcal{E} + b$ با $t^*_{\text{یخ}} = 0$، $t^*_{\text{بخار}} = 100$}
+\khaste{(الف) $\mathcal{E}$ در $t = -100, 200, 400, 500\degC$ و نمودار $\mathcal{E}(t)$؛ (ب) $a$، $b$ و نمودار $\mathcal{E}(t^*)$؛
+(ج) $t^*$ در همان دماها و نمودار $t^*(t)$؛ (د) آیا $t^*$ سلسیوس است؟ مقایسه با \lr{IPTS}.}
+\end{statement}
+
+\begin{keyidea}
+$\mathcal{E}(t)$ سهمی رو به پایین است و بیشینه‌اش در
+\[ \frac{d\mathcal{E}}{dt} = \alpha+2\beta t = 0 \;\Longrightarrow\; t = -\frac{\alpha}{2\beta} = 250\degC \]
+قرار دارد. بنابراین $\mathcal{E}$ تابعی \textbf{غیریکنوا} از دماست و هر مقیاسی که خطی از $\mathcal{E}$ ساخته
+شود، این عیب را به ارث می‌برد.
+\end{keyidea}
+
+\band{الف}
+\[ \mathcal{E}(t) = 0.50\,t - 1.0\times10^{-3}\,t^2\quad(\mathrm{mV}) \]
+مثلاً $\mathcal{E}(400) = 200 - 160 = 40\unit{mV}$ و $\mathcal{E}(-100) = -50 - 10 = -60\unit{mV}$.
+\begin{center}
+\small
+\begin{tabular}{cccccccc}
+\toprule
+$t$ ($^\circ$C) & $-100$ & $0$ & $100$ & $200$ & $250$ & $400$ & $500$ \\
+\midrule
+$\mathcal{E}$ (mV) & $-60$ & $0$ & $40$ & $60$ & $62.5$ & $40$ & $0$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis,
+    width=10cm, height=6.3cm, xlabel={$t$ ($^\circ$C)}, ylabel={$\mathcal{E}$ (mV)},
+    xmin=-100, xmax=500, ymin=-70, ymax=75, xtick={-100,0,...,500}]
+  \addplot[solcurve, domain=-100:500, samples=150] {0.5*x - 0.001*x^2};
+  \addplot[solaux, domain=-100:500] {0};
+  \addplot[only marks, mark=*, mark size=1.8pt, black]
+    coordinates {(-100,-60) (0,0) (200,60) (250,62.5) (400,40) (500,0)};
+  \node[right, font=\footnotesize] at (axis cs:-100,-60) {$(-100,\,-60)$};
+  \node[above, font=\footnotesize] at (axis cs:250,62.5) {max $(250,\,62.5)$};
+  \node[right, font=\footnotesize] at (axis cs:400,40)   {$(400,\,40)$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{نیروی محرکه برحسب دمای سلسیوس؛ بیشینه در $250\degC$.}
+
+\band{ب} در نقطه‌ی یخ $\mathcal{E}_i = 0$ و در نقطه‌ی بخار $\mathcal{E}_s = 0.50(100) - 10^{-3}(100)^2 = 40\unit{mV}$:
+\[ 0 = a(0) + b,\qquad 100 = a(40) + b
+   \;\Longrightarrow\;\boxed{b = 0,\qquad a = 2.5\ \text{درجه بر میلی‌ولت}} \]
+\[ t^* = 2.5\,\mathcal{E}\quad\Longleftrightarrow\quad\mathcal{E} = 0.4\,t^*. \]
+نمودار $\mathcal{E}$ برحسب $t^*$، بنا به تعریف این مقیاس، خطی راست است که از مبدأ می‌گذرد.
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis,
+    width=9cm, height=6.3cm, xlabel={$t^*$}, ylabel={$\mathcal{E}$ (mV)},
+    xmin=-160, xmax=170, ymin=-70, ymax=75, axis lines=middle,
+    xlabel style={at={(ticklabel* cs:1)}, anchor=north west},
+    ylabel style={at={(ticklabel* cs:1)}, anchor=south}]
+  \addplot[solcurve, domain=-150:156.25] {0.4*x};
+  \addplot[only marks, mark=*, mark size=1.8pt, black] coordinates {(-150,-60) (100,40) (150,60)};
+  \node[below right, font=\footnotesize] at (axis cs:100,40) {steam $(100,\,40)$};
+  \node[above left,  font=\footnotesize] at (axis cs:150,60) {$(150,\,60)$};
+  \node[right, font=\footnotesize] at (axis cs:-150,-60) {$(-150,\,-60)$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{نیروی محرکه برحسب $t^*$: یک خط راست. بیشینه‌ی $\mathcal{E}$ ($62.5\unit{mV}$) به $t^* = 156.25$ می‌رسد؛ مقیاس از آن بالاتر نمی‌رود.}
+
+\band{ج}
+\[ t^* = 2.5\,\mathcal{E} = 2.5(0.50\,t - 10^{-3}t^2) = 1.25\,t - 2.5\times10^{-3}\,t^2 \]
+\begin{center}
+\small
+\begin{tabular}{ccccccc}
+\toprule
+$t$ ($^\circ$C) & $-100$ & $0$ & $100$ & $200$ & $400$ & $500$ \\
+\midrule
+$t^*$ & $-150$ & $0$ & $100$ & $150$ & $100$ & $0$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis,
+    width=10cm, height=6.3cm, xlabel={$t$ ($^\circ$C)}, ylabel={$t^*$},
+    xmin=-100, xmax=500, ymin=-160, ymax=200, xtick={-100,0,...,500},
+    legend pos=south east]
+  \addplot[solcurve, domain=-100:500, samples=150] {1.25*x - 0.0025*x^2};
+  \addlegendentry{$t^*(t)$}
+  \addplot[solaux, domain=-100:200] {x};
+  \addlegendentry{$t^*=t$}
+  \addplot[only marks, mark=*, mark size=1.8pt, black, forget plot]
+    coordinates {(-100,-150) (0,0) (100,100) (200,150) (400,100) (500,0)};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{$t^*$ برحسب $t$. دو مقیاس فقط در نقطه‌های ثابت $0$ و $100\degC$ بر هم منطبق‌اند؛ $t = 400\degC$ و
+$t = 100\degC$ هر دو $t^* = 100$ را می‌دهند.}
+
+\band{د} \verdict{خیر}\enspace
+مقیاس سلسیوس با معادله‌ی (۱-۶)، $t = T - 273.15\unit{K}$، از دمای ترمودینامیکی تعریف می‌شود؛ $t^*$ جز در دو
+نقطه‌ی ثابت با آن یکی نیست.
+\begin{itemize}
+\item \textbf{مزیت:} ساده است؛ ویژگی دماسنجی مستقیماً خوانده می‌شود و فقط دو نقطه‌ی ثابت لازم است.
+\item \textbf{یکتا نیست:} بالاتر از $250\degC$، با گرم‌تر شدن جسم $t^*$ کم می‌شود؛ مثلاً $t^*=0$ هم برای
+      $0\degC$ است و هم برای $500\degC$. پس این ترموکوپل در این گستره اصلاً دماسنج نیست.
+\item \textbf{غیرخطی نسبت به دمای ترمودینامیکی:} یک «درجه»ی $t^*$ در گستره‌های مختلف معادل تعداد متفاوتی کلوین است.
+\item \textbf{وابسته به یک وسیله‌ی خاص:} ترموکوپل دیگری مقیاس دیگری می‌دهد. در \lr{IPTS-68} (بخش ۱-۷) برای هر گستره
+      وسیله‌ی استاندارد، نقطه‌های ثابت متعدد و فرمول‌های درون‌یابی مشخصی تعیین شده‌اند تا مقیاس تا حد امکان با
+      دمای ترمودینامیکی بخواند؛ ترموکوپل استاندارد \lr{IPTS} (پلاتین--رودیوم) فقط در گستره‌ی
+      $630.74$ تا $1064.43\degC$ و پس از درجه‌بندی در چند نقطه به‌کار می‌رود.
+\end{itemize}
+
+\begin{finalanswer}
+(الف) $\mathcal{E} = -60,\ 60,\ 40,\ 0\unit{mV}$ \quad (ب) $a = 2.5\ \text{درجه/mV}$، $b=0$ \quad
+(ج) $t^* = -150,\ 150,\ 100,\ 0$ \quad
+(د) خیر؛ فقط در دو نقطه‌ی ثابت با سلسیوس یکی است و بالاتر از $250\degC$ یکنوا نیست.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{1-15}{نقطه‌ی جوش ازت در مقیاس‌های مختلف}
+\begin{statement}
+\dade{$T_{\text{جوش}}(\mathrm{N_2}) = 77.35\unit{K}$}
+\khaste{مقدار در مقیاس (الف) سلسیوس؛ (ب) رانکین؛ (ج) فارنهایت.}
+\end{statement}
+
+\begin{keyidea}[روابط تبدیل (معادلات ۱-۶ تا ۱-۸)]
+\[ t = T - 273.15\unit{K},\qquad T_{(\mathrm R)} = \tfrac95\,T_{(\mathrm K)},\qquad
+   t_F = T_{(\mathrm R)} - 459.67 = \tfrac95\,t + 32. \]
+\end{keyidea}
+
+\band{الف} $t = 77.35 - 273.15 = \boxed{-195.80\degC}$
+
+\band{ب} $T = 1.8\times77.35 = \boxed{139.23\degR}$
+
+\band{ج} $t_F = 139.23 - 459.67 = \boxed{-320.44\degF}$
+\qquad (وارسی: $1.8\times(-195.80)+32 = -320.44$)
+
+\begin{finalanswer}
+(الف) $-195.80\degC$ \quad (ب) $139.23\degR$ \quad (ج) $-320.44\degF$.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{1-16}{اختلاف دمای نقطه‌ی جوش و نقطه‌ی سه‌گانه‌ی ازت}
+\begin{statement}
+\dade{$T_3(\mathrm{N_2}) = 63.15\unit{K}$،\quad $T_{\text{جوش}} = 77.35\unit{K}$ (مسئله‌ی ۱-۱۵)}
+\khaste{اختلاف این دو دما با یکای مناسب در (الف) کلوین؛ (ب) سلسیوس؛ (ج) رانکین؛ (د) فارنهایت.}
+\end{statement}
+
+\begin{keyidea}
+در تفاضل دو دما، ثابت‌های جمعی ($273.15$ و $459.67$) حذف می‌شوند و فقط اندازه‌ی درجه مهم است:
+$\Delta t = \Delta T$ و $\Delta t_F = \Delta T_{(\mathrm R)} = 1.8\,\Delta T$. طبق بخش ۱-۶، اختلاف دما را
+برحسب کلوین یا رانکین بیان می‌کنیم (یا «درجه‌ی C» و «درجه‌ی F»).
+\end{keyidea}
+
+\begin{center}
+\small
+\begin{tabular}{ccccc}
+\toprule
+ & کلوین & سلسیوس & رانکین & فارنهایت \\
+\midrule
+نقطه‌ی جوش & $77.35$ & $-195.80$ & $139.23$ & $-320.44$ \\
+نقطه‌ی سه‌گانه & $63.15$ & $-210.00$ & $113.67$ & $-346.00$ \\
+\midrule
+اختلاف & $14.20$ & $14.20$ & $25.56$ & $25.56$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\band{الف} $\Delta T = 77.35 - 63.15 = \boxed{14.20\unit{K}}$
+
+\band{ب} $\Delta t = (-195.80) - (-210.00) = \boxed{14.20\ \text{درجه‌ی C}}\ (=14.20\unit{K})$
+
+\band{ج} $\Delta T = 1.8\times14.20 = \boxed{25.56\degR}$
+
+\band{د} $\Delta t_F = (-320.44)-(-346.00) = \boxed{25.56\ \text{درجه‌ی F}}\ (=25.56\degR)$
+
+\begin{finalanswer}
+(الف) $14.20\unit{K}$ \quad (ب) $14.20$ درجه‌ی C \quad (ج) $25.56\degR$ \quad (د) $25.56$ درجه‌ی F.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{1-17}{مخلوط هیدروژن و اکسیژن و حالت تعادل}
+\begin{statement}
+\dade{مخلوط منزوی $\mathrm{H_2}$ و $\mathrm{O_2}$ با $T$ و $P$ پایا؛ انفجار با جرقه‌ی کم‌انرژی؛ دوباره رسیدن به $T$ و $P$ پایا.}
+\khaste{آیا (الف) حالت آغازی و (ب) حالت پایانی حالت تعادل‌اند؟}
+\end{statement}
+
+\begin{keyidea}
+طبق بخش ۱-۸، تعادل ترمودینامیکی یعنی هم‌زمان تعادل \textbf{گرمایی}، \textbf{مکانیکی} و \textbf{شیمیایی}.
+ثابت ماندن دما و فشار فقط دو شرط اول را نشان می‌دهد. محک ساده: در حالت تعادل واقعی، اختلالی بی‌نهایت
+کوچک فقط تغییر بی‌نهایت کوچکی ایجاد می‌کند.
+\end{keyidea}
+
+\band{الف} \verdict{خیر}\enspace
+مخلوط اولیه در تعادل گرمایی و مکانیکی است، ولی در \textbf{تعادل شیمیایی} نیست. واکنش
+\[ 2\mathrm{H_2} + \mathrm{O_2}\;\longrightarrow\; 2\mathrm{H_2O} \]
+در این شرایط می‌تواند رخ دهد و فقط به دلیل \textbf{سرعت} بسیار کم آن در دمای اتاق دیده نمی‌شود؛ چنین حالتی را
+\textbf{شبه‌پایدار} می‌نامند. شاهد اصلی همین است که جرقه‌ای با انرژی ناچیز، سیستم را به حالتی با دما، فشار و
+ترکیب کاملاً متفاوت می‌برد.
+
+\band{ب} \verdict{بله}\enspace
+پس از انفجار، واکنش تا جایی که ممکن است پیش رفته و سیستم دوباره به دما و فشار یکنواخت و ثابت رسیده است.
+اکنون هر سه شرط برقرارند: دما و فشار یکنواخت‌اند و ترکیب شیمیایی دیگر با زمان تغییر نمی‌کند. جرقه‌ی دیگری
+هم تغییر محسوسی ایجاد نمی‌کند. پس حالت پایانی یک حالت تعادل ترمودینامیکی است.
+
+\begin{tip}
+در غیاب جرقه یا کاتالیزور، می‌توان مخلوط اولیه را در اندازه‌گیری‌های معمولی مانند سیستمی در «تعادل با قید»
+بررسی کرد، چون ترکیب آن عملاً ثابت است. اما از دید تعادل کامل، فقط حالت پایانی تعادل است.
+\end{tip}
+
+\begin{finalanswer}
+(الف) خیر؛ در تعادل شیمیایی نیست (حالت شبه‌پایدار). \quad (ب) بله؛ در تعادل گرمایی، مکانیکی و شیمیایی است.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{1-18}{دو گاز: یک نوع تعادل بدون نوع دیگر}
+\begin{statement}
+\khaste{سیستم دوگازی در: (الف) تعادل مکانیکی بدون تعادل گرمایی یا شیمیایی؛
+(ب) تعادل گرمایی بدون تعادل مکانیکی یا شیمیایی؛ (ج) تعادل گرمایی و مکانیکی بدون تعادل شیمیایی.}
+\end{statement}
+
+\begin{keyidea}[ایده‌ی حل: نقش هر دیواره]
+دیواره‌ی \textbf{متحرک} فشارهای دو طرف را برابر می‌کند (تعادل مکانیکی)، دیواره‌ی \textbf{گرمابر} دماها را
+برابر می‌کند (تعادل گرمایی)، و دیواره‌ی \textbf{ناتراوا} جلوی آمیختن و واکنش دو گاز را می‌گیرد. هر جا دیواره
+قابلیتی را نداشته باشد، کمیت متناظر می‌تواند در دو طرف متفاوت بماند. برای اینکه تعادل شیمیایی برقرار نباشد،
+دو گاز را واکنش‌پذیر می‌گیریم، مثلاً $\mathrm{H_2}$ و $\mathrm{O_2}$.
+\end{keyidea}
+
+\begin{shakl}
+\begin{tikzpicture}[scale=0.85, transform shape, font=\small,
+    cyl/.style={very thick, fill=black!4}]
+  \begin{scope}
+    \draw[cyl] (0,0) rectangle (5,2);
+    \fill[pattern=north east lines, pattern color=black!60] (2.35,0) rectangle (2.65,2);
+    \draw[thick] (2.35,0) rectangle (2.65,2);
+    \draw[<->, thick] (1.85,2.35) -- (3.15,2.35);
+    \node[align=center] at (1.2,1) {H$_2$\\$P,\;T_1$};
+    \node[align=center] at (3.8,1) {O$_2$\\$P,\;T_2$};
+    \node[below, align=center] at (2.5,-0.1) {(a) movable, adiabatic,\\impermeable};
+  \end{scope}
+  \begin{scope}[xshift=6cm]
+    \draw[cyl] (0,0) rectangle (5,2);
+    \fill (2.43,0) rectangle (2.57,2);
+    \fill (2.5,2.25) circle (2.5pt) (2.5,-0.25) circle (2.5pt);
+    \node[align=center] at (1.2,1) {H$_2$\\$P_1,\;T$};
+    \node[align=center] at (3.8,1) {O$_2$\\$P_2,\;T$};
+    \node[below, align=center] at (2.5,-0.4) {(b) fixed, diathermal,\\impermeable};
+  \end{scope}
+  \begin{scope}[xshift=12cm]
+    \draw[cyl] (0,0) rectangle (5,2);
+    \foreach \x/\y in {0.6/0.5,1.4/1.4,2.2/0.7,3.0/1.5,3.8/0.6,4.4/1.3,1.0/1.0,3.4/1.0}
+      {\fill (\x,\y) circle (1.6pt);}
+    \foreach \x/\y in {0.9/1.6,1.8/0.4,2.6/1.2,3.6/0.4,4.2/0.9,1.5/0.8}
+      {\draw (\x,\y) circle (2.2pt);}
+    \node[below, align=center] at (2.5,-0.1) {(c) H$_2$ + O$_2$ mixture,\\uniform $P$ and $T$};
+  \end{scope}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{سه چیدمان برای سه بند مسئله. در (ج) دو گاز مخلوط‌اند ولی هنوز واکنش نداده‌اند.}
+
+\band{الف}
+$\mathrm{H_2}$ و $\mathrm{O_2}$ را در دو طرف یک \textbf{پیستون متحرک، بی‌دررو و ناتراوا} قرار می‌دهیم. پیستون
+آن‌قدر جابه‌جا می‌شود تا $P_1 = P_2$ شود (تعادل مکانیکی)، ولی چون گرما از آن نمی‌گذرد، دماها می‌توانند متفاوت
+بمانند: $T_1\ne T_2$. دو گاز واکنش نداده‌اند و در صورت تماس با هم واکنش می‌دهند، پس تعادل شیمیایی هم برقرار نیست.
+
+\band{ب}
+همان دو گاز را با یک \textbf{دیواره‌ی ثابت، گرمابر و ناتراوا} جدا می‌کنیم. دماها برابر می‌شوند، $T_1 = T_2$ (تعادل
+گرمایی)، ولی چون دیواره ثابت است، فشارها می‌توانند متفاوت بمانند: $P_1\ne P_2$؛ نیروی خالص بر دیواره را
+تکیه‌گاه‌های آن خنثی می‌کنند. باز هم دو گاز در تعادل شیمیایی نیستند.
+
+\band{ج}
+مخلوط $\mathrm{H_2}$ و $\mathrm{O_2}$ در ظرفی با دمای یکنواخت (همان مخلوط مسئله‌ی ۱-۱۷). دما و فشار در همه‌ی
+نقاط یکسان و ثابت‌اند، پس سیستم در تعادل گرمایی و مکانیکی است، ولی چون واکنش تشکیل آب هنوز رخ نداده و
+می‌تواند رخ دهد، در تعادل شیمیایی نیست.
+
+\begin{center}
+\small
+\begin{tabular}{ccccc}
+\toprule
+بند & چیدمان & مکانیکی & گرمایی & شیمیایی \\
+\midrule
+(الف) & دیواره‌ی متحرک، بی‌دررو، ناتراوا & $\checkmark$ & $\times$ & $\times$ \\
+(ب)  & دیواره‌ی ثابت، گرمابر، ناتراوا   & $\times$ & $\checkmark$ & $\times$ \\
+(ج)  & مخلوط واکنش‌نداده با $P$ و $T$ یکنواخت & $\checkmark$ & $\checkmark$ & $\times$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ---------------------------------------------------------------------
+\problem{1-19}{فرایندها روی نمودار $V$--$T$}
+\begin{statement}
+\dade{نقطه‌ی شروع مشترک $(T_0, V_0)$ روی نمودار $V$--$T$}
+\khaste{رسم: (الف) انبساط هم‌دما؛ (ب) تراکم هم‌دما؛ (ج) گرم‌شدن هم‌حجم.}
+\end{statement}
+
+\begin{keyidea}
+محور افقی را $T$ و محور قائم را $V$ می‌گیریم. فرایند \textbf{هم‌دما} روی \textbf{خط قائم} $T = T_0$ است (انبساط
+رو به بالا، تراکم رو به پایین) و فرایند \textbf{هم‌حجم} روی \textbf{خط افقی} $V = V_0$ (افزایش دما رو به راست).
+برای رسم این خطوط لازم نیست معادله‌ی حالت را بدانیم؛ فقط ثابت ماندن یک متغیر کافی است.
+\end{keyidea}
+
+\begin{shakl}
+\begin{tikzpicture}[font=\small]
+  \draw[->, thick] (0,0) -- (7,0) node[right] {$T$};
+  \draw[->, thick] (0,0) -- (0,5.5) node[above] {$V$};
+  \coordinate (O) at (3,2.8);
+  \draw[solaux] (O) -- (3,0) node[below, black] {$T_0$};
+  \draw[solaux] (O) -- (0,2.8) node[left, black] {$V_0$};
+  \draw[->, line width=1.1pt] (O) -- (3,5.0) node[right] {(a) isothermal expansion};
+  \draw[->, line width=1.1pt] (O) -- (3,0.8) node[right] {(b) isothermal compression};
+  \draw[->, line width=1.1pt] (O) -- (6.2,2.8) node[pos=0.55, above] {(c) isochoric heating};
+  \node[soldot] at (O) {};
+  \node[above left] at (O) {$(T_0, V_0)$};
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{سه فرایند که از حالت مشترک $(T_0, V_0)$ آغاز می‌شوند.}
+
+\begin{finalanswer}
+(الف) خط قائم رو به بالا روی $T=T_0$ \quad (ب) خط قائم رو به پایین روی $T=T_0$ \quad
+(ج) خط افقی رو به راست روی $V=V_0$.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{1-20}{مثال برای سه نوع فرایند}
+\begin{statement}
+\khaste{یک مثال (با مشخص‌کردن سیستم) برای: (الف) فرایند هم‌حجم برگشت‌پذیر؛
+(ب) فرایند ایستاوار، بی‌دررو و هم‌فشار؛ (ج) فرایند هم‌دمای برگشت‌ناپذیر.}
+\end{statement}
+
+\begin{keyidea}
+طبق بخش ۱-۹: فرایند \textbf{ایستاوار} فرایندی است که در هر لحظه سیستم فقط بی‌نهایت کم از تعادل دور است.
+فرایند \textbf{برگشت‌پذیر} فرایندی است که جهت آن با تغییری بی‌نهایت کوچک وارونه شود؛ هر فرایند برگشت‌پذیر
+ایستاوار است ولی عکس آن لزوماً درست نیست. انتقال گرما فقط با اختلاف دمای بی‌نهایت کوچک برگشت‌پذیر است، و
+هر اتلافی (اصطکاک، جریان الکتریکی در مقاومت) فرایند را برگشت‌ناپذیر می‌کند.
+\end{keyidea}
+
+\band{الف} \textbf{هم‌حجم برگشت‌پذیر.}
+\textbf{سیستم:} گازی در ظرفی صلب (حجم ثابت) با دیواره‌ی گرمابر. ظرف را پشت سر هم با یک رشته منبع گرما تماس
+می‌دهیم که دمای هر یک فقط $dT$ بیشتر از قبلی است؛ دمای گاز همواره بی‌نهایت کم با دمای منبع اختلاف دارد. با
+تماس دادن ظرف با همان منابع به ترتیب وارونه، فرایند دقیقاً برمی‌گردد.
+
+\band{ب} \textbf{ایستاوار، بی‌دررو و هم‌فشار.}
+\textbf{سیستم:} گاز به همراه یک مقاومت الکتریکی کوچک درون آن، در استوانه‌ای با دیواره‌های بی‌دررو و پیستونی بدون
+اصطکاک که وزنه‌ای ثابت روی آن است. فشار گاز همواره $P = P_0 + w/A$ است. جریان بسیار کوچکی از مقاومت عبور می‌دهیم؛
+گاز به آرامی گرم و منبسط می‌شود و در هر لحظه نزدیک به تعادل است (ایستاوار). هیچ گرمایی از مرز نمی‌گذرد
+(بی‌دررو)؛ انرژی به صورت \textbf{کار الکتریکی} وارد سیستم می‌شود. این فرایند برگشت‌پذیر نیست، چون وارونه کردن
+جریان باز هم مقاومت را گرم می‌کند، ولی مسئله برگشت‌پذیری نخواسته است.
+
+\begin{shakl}
+\begin{tikzpicture}[font=\small]
+  \fill[pattern=north east lines, pattern color=black!50] (-0.3,-0.3) rectangle (3.3,0);
+  \fill[pattern=north east lines, pattern color=black!50] (-0.3,0) rectangle (0,4.2);
+  \fill[pattern=north east lines, pattern color=black!50] (3,0) rectangle (3.3,4.2);
+  \draw[thick] (0,4.2) -- (0,0) -- (3,0) -- (3,4.2);
+  \draw[thick] (-0.3,4.2) -- (-0.3,-0.3) -- (3.3,-0.3) -- (3.3,4.2);
+  \fill[black!4] (0,0) rectangle (3,2.6);
+  \fill[pattern=north east lines, pattern color=black!50] (0.02,2.6) rectangle (2.98,2.95);
+  \draw[thick] (0.02,2.6) rectangle (2.98,2.95);
+  \draw[thick, fill=black!25] (0.9,2.95) rectangle (2.1,3.7);
+  \node at (1.5,3.32) {$w$};
+  \draw[thick, decorate, decoration={zigzag, amplitude=2.5pt, segment length=5pt}] (0.9,1.0) -- (2.1,1.0);
+  \draw (0.9,1.0) -- (0.9,-0.7) (2.1,1.0) -- (2.1,-0.7);
+  \node at (1.5,1.8) {gas};
+  \node[below] at (1.5,-0.7) {to a source of emf};
+  \draw[->] (3.7,2.4) -- (3.7,3.2) node[right] {slow rise};
+  \node[right] at (3.6,1.2) {$P = P_0 + w/A = \text{const}$};
+  \node[right] at (3.6,0.6) {adiabatic walls};
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{مثالی برای بند (ب): گرم کردن آرام گاز با کار الکتریکی، درون مرزی بی‌دررو و در فشار ثابت.}
+
+\begin{tip}
+برای یک سیال ساده‌ی بسته، فرایندی که هم‌زمان \textbf{برگشت‌پذیر}، بی‌دررو و هم‌فشار باشد، حالت سیستم را
+تغییر نمی‌دهد (این نکته پس از تعریف آنتروپی در فصل ۵ روشن می‌شود). به همین دلیل مثال بالا با اتلاف همراه
+است. مثال دیگر: سیمی با پوشش عایق در فشار جو که کشش آن بسیار آرام افزایش می‌یابد.
+\end{tip}
+
+\band{ج} \textbf{هم‌دمای برگشت‌ناپذیر.}
+\textbf{سیستم:} یک مقاومت الکتریکی که در آب جاری با دمای ثابت فرو رفته است. جریان از مقاومت می‌گذرد؛ دمای
+مقاومت ثابت می‌ماند و کار الکتریکی به صورت گرما به آب داده می‌شود. اگر جهت جریان را وارونه کنیم، باز هم
+گرما تولید می‌شود، پس فرایند هم‌دما ولی برگشت‌ناپذیر است. (مثال دیگر: انبساط آزاد گاز کامل در خلأ.)
+
+\begin{finalanswer}
+(الف) گرم کردن آرام گاز در ظرف صلب با منابعی که دمایشان اندک‌اندک بالا می‌رود. \quad
+(ب) گرم کردن آرام گاز با یک مقاومت درونی، در استوانه‌ی بی‌دررو با پیستون وزنه‌دار. \quad
+(ج) عبور جریان از مقاومتی که در آب با دمای ثابت قرار دارد.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{1-21}{توصیف شش فرایند}
+\begin{statement}
+\khaste{دسته‌بندی این فرایندها با اصطلاحات مسئله‌ی ۱-۲۰:
+(الف) گرم‌شدن آرام گاز هم‌فشار، پیستون بی‌اصطکاک؛ (ب) انبساط آرام هم‌دما، پیستون با اصطکاک؛
+(ج) تراکم سریع، پیستون بی‌اصطکاک؛ (د) فلز داغ در آب سرد (سیستم: فلز، حجم ثابت)؛
+(هـ) آونگ با آویزگاه بی‌اصطکاک؛ (و) گلوله‌ی متوقف‌شده در هدف.}
+\end{statement}
+
+\begin{keyidea}
+برای هر فرایند چهار پرسش: آیا ایستاوار است؟ آیا برگشت‌پذیر است؟ کدام متغیر ثابت است؟ آیا گرما از مرز سیستم
+می‌گذرد؟
+\end{keyidea}
+
+\begin{center}
+\small
+\begin{tabular}{ccccc}
+\toprule
+بند & ایستاوار & برگشت‌پذیر & متغیر ثابت & بی‌دررو \\
+\midrule
+(الف) & $\checkmark$ & $\checkmark$\,$^{*}$ & فشار & $\times$ \\
+(ب)  & $\checkmark$ & $\times$ & دما & $\times$ \\
+(ج)  & $\times$ & $\times$ & --- & تقریباً $\checkmark$ \\
+(د)  & $\times$ & $\times$ & حجم (فلز) & $\times$ \\
+(هـ) & $\checkmark$ & $\checkmark$ & دما & $\checkmark$ \\
+(و)  & $\times$ & $\times$ & --- & تقریباً $\checkmark$ \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\footnotesize $^{*}$ به شرط آنکه گرما از منابعی با اختلاف دمای بی‌نهایت کوچک داده شود.}
+\end{center}
+
+\band{الف} \textbf{هم‌فشار، ایستاوار و برگشت‌پذیر.}
+گرم شدن آرام است و پیستون اصطکاک ندارد؛ گاز گرما می‌گیرد، پس بی‌دررو نیست.
+
+\band{ب} \textbf{هم‌دما و ایستاوار، ولی برگشت‌ناپذیر.}
+اصطکاک بخشی از کار را به انرژی درونی تبدیل می‌کند و با وارونه شدن حرکت، باز هم اتلاف دارد. وارونه کردن جهت حرکت
+پیستون به تغییری محدود (به اندازه‌ی $2f/A$) در فشار نیاز دارد، نه بی‌نهایت کوچک (مسئله‌ی ۱-۲۲).
+
+\band{ج} \textbf{تراکم بی‌دررو و برگشت‌ناپذیر.}
+در تراکم سریع، فشار و دما درون گاز یکنواخت نیستند، پس فرایند ناایستاوار و در نتیجه برگشت‌ناپذیر است. چون فرایند
+کوتاه است، گرمای مبادله‌شده ناچیز است و فرایند تقریباً بی‌دررو است.
+
+\band{د} \textbf{هم‌حجم و برگشت‌ناپذیر.}
+فلز منبسط و منقبض نمی‌شود، پس کاری انجام نمی‌دهد. گرما با اختلاف دمای \textbf{محدود} از فلز به آب می‌رود؛ چنین
+انتقالی برگشت‌ناپذیر و ناایستاوار است.
+
+\band{هـ} \textbf{هم‌دما و برگشت‌پذیر.}
+فرایندی کاملاً مکانیکی و بدون اتلاف است؛ انرژی بین صورت‌های جنبشی و پتانسیل جابه‌جا می‌شود و دمای آونگ تغییر
+نمی‌کند. گرمایی هم مبادله نمی‌شود.
+
+\band{و} \textbf{بی‌دررو و برگشت‌ناپذیر.}
+انرژی جنبشی گلوله با اصطکاک و تغییر شکل به انرژی درونی گلوله و هدف تبدیل می‌شود. برای سیستم «گلوله + هدف»
+فرایند در لحظه‌ی برخورد تقریباً بی‌دررو است.
+
+\begin{finalanswer}
+(الف) هم‌فشار برگشت‌پذیر \quad (ب) هم‌دمای ایستاوار ولی برگشت‌ناپذیر \quad (ج) تراکم بی‌دررو و برگشت‌ناپذیر \quad
+(د) هم‌حجم برگشت‌ناپذیر \quad (هـ) هم‌دمای برگشت‌پذیر \quad (و) بی‌دررو و برگشت‌ناپذیر.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{1-22}{نیروی خارجی بر پیستونی با اصطکاک}
+\begin{statement}
+\dade{گاز در استوانه با پیستون به مساحت $A$؛ منحنی $P(V)$ در $T$ ثابت (شکل ۱-۸ کتاب)؛ اصطکاک لغزشی $f$}
+\khaste{منحنی $F/A$ برحسب $V$ در $T$ ثابت برای (الف) تراکم آرام؛ (ب) انبساط آرام.}
+\end{statement}
+
+\begin{shakl}
+\begin{tikzpicture}[font=\small]
+  \begin{scope}
+    \fill[black!4] (0,0.15) rectangle (2.6,1.85);
+    \draw[very thick] (3.6,0) -- (0,0) -- (0,2) -- (3.6,2);
+    \fill[black!70] (2.6,0.12) rectangle (2.9,1.88);
+    \fill[black!70] (2.9,0.9) rectangle (4.3,1.1);
+    \node at (1.3,1) {gas};
+    \node[above] at (2.75,2.05) {$A$};
+    \draw[<-, thick] (4.35,1) -- (5.3,1) node[right] {$F$};
+    \node at (2.4,-0.6) {(a)};
+  \end{scope}
+  \begin{scope}[xshift=7.5cm]
+    \draw[->, thick] (0,0) -- (4.2,0) node[right] {$V$};
+    \draw[->, thick] (0,0) -- (0,3.2) node[above] {$P$};
+    \draw[line width=1.1pt, domain=0.6:4, samples=60] plot (\x, {1.5/\x});
+    \node[right] at (2.6,0.95) {$T$ = const};
+    \node at (2,-0.6) {(b)};
+  \end{scope}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{بازسازی شکل ۱-۸ کتاب: (الف) استوانه و پیستون، (ب) منحنی هم‌دمای گاز.}
+
+\begin{keyidea}[ایده‌ی حل: موازنه‌ی نیروها روی پیستون]
+چون حرکت آرام است، شتاب پیستون ناچیز و برآیند نیروها صفر است. سه نیرو داریم: نیروی گاز $PA$ رو به بیرون،
+نیروی خارجی $F$ رو به داخل، و اصطکاک $f$ که همیشه \textbf{خلاف جهت حرکت} است. فشار گاز در هر حجم همان
+$P(V)$ منحنی هم‌دماست، چون گاز در هر لحظه در تعادل است.
+\end{keyidea}
+
+\band{الف} \textbf{تراکم} (پیستون رو به داخل حرکت می‌کند، پس اصطکاک رو به بیرون و هم‌جهت با نیروی گاز است):
+\[ F = PA + f\;\Longrightarrow\;\boxed{\frac{F}{A} = P(V) + \frac{f}{A}} \]
+
+\band{ب} \textbf{انبساط} (پیستون رو به بیرون حرکت می‌کند، پس اصطکاک رو به داخل و هم‌جهت با نیروی خارجی است):
+\[ F + f = PA\;\Longrightarrow\;\boxed{\frac{F}{A} = P(V) - \frac{f}{A}} \]
+
+بنابراین منحنی تراکم همان منحنی هم‌دماست که به اندازه‌ی $f/A$ بالا رفته، و منحنی انبساط به اندازه‌ی $f/A$ پایین آمده است.
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis, grid=none,
+    width=10cm, height=7cm, axis lines=left, xlabel={$V$}, ylabel={$F/A$},
+    xmin=0, xmax=5.5, ymin=0, ymax=7, xtick=\empty, ytick=\empty,
+    legend pos=north east]
+  \addplot[solcurve, domain=1:5, samples=80] {6/x + 0.8};
+  \addlegendentry{(a) compression: $P + f/A$}
+  \addplot[solaux, domain=1:5, samples=80] {6/x};
+  \addlegendentry{isotherm $P(V)$}
+  \addplot[line width=1.1pt, black, densely dotted, domain=1:5, samples=80] {6/x - 0.8};
+  \addlegendentry{(b) expansion: $P - f/A$}
+  \draw[->, thick] (axis cs:3.6,2.47) -- (axis cs:2.9,2.87);
+  \draw[->, thick] (axis cs:2.9,1.27) -- (axis cs:3.6,0.87);
+  \draw[<->] (axis cs:4.5,1.333) -- (axis cs:4.5,2.133)
+    node[midway, right, font=\footnotesize] {$f/A$};
+  \draw[<->] (axis cs:4.5,0.533) -- (axis cs:4.5,1.333)
+    node[midway, right, font=\footnotesize] {$f/A$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{$F/A$ برحسب $V$ در تراکم (خط پر) و انبساط (نقطه‌چین). پیکان‌ها جهت پیمودن هر منحنی را نشان می‌دهند.}
+
+\begin{tip}
+اگر گاز را از $V_1$ تا $V_2$ متراکم و سپس دوباره تا $V_1$ منبسط کنیم، مساحت بین دو منحنی برابر
+$(2f/A)\,|V_2-V_1|$ است، یعنی کاری که اصطکاک در این چرخه به انرژی درونی تبدیل می‌کند. به همین دلیل، این
+فرایند با اینکه ایستاوار است، برگشت‌پذیر نیست (بخش ۱-۹): برای وارونه کردن جهت حرکت باید $F/A$ را به اندازه‌ی
+محدود $2f/A$ تغییر داد.
+\end{tip}
+
+\begin{finalanswer}
+(الف) تراکم: $F/A = P(V) + f/A$ \quad (ب) انبساط: $F/A = P(V) - f/A$؛ هر دو منحنی موازی منحنی هم‌دما هستند و
+به فاصله‌ی $f/A$ بالا و پایین آن قرار دارند.
+\end{finalanswer}

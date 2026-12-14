@@ -1,0 +1,1561 @@
+% =====================================================================
+%  فصل ۳ — قانون اول ترمودینامیک (مسائل ۳-۱ تا ۳-۳۶)
+%  قرارداد علامت کتاب: W کاری است که سیستم انجام می‌دهد، \dbar W = P\,dV
+%  کار مغناطیسی: \dbar W = -\mathcal{H}\,dM  با  M = \mu_0 V\mathcal{M}  (معادله‌ی ۳-۱۰)
+% =====================================================================
+
+% ---------------------------------------------------------------------
+\problem{3-1}{کار تبخیر آب در برابر فشار جو}
+\begin{statement}
+\dade{$m = 10\unit{kg}$ آب،\quad $V_{\text{بخار}} = 16.7\unit{m^3}$،\quad $P = 1\unit{atm}$}
+\khaste{کار انجام‌شده در برابر فشار جو.}
+\end{statement}
+
+\begin{keyidea}
+فشار خارجی ثابت و برابر فشار جو است، پس $W = \int P\,dV = P_{\mathrm{atm}}(V_2 - V_1)$. حجم اولیه‌ی
+آب مایع $V_1 = 10/1000 = 0.01\unit{m^3}$ است.
+\end{keyidea}
+
+\[ W = (1.013\times10^5)(16.7 - 0.01) = (1.013\times10^5)(16.69)\approx\boxed{1.69\times10^{6}\unit{J}} \]
+$W>0$ است: بخار در حال انبساط روی جو کار انجام می‌دهد. حجم آب مایع در برابر حجم بخار عملاً قابل
+چشم‌پوشی است (حدود $0.06$٪).
+
+\begin{finalanswer}
+$W\approx1.69\times10^{6}\unit{J}$ (کار توسط سیستم)
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-2}{کار بخار در یک ضربه‌ی ماشین بخار}
+\begin{statement}
+\dade{$P = 30\unit{atm}$ (ثابت)،\quad طول ضربه $0.5\unit{m}$،\quad قطر استوانه $0.4\unit{m}$}
+\khaste{کار بخار در هر ضربه (ژول).}
+\end{statement}
+
+\begin{tip}
+در md فشار «$3\unit{atm}$» خوانده شده است. با $3\unit{atm}$ کار $1.91\times10^{4}\unit{J}$ می‌شود، ولی کلید
+کتاب $1.91\times10^{5}\unit{J}$ می‌دهد که فقط با $30\unit{atm}$ به دست می‌آید. صورت با $30\unit{atm}$ نوشته شد.
+طول ضربه و قطر در md به شکل «$5/10$» و «$4/10$» آمده‌اند که همان $0.5$ و $0.4\unit{m}$ هستند.
+\end{tip}
+
+\begin{keyidea}
+فشار در طول ضربه ثابت است: $W = P\,\Delta V$ و $\Delta V$ حجم جاروب‌شده‌ی استوانه است.
+\end{keyidea}
+
+\[ \Delta V = \pi\left(\frac{0.4}{2}\right)^2(0.5) = 6.28\times10^{-2}\unit{m^3},\qquad
+   P = 30\times1.013\times10^5 = 3.04\times10^6\unit{N\,m^{-2}} \]
+\[ W = (3.04\times10^6)(6.28\times10^{-2})\approx\boxed{1.91\times10^{5}\unit{J}} \]
+
+\begin{finalanswer}
+$W\approx1.91\times10^{5}\unit{J}$ در هر ضربه، که با کلید یکی است.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-3}{تراکم گاز کامل در فرایند $P = AV$}
+\begin{statement}
+\dade{گاز کامل، حالت اولیه $(T_1, P_1)$؛ تراکم برگشت‌پذیر تا $V_1/2$ با $P = AV$ ($A$ ثابت)}
+\khaste{(الف) نمودار $P$--$V$؛ (ب) کار روی گاز برحسب $n$، $R$، $T_1$.}
+\end{statement}
+
+\begin{tip}
+نسخه‌ی قبلی فرایند را $P = AV^2$ گرفته بود. در متن کتاب $P = AV$ است و کلید هم $-3nRT_1/8$ می‌دهد.
+\end{tip}
+
+\begin{keyidea}
+$P = AV$ خط راستی است که از مبدأ می‌گذرد. در نقطه‌ی آغاز $AV_1^2 = P_1V_1 = nRT_1$. چون
+$T = PV/nR = AV^2/nR$، با نصف شدن حجم، دما به یک‌چهارم می‌رسد.
+\end{keyidea}
+
+\band{الف} حالت پایانی: $V_2 = V_1/2$، $P_2 = AV_2 = P_1/2$ و $T_2 = T_1/4$. مسیر پاره‌خطی روی خط
+گذرنده از مبدأ است که از هم‌دمای $T_1$ به هم‌دمای $T_1/4$ پایین می‌آید.
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=9cm, height=7cm, axis lines=left,
+    xlabel={$V/V_1$}, ylabel={$P/P_1$},
+    xmin=0, xmax=1.4, ymin=0, ymax=1.5,
+    xtick={0.5,1}, xticklabels={$\tfrac12$,$1$}, ytick={0.5,1}, yticklabels={$\tfrac12$,$1$}]
+  \addplot[solaux, domain=0:0.5] {x};
+  \addplot[cG, thick, dashed, domain=0.69:1.4, samples=60] {1/x};
+  \addplot[cG, thick, dashed, domain=0.18:1.4, samples=60] {0.25/x};
+  \node[font=\footnotesize, cG] at (axis cs:1.3,0.86) {$T_1$};
+  \node[font=\footnotesize, cG] at (axis cs:1.3,0.27) {$T_1/4$};
+  \addplot[fill=cA!12, draw=none, domain=0.5:1] {x} \closedcycle;
+  \addplot[solcurve, -{Stealth[length=2.6mm]}] coordinates {(1,1) (0.5,0.5)};
+  \node[soldot] at (axis cs:1,1) {};
+  \node[soldot] at (axis cs:0.5,0.5) {};
+  \node[right, font=\footnotesize] at (axis cs:1,1) {1 $(V_1,P_1,T_1)$};
+  \node[above left, font=\footnotesize] at (axis cs:0.5,0.5) {2};
+  \node[font=\footnotesize, cA] at (axis cs:0.6,0.78) {$P = AV$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{مسیر $P = AV$ و دو هم‌دمای $T_1$ و $T_1/4$. مساحت زیر مسیر، اندازه‌ی کار روی گاز است.}
+
+\band{ب}
+\[ W = \int_{V_1}^{V_1/2} AV\,dV = \frac{A}{2}\left(\frac{V_1^2}{4} - V_1^2\right) = -\frac38\,AV_1^2
+   = \boxed{-\frac{3}{8}\,nRT_1} \]
+$W$ کار سیستم است و منفی است. پس کار انجام‌شده روی گاز برابر $\tfrac38\,nRT_1$ است.
+
+\begin{finalanswer}
+(الف) خط گذرنده از مبدأ، از $(V_1,P_1,T_1)$ تا $(V_1/2,\,P_1/2,\,T_1/4)$ \quad
+(ب) $W = -3nRT_1/8$، یعنی $3nRT_1/8$ کار روی گاز. با کلید یکی است.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-4}{کار هوای محبوس لوله‌ی U در مسئله‌ی ۲-۴}
+\begin{statement}
+\dade{لوله‌ی U مسئله‌ی ۲-۴؛ فرایند برگشت‌پذیر و هم‌دما}
+\khaste{کار هوای محبوس در شاخه‌ی چپ.}
+\end{statement}
+
+\begin{keyidea}
+از حل مسئله‌ی ۲-۴: سطح مقطع $1\unit{cm^2}$ است، ستون هوا از $50$ به $75\unit{cm}$ می‌رسد و فشار اولیه
+$P_1 = 750\unit{Torr} = 0.99993\times10^5\unit{N\,m^{-2}}$ است. برای فرایند هم‌دما
+$W = P_1V_1\ln(V_2/V_1)$.
+\end{keyidea}
+
+\[ W = (0.99993\times10^5)(50\times10^{-6})\ln\frac{75}{50} = (5.00)(0.405)\approx\boxed{2.03\unit{J}} \]
+
+این کار کجا می‌رود؟ نیروهای وارد بر جیوه در هر لحظه در تعادل‌اند:
+$P_{\text{چپ}} = P_{\text{راست}} + \rho g(2x)$. پس
+\[ W = \int P_{\text{چپ}}\,dV = \underbrace{\int P_{\text{راست}}\,dV}_{\text{هل دادن هوای شاخه‌ی راست}}
+   + \underbrace{\Delta E_p}_{\text{بالا بردن جیوه}} \]
+$25\unit{cm^3}$ جیوه ($0.34\unit{kg}$) از ارتفاع میانگین $37.5$ به $62.5\unit{cm}$ می‌رود، پس
+$\Delta E_p = (0.34)(9.8)(0.25)\approx0.83\unit{J}$. بقیه، حدود $1.2\unit{J}$، صرف راندن هوای شاخه‌ی
+راست به سمت تلمبه می‌شود، که فشارش به‌تدریج از $750\unit{Torr}$ به صفر می‌رسد.
+
+\begin{finalanswer}
+$W\approx2.03\unit{J}$، که با کلید یکی است.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-5}{کار هوای محبوس لوله‌ی U در مسئله‌ی ۲-۵}
+\begin{statement}
+\dade{لوله‌ی U مسئله‌ی ۲-۵؛ فرایند برگشت‌پذیر}
+\khaste{کار گاز در شاخه‌ی چپ، و اینکه چرا برابر کار بالابردن مرکز جرم جیوه نیست.}
+\end{statement}
+
+\begin{tip}
+در مسئله‌ی ۲-۵ هوا از $300$ به $456\unit{K}$ گرم می‌شود، پس فرایند نمی‌تواند هم‌دما باشد. احتمالاً
+واژه‌ی «هم‌دما» در ترجمه اضافه شده است. حل برای همان فرایند مسئله‌ی ۲-۵ و فقط با فرض برگشت‌پذیری
+است، و جواب کلید ($1.13\unit{J}$) هم همین را تأیید می‌کند.
+\end{tip}
+
+\begin{keyidea}
+شاخه‌ی راست باز است. اگر ستون هوا $L$ باشد، $P = 75 + 2(L - 50)$ برحسب $\mathrm{cmHg}$ است، یعنی
+$P$ تابعی خطی از $V$ است. پس کار برابر مساحت ذوزنقه‌ی زیر مسیر است.
+\end{keyidea}
+
+\[ W = \frac{P_1 + P_2}{2}\,\Delta V = \frac{75 + 95}{2}\unit{cmHg}\times10\unit{cm^3}
+   = (85\times1333.2)(10\times10^{-6})\approx\boxed{1.13\unit{J}} \]
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=9cm, height=6.5cm, axis lines=left,
+    xlabel={$V$ (cm$^3$)}, ylabel={$P$ (cmHg)},
+    xmin=45, xmax=65, ymin=0, ymax=105, xtick={50,60}, ytick={75,95}]
+  \fill[cA!12] (axis cs:50,0) rectangle (axis cs:60,75);
+  \fill[cB!25] (axis cs:50,75) -- (axis cs:60,95) -- (axis cs:60,75) -- cycle;
+  \addplot[solcurve, -{Stealth[length=2.6mm]}] coordinates {(50,75) (60,95)};
+  \addplot[solaux] coordinates {(45,75) (65,75)};
+  \node[soldot] at (axis cs:50,75) {};
+  \node[soldot] at (axis cs:60,95) {};
+  \node[font=\footnotesize, cA] at (axis cs:55,38) {$P_{\rm atm}\Delta V \approx 1.00$ J};
+  \node[font=\footnotesize, cB] at (axis cs:58.2,80.5) {$0.13$ J};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{کار هوای محبوس: مستطیل آبی کار در برابر جو است و مثلث قرمز کار بالا بردن جیوه.}
+
+این کار دو بخش دارد:
+\begin{itemize}
+\item پس زدن جو: $P_{\mathrm{atm}}\Delta V = (0.99993\times10^5)(10^{-5})\approx1.00\unit{J}$.
+\item بالا بردن جیوه: $10\unit{cm^3}$ جیوه ($0.136\unit{kg}$) از ارتفاع میانگین $45$ به $55\unit{cm}$
+می‌رود، پس $mg\Delta h = (0.136)(9.8)(0.10)\approx0.13\unit{J}$.
+\end{itemize}
+پس فقط حدود ۱۲٪ این کار صرف بالا بردن مرکز گرانش جیوه می‌شود. بیشترش صرف هل دادن جوِ روی شاخه‌ی
+باز می‌شود.
+
+\begin{finalanswer}
+$W\approx1.13\unit{J} = 1.00\unit{J}$ (در برابر جو) $+\;0.13\unit{J}$ (بالا بردن جیوه). با کلید یکی است.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-6}{تراکم هم‌دمای گاز کامل و مس}
+\begin{statement}
+\dade{گاز کامل و قطعه‌ی مس، هر دو: $T = 300\unit{K}$،\quad $P_0 = 1\unit{atm}$،\quad $V_0 = 0.5\unit{m^3}$؛ تراکم برگشت‌پذیر هم‌دما تا $5\unit{atm}$؛\quad
+$\kappa_{\mathrm{Cu}} = 0.7\times10^{-6}\unit{atm^{-1}}$}
+\khaste{(الف) تفاوت دو کار روی نمودار $P$--$V$؛ (ب) کدام بزرگ‌تر است؛ (ج) کار روی هر یک؛ (د) $\Delta V$ هر یک.}
+\end{statement}
+
+\begin{tip}
+محاسبه با $\kappa = 0.7\times10^{-6}\unit{atm^{-1}}$ کار روی مس را $0.426\unit{J}$ و $|\Delta V|$ را
+$1.40\times10^{-6}\unit{m^3}$ می‌دهد. کلید $0.434\unit{J}$ و $1.44\times10^{-6}\unit{m^3}$ می‌دهد. این دو عدد
+کلید با هیچ مقدار واحدی از $\kappa$ با هم سازگار نیستند: $\kappa = 0.72\times10^{-6}$ عدد
+$1.44\times10^{-6}$ را می‌دهد ولی کار را $0.438\unit{J}$ می‌کند. اختلاف ۲ تا ۳ درصد است و احتمالاً از
+گرد کردن یا ثابت دیگری در محاسبه‌ی کلید می‌آید. اعداد زیر با داده‌ی صورت مسئله‌اند.
+\end{tip}
+
+\begin{keyidea}
+کار به تغییر حجم بستگی دارد، نه به تغییر فشار. برای گاز $PV$ ثابت است. برای مس در دمای ثابت
+$dV = -\kappa V\,dP$ و $V$ تقریباً ثابت می‌ماند، پس $W = \int P\,dV = -\kappa V\int P\,dP$.
+\end{keyidea}
+
+\band{الف}
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=9cm, height=7cm, axis lines=left,
+    xlabel={$V$ (m$^3$)}, ylabel={$P$ (atm)},
+    xmin=0, xmax=0.6, ymin=0, ymax=6, xtick={0.1,0.2,0.3,0.4,0.5}, ytick={1,2,3,4,5}]
+  \addplot[fill=cA!12, draw=none, domain=0.1:0.5, samples=80] {0.5/x} \closedcycle;
+  \addplot[solcurve, domain=0.1:0.5, samples=80] {0.5/x};
+  \addplot[line width=1.4pt, cB] coordinates {(0.5,1) (0.5,5)};
+  \node[soldot] at (axis cs:0.5,1) {};
+  \node[font=\footnotesize, cA] at (axis cs:0.22,3.4) {ideal gas: $PV=$ const};
+  \node[font=\footnotesize, cB, right] at (axis cs:0.505,4.2) {Cu};
+  \node[font=\footnotesize, right] at (axis cs:0.505,1) {$(0.5, 1)$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{گاز روی هم‌دما تا $0.1\unit{m^3}$ متراکم می‌شود و مساحت زیادی زیر منحنی می‌سازد. مس روی
+خطی تقریباً قائم بالا می‌رود ($\Delta V\sim10^{-6}\unit{m^3}$)، پس مساحت زیر آن تقریباً صفر است.}
+
+هر دو فرایند تغییر فشار یکسانی دارند، ولی کار $\int P\,dV$ است. گاز حجمش را تا یک‌پنجم کم می‌کند و
+مس حجمش را عملاً ثابت نگه می‌دارد.
+
+\band{ب} کار انجام‌شده روی \textbf{گاز} بسیار بیشتر است، حدود $2\times10^{5}$ برابر.
+
+\band{ج}
+\[ \text{گاز: }\; W = P_1V_1\ln\frac{V_2}{V_1} = -P_1V_1\ln\frac{P_2}{P_1}
+   = -(1.013\times10^5)(0.5)\ln5\approx\boxed{-8.15\times10^{4}\unit{J}} \]
+\[ \text{مس: }\; W = -\frac{\kappa V}{2}\left(P_2^2 - P_1^2\right)
+   = -\frac{(0.7\times10^{-6})(0.5)}{2}(25 - 1)\unit{atm\,m^3}
+   = -4.2\times10^{-6}\unit{atm\,m^3}\approx\boxed{-0.426\unit{J}} \]
+علامت منفی یعنی کار روی سیستم انجام شده است: $8.15\times10^{4}\unit{J}$ روی گاز و $0.426\unit{J}$ روی مس.
+
+\band{د}
+\[ \text{گاز: }\; V_2 = \frac{V_1}{5} = 0.1\unit{m^3}\;\Rightarrow\;\boxed{\Delta V = -0.4\unit{m^3}} \]
+\[ \text{مس: }\; \Delta V\approx-\kappa V\Delta P = -(0.7\times10^{-6})(0.5)(4) = \boxed{-1.40\times10^{-6}\unit{m^3}} \]
+
+\begin{finalanswer}
+(ب) روی گاز \quad (ج) گاز $-8.15\times10^{4}\unit{J}$ (با کلید یکی)، مس $-0.426\unit{J}$ (کلید $0.434$) \quad
+(د) گاز $-0.4\unit{m^3}$، مس $-1.40\times10^{-6}\unit{m^3}$ (کلید $1.44\times10^{-6}$)
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-7}{کار هم‌دمای گاز واندروالس}
+\begin{statement}
+\dade{گاز واندروالس، انبساط هم‌دمای برگشت‌پذیر $v_1 \to v_2$؛ ثابت‌های جدول ۲-۱ کتاب؛\quad
+برای بند (ب): $n = 2$ کیلومول بخار،\quad $t = 100\degC$،\quad $V: 30 \to 60\unit{m^3}$}
+\khaste{(الف) عبارت کلی کار برای یک کیلومول؛ (ب) مقدار عددی؛ (ج) کار گاز کامل در همان انبساط.}
+\end{statement}
+
+\begin{tip}
+در md دما «$10\degC$» و حجم‌ها «$3$» و «$6\unit{m^3}$» آمده‌اند. فقط با $100\degC$، $30$ و
+$60\unit{m^3}$ کلید به دست می‌آید: با $3$ تا $6\unit{m^3}$ کار $3.98\times10^{6}\unit{J}$ می‌شود. در md
+حجم‌های ویژه هم «$T_1$» و «$T_2$» خوانده شده‌اند که همان $v_1$ و $v_2$ هستند. ثابت‌های آب از جدول
+۲-۱: $a = 580\times10^{3}\unit{J\,m^3\,kilomole^{-2}}$ و $b = 0.0319\unit{m^3\,kilomole^{-1}}$. نسخه‌ی
+قبلی ثابت‌ها را از حافظه گذاشته بود.
+\end{tip}
+
+\band{الف} از معادله‌ی واندروالس، $P = \dfrac{RT}{v - b} - \dfrac{a}{v^2}$:
+\[ w = \int_{v_1}^{v_2}P\,dv = \boxed{RT\ln\frac{v_2 - b}{v_1 - b} + a\left(\frac{1}{v_2} - \frac{1}{v_1}\right)} \]
+
+\band{ب} $v_1 = 30/2 = 15$، $v_2 = 60/2 = 30\unit{m^3\,kilomole^{-1}}$ و
+$RT = (8.31\times10^3)(373) = 3.100\times10^6\unit{J\,kilomole^{-1}}$:
+\[ RT\ln\frac{30 - 0.0319}{15 - 0.0319} = (3.100\times10^6)(0.69421) = 2.152\times10^6 \]
+\[ a\left(\frac1{30} - \frac1{15}\right) = -\frac{580\times10^3}{30} = -1.93\times10^4 \]
+\[ W = 2\,(2.152\times10^6 - 0.019\times10^6)\approx\boxed{4.26\times10^{6}\unit{J}} \]
+(با $R = 8.314\times10^3$ و $T = 373.15\unit{K}$ عدد $4.27\times10^{6}\unit{J}$ می‌شود. این اختلاف فقط از گرد
+کردن است.)
+
+\band{ج}
+\[ W = nRT\ln\frac{V_2}{V_1} = 2(3.100\times10^6)\ln2\approx\boxed{4.30\times10^{6}\unit{J}} \]
+جمله‌ی $b$ کار را کمی بیشتر می‌کند و جمله‌ی $a$ (جاذبه‌ی مولکولی) کمترش می‌کند. اثر کل حدود ۱٪ کاهش
+است.
+
+\begin{finalanswer}
+(الف) $w = RT\ln\frac{v_2-b}{v_1-b} + a\left(\frac1{v_2}-\frac1{v_1}\right)$ \quad
+(ب) $4.26\times10^{6}\unit{J}$ \quad (ج) $4.30\times10^{6}\unit{J}$. همه با کلید یکی‌اند.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-8}{کار برحسب $\beta$ و $\kappa$}
+\begin{statement}
+\khaste{(الف) اثبات $\dbar W = PV\beta\,dT - PV\kappa\,dP$ برای فرایند دلخواه؛ (ب) کار گاز کامل در فرایند دلخواه.}
+\end{statement}
+
+\begin{tip}
+در md کلید به شکل $nR\,dT + nRT\,dP/P$ خوانده شده است. علامت درست منفی است: در تراکم هم‌دما
+$dP>0$ و $\dbar W<0$ است. «کار روی گاز» در صورت مسئله همان $\dbar W$ کتاب است، یعنی کار برگشت‌پذیر
+$P\,dV$ در یک فرایند دلخواه.
+\end{tip}
+
+\begin{keyidea}
+$V$ را تابعی از $T$ و $P$ بگیرید و از تعریف‌های $\beta = \frac1V\pd{V}{T}{P}$ و
+$\kappa = -\frac1V\pd{V}{P}{T}$ استفاده کنید.
+\end{keyidea}
+
+\band{الف}
+\[ dV = \pd{V}{T}{P}dT + \pd{V}{P}{T}dP = \beta V\,dT - \kappa V\,dP \]
+\[ \Longrightarrow\quad\boxed{\dbar W = P\,dV = PV\beta\,dT - PV\kappa\,dP} \]
+
+\band{ب} برای گاز کامل $\beta = 1/T$، $\kappa = 1/P$ و $PV = nRT$:
+\[ \boxed{\dbar W = nR\,dT - nRT\,\frac{dP}{P}} \]
+جمله‌ی دوم دیفرانسیل کامل نیست، چون $T$ در طول مسیر تغییر می‌کند. پس
+$W = nR(T_2 - T_1) - nR\int T\,d(\ln P)$ به مسیر بستگی دارد. در حالت هم‌دما جواب آشنای
+$W = -nRT\ln(P_2/P_1)$ به دست می‌آید.
+
+\begin{finalanswer}
+(الف) $\dbar W = PV\beta\,dT - PV\kappa\,dP$ \quad (ب) $\dbar W = nR\,dT - nRT\,dP/P$. علامت جمله‌ی دوم
+در md کلید اشتباه خوانده شده است.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-9}{کار سیم کشیده}
+\begin{statement}
+\dade{سیم کشیده با تغییرات $dT$ و $d\mathcal{F}$}
+\khaste{(الف) هم‌ارز رابطه‌ی مسئله‌ی ۳-۸؛ (ب) کار در $\mathcal{F}$ ثابت و علامت آن با افزایش $T$؛
+(ج) کار در $T$ ثابت و علامت آن با کاهش $\mathcal{F}$.}
+\end{statement}
+
+\begin{keyidea}
+کار سیم $\dbar W = -\mathcal{F}\,dL$ است (معادله‌ی ۳-۶ کتاب). $L$ را تابعی از $T$ و $\mathcal{F}$ بگیرید.
+ضریب انبساط خطی $\alpha = \frac1L\pd{L}{T}{\mathcal{F}}$ و مدول یانگ هم‌دما
+$Y = \frac{L}{A}\pd{\mathcal{F}}{L}{T}$ است. چون تغییر طول کوچک است، $L\approx L_0$.
+\end{keyidea}
+
+\band{الف}
+\[ dL = \alpha L_0\,dT + \frac{L_0}{YA}\,d\mathcal{F}
+   \;\Longrightarrow\;\boxed{\dbar W = -\mathcal{F}L_0\left(\frac{d\mathcal{F}}{YA} + \alpha\,dT\right)} \]
+
+\band{ب} با $\mathcal{F}$ ثابت:
+\[ \boxed{W = -\mathcal{F}L_0\,\alpha\,(T_2 - T_1)} \]
+اگر $\alpha>0$ و دما افزایش یابد، سیم بلند می‌شود و $W<0$ است. یعنی عامل خارجی که کشش را نگه
+می‌دارد، روی سیم کار انجام می‌دهد.
+
+\band{ج} با $T$ ثابت:
+\[ \boxed{W = -\frac{L_0}{2YA}\left(\mathcal{F}_2^2 - \mathcal{F}_1^2\right)} \]
+اگر کشش کاهش یابد، $\mathcal{F}_2<\mathcal{F}_1$ و $W>0$ است. سیم کوتاه می‌شود و خودش کار انجام می‌دهد.
+
+\begin{finalanswer}
+(الف) $\dbar W = -\mathcal{F}L_0(d\mathcal{F}/YA + \alpha\,dT)$ \quad
+(ب) $W = -\mathcal{F}L_0\alpha(T_2 - T_1)$، منفی \quad
+(ج) $W = -L_0(\mathcal{F}_2^2 - \mathcal{F}_1^2)/2YA$، مثبت. همه با کلید یکی‌اند.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-10}{کار نمک پارامغناطیسی}
+\begin{statement}
+\dade{نمک پارامغناطیسی با تغییرات $dT$ و $d\mathcal{H}$}
+\khaste{(الف) هم‌ارز رابطه‌ی مسئله‌ی ۳-۸؛ (ب) کار در $\mathcal{H}$ ثابت، علامت آن با افزایش $T$ و عامل انجام کار؛
+(ج) کار در $T$ ثابت با افزایش $\mathcal{H}$ و علامت آن با کاهش $\mathcal{H}$.}
+\end{statement}
+
+\begin{tip}
+در md شماره‌ی این مسئله «۱۵-۴» خوانده شده است. نسخه‌ی قبلی ضریب $\mu_0$ و نماد $C$ داشت. طبق
+معادله‌ی ۳-۱۰ کتاب، $M = \mu_0V\mathcal{M}$ است و قانون کوری به شکل $M = C_C\mathcal{H}/T$ نوشته می‌شود، پس
+$\mu_0$ جدا ظاهر نمی‌شود.
+\end{tip}
+
+\begin{keyidea}
+$\dbar W = -\mathcal{H}\,dM$، با $M = C_C\mathcal{H}/T$ و
+$dM = \dfrac{C_C}{T}\,d\mathcal{H} - \dfrac{C_C\mathcal{H}}{T^2}\,dT$.
+\end{keyidea}
+
+\band{الف}
+\[ \boxed{\dbar W = -\frac{C_C\mathcal{H}}{T}\,d\mathcal{H} + \frac{C_C\mathcal{H}^2}{T^2}\,dT} \]
+
+\band{ب} با $\mathcal{H}$ ثابت:
+\[ \boxed{W = C_C\mathcal{H}^2\int_{T_1}^{T_2}\frac{dT}{T^2} = -C_C\mathcal{H}^2\left(\frac1{T_2} - \frac1{T_1}\right)} \]
+با افزایش دما $1/T_2 < 1/T_1$ و $W>0$ است. گرم شدن مغناطش نمونه را کم می‌کند و $dM<0$ می‌شود. پس
+خود \textbf{نمونه} کار انجام می‌دهد، یعنی روی منبع جریان سیم‌لوله، که $\mathcal{H}$ را ثابت نگه می‌دارد.
+
+\band{ج} با $T$ ثابت:
+\[ \boxed{W = -\frac{C_C}{2T}\left(\mathcal{H}_f^2 - \mathcal{H}_i^2\right)} \]
+در افزایش $\mathcal{H}$ کار منفی است و روی نمونه انجام می‌شود. با کاهش $\mathcal{H}$ داریم $W>0$.
+
+\begin{finalanswer}
+(الف) $\dbar W = -C_C\mathcal{H}\,d\mathcal{H}/T + C_C\mathcal{H}^2\,dT/T^2$ \quad
+(ب) $W = -C_C\mathcal{H}^2(1/T_2 - 1/T_1)>0$؛ نمونه کار انجام می‌دهد \quad
+(ج) $W = -(C_C/2T)(\mathcal{H}_f^2 - \mathcal{H}_i^2)$؛ با کاهش شدت $W>0$. همه با کلید یکی‌اند.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-11}{دو برابر کردن مغناطش میله در سیم‌لوله}
+\begin{statement}
+\dade{میله‌ی نازک پارامغناطیسی که حجم $V$ سیم‌لوله‌ی هم‌محور ($N$ دور، بی‌مقاومت) را پر می‌کند؛ $\mathcal{H}$ یکنواخت، بدون اثر لبه‌ای}
+\khaste{کار برگشت‌پذیر هم‌دما برای دو برابر کردن $M$؛ اثر مقاومت سیم‌لوله.}
+\end{statement}
+
+\begin{tip}
+حجم در md به شکل «$\frac12$» خوانده شده است. منظور حجم $V$ سیم‌لوله است. کلید کار کل، یعنی کار نمونه
+به‌اضافه‌ی کار میدان در خلأ، را می‌دهد.
+\end{tip}
+
+\begin{keyidea}
+کار کل از معادله‌ی ۳-۸ کتاب، با $M = \mu_0V\mathcal{M}$:
+$\dbar W = -\mu_0V\mathcal{H}\,d\mathcal{H} - \mathcal{H}\,dM$. در دمای ثابت، طبق قانون کوری
+$M\propto\mathcal{H}$، پس دو برابر شدن مغناطش یعنی $\mathcal{H}_i\to2\mathcal{H}_i$.
+\end{keyidea}
+
+\[ W = -\mu_0V\int_{\mathcal{H}_i}^{2\mathcal{H}_i}\mathcal{H}\,d\mathcal{H}
+       - \frac{C_C}{T}\int_{\mathcal{H}_i}^{2\mathcal{H}_i}\mathcal{H}\,d\mathcal{H}
+   = \boxed{-\frac32\left(\mu_0V + \frac{C_C}{T}\right)\mathcal{H}_i^2} \]
+جمله‌ی $\mu_0V$ کار ساختن میدان در خلأ است و جمله‌ی $C_C/T$ کار مغناطیده کردن نمونه. با
+$\mathcal{H} = NI/L$ (معادله‌ی کتاب) جواب برحسب جریان آغازین هم نوشته می‌شود:
+$W = -\tfrac32(\mu_0V + C_C/T)(NI_i/L)^2$.
+
+\textbf{سیم‌لوله‌ی دارای مقاومت.} منبع باید علاوه بر این کار، گرمای ژول $\int I^2R\,dt$ را هم تأمین کند.
+این کار اتلافی است و فرایند را برگشت‌ناپذیر می‌کند. مقدارش به آهنگ تغییر جریان بستگی دارد: هرچه
+فرایند کندتر باشد، $\int I^2R\,dt$ بزرگ‌تر می‌شود. کار پیکربندی روی میله تغییر نمی‌کند.
+
+\begin{finalanswer}
+$W = -\tfrac32(\mu_0V + C_C/T)\mathcal{H}_i^2$، که با کلید یکی است. با مقاومت، کار اتلافی
+$\int I^2R\,dt$ اضافه می‌شود.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-12}{کار باردار کردن خازن دی‌الکتریک}
+\begin{statement}
+\dade{خازن مسطح با دی‌الکتریک}
+\khaste{اثبات $\dbar W = -E\,d\mathcal{P}$ از روی کار باردار کردن.}
+\end{statement}
+
+\begin{keyidea}
+در معادله‌ی ۳-۱۱ کتاب، $\mathcal{P}$ گشتاور دوقطبی کل تیغه است: قطبیدگی ضرب در حجم $V = Al$.
+بار آزاد روی صفحه با جابه‌جایی الکتریکی رابطه‌ی $q/A = D = \varepsilon_0E + \mathcal{P}/V$ دارد. اختلاف
+پتانسیل دو صفحه $El$ است.
+\end{keyidea}
+
+کار منبع برای افزودن بار $dq$ برابر $(El)\,dq$ است:
+\[ (El)\,dq = (El)\,A\,dD = VE\,d\!\left(\varepsilon_0E + \frac{\mathcal{P}}{V}\right)
+   = d\!\left(\tfrac12\varepsilon_0VE^2\right) + E\,d\mathcal{P} \]
+جمله‌ی اول کاری است که بدون دی‌الکتریک هم برای ساختن میدان لازم است، مثل جمله‌ی اول معادله‌ی ۳-۸
+در حالت مغناطیسی. کار انجام‌شده روی دی‌الکتریک $E\,d\mathcal{P}$ است. با قرارداد علامت کتاب، که کار
+روی سیستم منفی است:
+\[ \boxed{\dbar W = -E\,d\mathcal{P}} \]
+
+\begin{finalanswer}
+پس از کنار گذاشتن کار میدان در خلأ، $\dbar W = -E\,d\mathcal{P}$.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-13}{باد کردن بالون لاستیکی}
+\begin{statement}
+\dade{بالون لاستیکی کروی، بزرگ‌شدن آرام ۲۰ درصد}
+\khaste{کار لازم.}
+\end{statement}
+
+\begin{tip}
+ترجمه‌ی چاپی نه شعاع بالون را می‌دهد و نه کشش ورقه‌ی لاستیکی را، و نمی‌گوید چه کمیتی ۲۰ درصد زیاد
+می‌شود. متن درس فصل ۳ هم داده‌ای درباره‌ی بالون ندارد. ولی کلید چاپی عدد $-2.03\times10^{3}\unit{J}$ را
+می‌دهد، پس صورت اصلی داده داشته است. به احتمال زیاد یک جمله‌ی صورت مسئله در ترجمه جا افتاده است،
+چون در متن انگلیسی اصل داده‌ها در خود صورت مسئله آمده‌اند: حجم ۲۰٪ زیاد می‌شود، شعاع اولیه
+$r_0 = 20\unit{cm}$ است و کشش ورقه $\sigma = 3\times10^{4}\unit{N\,m^{-1}}$. نمای توان در منبع آنلاین ناواضح
+بود، ولی فقط $10^{4}$ با مرتبه‌ی جواب کلید جور است. ورقه مثل یک سطح واحد با کشش $\sigma$ گرفته شده
+است. اگر دو سطح گرفته شود، جواب دو برابر می‌شود و با کلید نمی‌خواند.
+\end{tip}
+
+\begin{keyidea}
+از معادله‌ی ۳-۱۳ کتاب، $\dbar W = -\sigma\,dA$ با $A = 4\pi r^2$. چون $V\propto r^3$، افزایش ۲۰ درصدی
+حجم یعنی $r_1 = r_0(1.2)^{1/3}$ و $A_1 = A_0(1.2)^{2/3}$.
+\end{keyidea}
+
+جواب کلی، برای شعاع اولیه‌ی $r_0$ و کشش $\sigma$:
+\[ W = -\sigma\,4\pi r_0^2\left[(1.2)^{2/3} - 1\right]\approx-0.129\,(4\pi r_0^2\sigma) \]
+با داده‌های متن انگلیسی:
+\[ A_0 = 4\pi(0.2)^2 = 0.5027\unit{m^2},\qquad
+   \Delta A = A_0\left[(1.2)^{2/3} - 1\right] = 0.5027\times0.1292 = 0.0650\unit{m^2} \]
+\[ W = -\sigma\,\Delta A = -(3\times10^4)(0.0650)\approx\boxed{-1.95\times10^{3}\unit{J}} \]
+کلید $-2.03\times10^{3}\unit{J}$ می‌دهد. تقریب خطی $\Delta A\approx\tfrac23(\Delta V/V)A_0$ جواب را
+$-2.01\times10^{3}\unit{J}$ می‌کند، که به کلید نزدیک‌تر است ولی کاملاً بر آن منطبق نیست. با داده‌های بالا
+اختلاف ۴ درصدی باقی می‌ماند و منشأ آن روشن نشد.
+
+\begin{finalanswer}
+$W = -0.129\,(4\pi r_0^2\sigma)$. با داده‌های متن انگلیسی ($r_0 = 20\unit{cm}$ و $\sigma = 3\times10^4\unit{N\,m^{-1}}$)،
+$W\approx-1.95\times10^{3}\unit{J}$ (کار روی بالون). کلید $-2.03\times10^{3}\unit{J}$ می‌دهد.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-14}{تراکم اکسیژن هم‌فشار و هم‌دما}
+\begin{statement}
+\dade{$V_0 = 10\unit{m^3}$،\quad $m = 8\unit{kg}$ اکسیژن،\quad $T_0 = 300\unit{K}$،\quad $V_f = 5\unit{m^3}$}
+\khaste{کار در (الف) فشار ثابت؛ (ب) دمای ثابت؛ (ج) $T$ پایانی در (الف)؛ (د) $P$ پایانی در (ب)؛ (هـ) رسم هر دو در $P$--$V$.}
+\end{statement}
+
+\begin{tip}
+در md دما «$355\unit{K}$» خوانده شده است. کلید بند (ج) را $150\unit{K}$ می‌دهد که نصف $300\unit{K}$ است.
+کلید بند (الف) $-3.11\times10^{5}$ است و محاسبه $-3.12\times10^{5}$ می‌دهد. این اختلاف فقط از گرد کردن
+است.
+\end{tip}
+
+\begin{keyidea}
+$n = 8/32 = 0.25\unit{kilomole}$،
+$nRT = (0.25)(8314)(300) = 6.24\times10^5\unit{J}$ و $P_1 = nRT/V_1 = 6.24\times10^4\unit{N\,m^{-2}}$.
+\end{keyidea}
+
+\band{الف} \[ W = P_1(V_2 - V_1) = (6.24\times10^4)(-5)\approx\boxed{-3.12\times10^{5}\unit{J}} \]
+\band{ب} \[ W = nRT\ln\frac{V_2}{V_1} = (6.24\times10^5)\ln\frac12\approx\boxed{-4.32\times10^{5}\unit{J}} \]
+\band{ج} \[ T_2 = T_1\frac{V_2}{V_1} = \boxed{150\unit{K}} \]
+\band{د} \[ P_2 = P_1\frac{V_1}{V_2} = 2P_1\approx\boxed{1.25\times10^{5}\unit{N\,m^{-2}}} \]
+\band{هـ}
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=9.5cm, height=7cm, axis lines=left,
+    xlabel={$V$ (m$^3$)}, ylabel={$P$ ($10^4$ N\,m$^{-2}$)},
+    xmin=0, xmax=11.5, ymin=0, ymax=14.5, xtick={5,10}, ytick={6.24,12.47}]
+  \addplot[line width=1.1pt, cB, domain=5:10, samples=60] {62.4/x};
+  \addplot[solcurve, -{Stealth[length=2.6mm]}] coordinates {(10,6.24) (5,6.24)};
+  \node[soldot] at (axis cs:10,6.24) {};
+  \node[soldot] at (axis cs:5,6.24) {};
+  \node[soldot] at (axis cs:5,12.47) {};
+  \node[above right, font=\footnotesize] at (axis cs:10,6.24) {300 K};
+  \node[below, font=\footnotesize, cA] at (axis cs:7.5,6.24) {(a) isobaric};
+  \node[font=\footnotesize, cB] at (axis cs:8.2,9.6) {(b) isothermal};
+  \node[left, font=\footnotesize] at (axis cs:5,6.24) {150 K};
+  \node[left, font=\footnotesize] at (axis cs:5,12.47) {300 K};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{هم‌دما (قرمز) بالاتر از هم‌فشار (آبی) است، پس مساحت زیرش و در نتیجه کار لازم بیشتر است.}
+
+\begin{finalanswer}
+(الف) $-3.12\times10^{5}\unit{J}$ (کلید $-3.11$) \quad (ب) $-4.32\times10^{5}\unit{J}$ \quad (ج) $150\unit{K}$ \quad
+(د) $1.25\times10^{5}\unit{N\,m^{-2}}$
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-15}{انبساط و تراکم بی‌دررو، هم‌دما و هم‌فشار}
+\begin{statement}
+\dade{حالت اولیه $(P_0, V_0)$؛ سه انبساط بی‌دررو، هم‌دما و هم‌فشار تا $V_1$}
+\khaste{(الف) کمترین کار در انبساط؛ (ب) کمترین کار در تراکم تا $V_0/2$؛ (ج) رسم همه در $P$--$T$ از $(P_0, T_0)$ با وضعیت نسبی نقاط پایانی.}
+\end{statement}
+
+\begin{tip}
+در md حجم پایانی انبساط هر سه بار «$V_0$» خوانده شده است، که ممکن نیست. ضریب آن جا افتاده و کلید هم
+جوابی برای این مسئله ندارد. نتیجه‌ی کیفی برای هر $V_1>V_0$ یکسان است. شکل‌ها و عددها با $V_1 = 2V_0$
+و برای گاز کامل با $\gamma = 1.4$ رسم شده‌اند. این دو فرض از خود کتاب نیستند.
+\end{tip}
+
+\begin{keyidea}
+از یک نقطه‌ی مشترک، هم‌فشار افقی است، هم‌دما ($PV = $ ثابت) پایین می‌آید و بی‌دررو
+($PV^\gamma = $ ثابت، با $\gamma>1$) از هر دو تندتر پایین می‌آید. کار برابر مساحت زیر منحنی است.
+\end{keyidea}
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=10cm, height=7.5cm, axis lines=left,
+    xlabel={$V/V_0$}, ylabel={$P/P_0$},
+    xmin=0, xmax=2.3, ymin=0, ymax=2.9, xtick={0.5,1,2}, ytick={0.5,1,2},
+    legend pos=north east]
+  \addplot[line width=1.1pt, cA] coordinates {(0.5,1) (2,1)};
+  \addlegendentry{isobaric}
+  \addplot[line width=1.1pt, cC, domain=0.5:2, samples=80] {1/x};
+  \addlegendentry{isothermal}
+  \addplot[line width=1.1pt, cB, domain=0.5:2, samples=80] {x^(-1.4)};
+  \addlegendentry{adiabatic}
+  \addplot[solaux, forget plot] coordinates {(1,0) (1,1)};
+  \node[soldot] at (axis cs:1,1) {};
+  \node[above right, font=\footnotesize] at (axis cs:1,1) {$(V_0,P_0)$};
+  \node[font=\footnotesize] at (axis cs:1.6,0.2) {expansion $\rightarrow$};
+  \node[font=\footnotesize] at (axis cs:0.75,0.2) {$\leftarrow$ compression};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{سه فرایند در صفحه‌ی $P$–$V$. سمت راست $V_0$ انبساط است و سمت چپ تراکم.}
+
+\band{الف} در انبساط، بی‌دررو پایین‌ترین منحنی است، پس کمترین کار را دارد. با $V_1 = 2V_0$:
+\[ W_{\text{هم‌فشار}} = P_0V_0 \;>\; W_{\text{هم‌دما}} = P_0V_0\ln2\approx0.69P_0V_0 \;>\;
+   W_{\text{بی‌دررو}} = \frac{P_0V_0\left(1 - 2^{1-\gamma}\right)}{\gamma - 1}\approx0.61P_0V_0 \]
+\[ \Longrightarrow\quad\boxed{\text{کمترین کار: فرایند بی‌دررو}} \]
+
+\band{ب} در تراکم، ترتیب منحنی‌ها برعکس می‌شود. بی‌دررو بالاترین است و هم‌فشار پایین‌ترین. اندازه‌ی کار
+روی سیستم:
+\[ |W|_{\text{هم‌فشار}} = 0.50P_0V_0 \;<\; |W|_{\text{هم‌دما}}\approx0.69P_0V_0 \;<\;
+   |W|_{\text{بی‌دررو}}\approx0.80P_0V_0 \]
+پس کمترین مقدار کار در فرایند $\boxed{\text{هم‌فشار}}$ انجام می‌شود. (اگر «کمترین» جبری خوانده شود،
+یعنی منفی‌ترین $W$، جواب بی‌دررو است.)
+
+\band{ج} نقاط پایانی برحسب $(T/T_0,\,P/P_0)$، با $T\propto PV$:
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+فرایند & انبساط تا $2V_0$ & تراکم تا $V_0/2$ \\
+\midrule
+هم‌فشار & $(2,\;1)$ & $(0.5,\;1)$ \\
+هم‌دما & $(1,\;0.5)$ & $(1,\;2)$ \\
+بی‌دررو & $(0.76,\;0.38)$ & $(1.32,\;2.64)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+در صفحه‌ی $P$–$T$، هم‌فشار افقی است، هم‌دما قائم است و بی‌دررو منحنی
+$P\propto T^{\gamma/(\gamma-1)} = T^{3.5}$ است.
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=10cm, height=7.5cm, axis lines=left,
+    xlabel={$T/T_0$}, ylabel={$P/P_0$},
+    xmin=0, xmax=2.3, ymin=0, ymax=2.9, xtick={0.5,1,2}, ytick={0.5,1,2},
+    legend pos=north west]
+  \addplot[line width=1.1pt, cA] coordinates {(0.5,1) (2,1)};
+  \addlegendentry{isobaric}
+  \addplot[line width=1.1pt, cC] coordinates {(1,0.5) (1,2)};
+  \addlegendentry{isothermal}
+  \addplot[line width=1.1pt, cB, domain=0.758:1.320, samples=80] {x^3.5};
+  \addlegendentry{adiabatic}
+  \addplot[only marks, mark=*, mark size=2.2pt, forget plot] coordinates {(2,1) (1,0.5) (0.758,0.379)};
+  \addplot[only marks, mark=o, mark size=2.4pt, thick, forget plot] coordinates {(0.5,1) (1,2) (1.320,2.639)};
+  \node[soldot] at (axis cs:1,1) {};
+  \node[below right, font=\footnotesize] at (axis cs:1,1) {$(T_0,P_0)$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{همان فرایندها در صفحه‌ی $P$–$T$. نقطه‌های پر پایان انبساط‌اند و نقطه‌های توخالی پایان تراکم.}
+
+\begin{finalanswer}
+(الف) بی‌دررو \quad (ب) هم‌فشار، از نظر اندازه‌ی کار \quad (ج) شکل‌ها و جدول نقاط پایانی. این مسئله در کلید
+جواب ندارد.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-16}{چرخه‌ی هم‌حجم، هم‌دما و هم‌فشار}
+\begin{statement}
+\dade{گاز کامل از $(P_1, V_1)$: هم‌حجم تا $2P_1$، سپس هم‌دما تا $P_1$، سپس هم‌فشار تا $V_1$؛\quad
+$n = 2\unit{kilomole}$،\quad $P_1 = 2\unit{atm}$،\quad $V_1 = 4\unit{m^3}$}
+\khaste{(الف) رسم در $P$--$V$ و $P$--$T$؛ (ب) کار هر مرحله و کار کل چرخه.}
+\end{statement}
+
+\begin{tip}
+داده‌های md ($P_1 = 2\unit{atm}$ و $V_1 = 4\unit{m^3}$) با کلید جورند. کلید ظاهراً
+$1\unit{atm} = 1.01\times10^5\unit{N\,m^{-2}}$ گرفته است. با $1.013\times10^5$، عددها حدود $0.3$٪ بزرگ‌ترند.
+کتاب چاپی $n = 2\unit{kilomole}$ را تأیید می‌کند. کارها به $n$ بستگی ندارند، چون فقط حاصل‌ضرب
+$P_1V_1$ در آنها ظاهر می‌شود. فقط دمای اولیه به $n$ بستگی دارد: $T_1 = P_1V_1/nR\approx49\unit{K}$، که
+برای یک گاز کامل پایین است، ولی در جواب‌ها اثری ندارد.
+\end{tip}
+
+\begin{keyidea}
+حالت‌ها: $1\,(P_1,V_1,T_1)\to2\,(2P_1,V_1,2T_1)\to3\,(P_1,2V_1,2T_1)\to1$. در مسیر هم‌حجم $W = 0$،
+در مسیر هم‌دما $W = nRT\ln(V_f/V_i)$ و در مسیر هم‌فشار $W = P\,\Delta V$.
+\end{keyidea}
+
+\band{الف}
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=7.4cm, height=6.4cm, axis lines=left,
+    xlabel={$V/V_1$}, ylabel={$P/P_1$},
+    xmin=0, xmax=2.5, ymin=0, ymax=2.5, xtick={1,2}, ytick={1,2}]
+  \addplot[solcurve, -{Stealth[length=2.4mm]}] coordinates {(1,1) (1,2)};
+  \addplot[solcurve, domain=1:2, samples=60, postaction={decorate,
+      decoration={markings, mark=at position 0.55 with {\arrow{Stealth[length=2.4mm]}}}}] {2/x};
+  \addplot[solcurve, -{Stealth[length=2.4mm]}] coordinates {(2,1) (1,1)};
+  \node[soldot] at (axis cs:1,1) {};
+  \node[soldot] at (axis cs:1,2) {};
+  \node[soldot] at (axis cs:2,1) {};
+  \node[below left, font=\footnotesize] at (axis cs:1,1) {1};
+  \node[above left, font=\footnotesize] at (axis cs:1,2) {2};
+  \node[below right, font=\footnotesize] at (axis cs:2,1) {3};
+\end{axis}
+\end{tikzpicture}\quad
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=7.4cm, height=6.4cm, axis lines=left,
+    xlabel={$T/T_1$}, ylabel={$P/P_1$},
+    xmin=0, xmax=2.5, ymin=0, ymax=2.5, xtick={1,2}, ytick={1,2}]
+  \addplot[solaux] coordinates {(0,0) (1,1)};
+  \addplot[solcurve, -{Stealth[length=2.4mm]}] coordinates {(1,1) (2,2)};
+  \addplot[solcurve, -{Stealth[length=2.4mm]}] coordinates {(2,2) (2,1)};
+  \addplot[solcurve, -{Stealth[length=2.4mm]}] coordinates {(2,1) (1,1)};
+  \node[soldot] at (axis cs:1,1) {};
+  \node[soldot] at (axis cs:2,2) {};
+  \node[soldot] at (axis cs:2,1) {};
+  \node[below right, font=\footnotesize] at (axis cs:1,1) {1};
+  \node[above, font=\footnotesize] at (axis cs:2,2) {2};
+  \node[right, font=\footnotesize] at (axis cs:2,1) {3};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{چرخه در صفحه‌ی $P$–$V$ (چپ) و $P$–$T$ (راست). در $P$–$T$، مسیر هم‌حجم روی خطی است که از
+مبدأ می‌گذرد.}
+
+\band{ب} با $P_1V_1 = 2(1.013\times10^5)(4) = 8.10\times10^5\unit{J}$:
+\[ W_{12} = \boxed{0} \]
+\[ W_{23} = (2P_1V_1)\ln2 = (1.62\times10^6)(0.693)\approx\boxed{1.12\times10^{6}\unit{J}} \]
+\[ W_{31} = P_1(V_1 - 2V_1) = -P_1V_1\approx\boxed{-8.10\times10^{5}\unit{J}} \]
+\[ W_{\text{چرخه}} = 1.1235\times10^6 - 0.8104\times10^6\approx\boxed{3.13\times10^{5}\unit{J}} \]
+کار خالص مثبت است: چرخه در صفحه‌ی $P$–$V$ ساعتگرد طی می‌شود.
+
+\begin{finalanswer}
+$W_{12} = 0$، $W_{23} = 1.12\times10^{6}\unit{J}$، $W_{31} = -8.10\times10^{5}\unit{J}$ و
+$W_{\text{چرخه}} = 3.13\times10^{5}\unit{J}$. کلید با $1\unit{atm} = 1.01\times10^5$ اعداد $11.2\times10^5$،
+$-8.08\times10^5$ و $3.12\times10^5$ را می‌دهد.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-17}{چرخه‌ی مستطیلی در صفحه‌ی $P$–$V$}
+\begin{statement}
+\dade{یک کیلومول گاز کامل، چرخه‌ی شکل ۳-۱۵ کتاب، ده بار و برگشت‌پذیر}
+\khaste{(الف) کار کل؛ (ب) جهت چرخه اگر کار خالص مثبت باشد.}
+\end{statement}
+
+\begin{keyidea}
+کار یک چرخه برابر مساحت محصور در صفحه‌ی $P$–$V$ است (معادله‌ی ۳-۱۴ کتاب). طبق شکل ۳-۱۵ کتاب،
+چرخه مستطیلی است بین $V = 1$ و $4\unit{m^3}$ و $P = 1$ و $3\times10^5\unit{N\,m^{-2}}$. مقدار کار به نوع یا
+مقدار ماده بستگی ندارد.
+\end{keyidea}
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=9cm, height=6.5cm, axis lines=left,
+    xlabel={$V$ (m$^3$)}, ylabel={$P$ ($10^5$ N\,m$^{-2}$)},
+    xmin=0, xmax=5, ymin=0, ymax=4, xtick={1,2,3,4}, ytick={1,2,3}]
+  \fill[cA!12] (axis cs:1,1) rectangle (axis cs:4,3);
+  \draw[solcurve, postaction={decorate, decoration={markings,
+      mark=at position 0.13 with {\arrow{Stealth[length=2.6mm]}},
+      mark=at position 0.38 with {\arrow{Stealth[length=2.6mm]}},
+      mark=at position 0.63 with {\arrow{Stealth[length=2.6mm]}},
+      mark=at position 0.88 with {\arrow{Stealth[length=2.6mm]}}}}]
+    (axis cs:1,1) -- (axis cs:1,3) -- (axis cs:4,3) -- (axis cs:4,1) -- cycle;
+  \node[font=\footnotesize, cA] at (axis cs:2.5,2) {$W = +6\times10^5$ J};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{بازسازی شکل ۳-۱۵ کتاب. چرخه‌ی ساعتگرد کار خالص مثبت دارد.}
+
+\band{الف}
+\[ W_{\text{یک چرخه}} = \Delta P\,\Delta V = (2\times10^5)(3) = 6\times10^{5}\unit{J},\qquad
+   W_{10} = \boxed{6\times10^{6}\unit{J}} \]
+\band{ب} کار خالص وقتی مثبت است که مسیر پرفشار ($P = 3\times10^5$) در جهت افزایش حجم پیموده شود.
+یعنی چرخه $\boxed{\text{ساعتگرد}}$ است.
+
+\begin{finalanswer}
+(الف) $6\times10^{6}\unit{J}$ \quad (ب) ساعتگرد. هر دو با کلید یکی‌اند.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-18}{چرخه‌ی مثلثی ماده‌ی مغناطیسی}
+\begin{statement}
+\dade{$1\unit{cm^3}$ ماده‌ی مغناطیسی، چرخه‌ی شکل ۳-۱۶ کتاب، برگشت‌پذیر}
+\khaste{(الف) کار روی ماده؛ (ب) جهت چرخه اگر کار خالص مثبت باشد.}
+\end{statement}
+
+\begin{tip}
+در تصویر صورت چاپی هم، مثل md، پیش از «$\mathrm{cm^3}$» عددی دیده نمی‌شود. $1\unit{cm^3}$ از متن
+انگلیسی اصل گرفته شده است. اگر حجم دیگری منظور باشد، جواب به همان نسبت تغییر می‌کند. کلید چاپی
+«$2.51\times10^{8}\unit{J}$» می‌دهد که از نظر فیزیکی ممکن نیست: انرژی مغناطیسی چنین میدان‌های ضعیفی در
+$1\unit{cm^3}$ از مرتبه‌ی $10^{-8}\unit{J}$ است. احتمالاً علامت منفی نما افتاده است
+($2.51\times10^{-8}$). حتی در این صورت، کلید دقیقاً $\tfrac23$ جواب زیر است و منشأ این اختلاف روشن نشد.
+\end{tip}
+
+\begin{keyidea}
+$\dbar W = -\mathcal{H}\,dM$ با $M = \mu_0V\mathcal{M}$. پس کار روی نمونه در یک چرخه
+$-W = \mu_0V\oint\mathcal{H}\,d\mathcal{M}$ است، یعنی $\mu_0V$ ضرب در مساحت محصور در صفحه‌ی
+$\mathcal{H}$–$\mathcal{M}$. طبق شکل ۳-۱۶ کتاب، چرخه مثلثی است با رأس‌های $(10,1000)$، $(40,1000)$ و
+$(40,3000)$، همه برحسب $\mathrm{A\,m^{-1}}$.
+\end{keyidea}
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=9cm, height=6.5cm, axis lines=left,
+    xlabel={$\mathcal{H}$ (A\,m$^{-1}$)}, ylabel={$\mathcal{M}$ (A\,m$^{-1}$)},
+    xmin=0, xmax=48, ymin=0, ymax=3600, xtick={10,20,30,40}, ytick={1000,2000,3000},
+    scaled y ticks=false]
+  \fill[cA!12] (axis cs:10,1000) -- (axis cs:40,1000) -- (axis cs:40,3000) -- cycle;
+  \draw[solcurve, postaction={decorate, decoration={markings,
+      mark=at position 0.17 with {\arrow{Stealth[length=2.6mm]}},
+      mark=at position 0.47 with {\arrow{Stealth[length=2.6mm]}},
+      mark=at position 0.80 with {\arrow{Stealth[length=2.6mm]}}}}]
+    (axis cs:10,1000) -- (axis cs:40,1000) -- (axis cs:40,3000) -- cycle;
+  \node[font=\footnotesize, cA] at (axis cs:32,1500) {area $=3\times10^4$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{بازسازی شکل ۳-۱۶ کتاب. در جهت پادساعتگرد، $\oint\mathcal{H}\,d\mathcal{M}>0$ است و کار خالص روی
+نمونه مثبت می‌شود.}
+
+\band{الف}
+\[ \text{مساحت} = \tfrac12(40 - 10)(3000 - 1000) = 3\times10^{4}\unit{A^2\,m^{-2}} \]
+\[ |W| = \mu_0V\times\text{مساحت} = (4\pi\times10^{-7})(10^{-6})(3\times10^4)\approx\boxed{3.77\times10^{-8}\unit{J}} \]
+\band{ب} $\oint\mathcal{H}\,d\mathcal{M}$ برای مسیر $(\mathcal{H}$ افقی، $\mathcal{M}$ قائم$)$ در جهت
+پادساعتگرد مثبت است. پس کار روی نمونه وقتی مثبت است که چرخه $\boxed{\text{پادساعتگرد}}$ طی شود:
+افزایش $\mathcal{H}$ در $\mathcal{M}$ کم، سپس افزایش $\mathcal{M}$ در $\mathcal{H}$ زیاد، و بازگشت روی وتر.
+
+\begin{finalanswer}
+(الف) $3.77\times10^{-8}\unit{J}$ برای $1\unit{cm^3}$؛ کلید «$2.51\times10^{8}$» با این نمی‌خواند \quad
+(ب) پادساعتگرد، که با کلید یکی است.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-19}{بیرون کشیدن میله‌ی پارامغناطیسی از سیم‌لوله}
+\begin{statement}
+\dade{میله‌ی نازک پارامغناطیسی (قانون کوری)، سیم‌لوله‌ی هم‌محور هم‌قطر بی‌مقاومت؛\quad $\mathcal{H}$ ثابت؛ فرایند هم‌دما و برگشت‌پذیر}
+\khaste{کار لازم برای بیرون کشیدن میله.}
+\end{statement}
+
+\begin{keyidea}
+با $\mathcal{H}$ و $T$ ثابت، گشتاور میله از $M = C_C\mathcal{H}/T$ به صفر می‌رسد. کار مغناطیسی میله از
+معادله‌ی ۳-۱۰ کتاب: $W = -\int\mathcal{H}\,dM = -\mathcal{H}\,\Delta M$. چون $\mathcal{H}$ ثابت است،
+کار میدان در خلأ تغییر نمی‌کند.
+\end{keyidea}
+
+\[ W = -\mathcal{H}\left(0 - \frac{C_C\mathcal{H}}{T}\right) = \boxed{\frac{C_C\mathcal{H}^2}{T}} \]
+$W>0$ است: هنگام خروج، مغناطش میله کم می‌شود و میله روی منبع جریانی که $\mathcal{H}$ را ثابت نگه
+می‌دارد کار انجام می‌دهد. این همان فرایند وارون مغناطیده کردن در $\mathcal{H}$ ثابت است.
+
+\begin{finalanswer}
+$W = C_C\mathcal{H}^2/T$، که با کلید یکی است.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-20}{کار پیکربندی و کار اتلافی بین دو بی‌دررو}
+\begin{statement}
+\dade{فرایندهای بی‌دررو از $a$ به $d$ (شکل ۳-۱۷ کتاب)؛ $ace$ و $bdf$ بی‌درروی برگشت‌پذیر؛ بقیه برگشت‌ناپذیر}
+\khaste{(الف) برابری کار کل در $abd$، $acd$، $acefd$؛ (ب) صفر بودن کار پیکربندی در $ab$، $cd$، $ef$؛
+(ج) کار اتلافی $cd$ بین مقادیر $ab$ و $ef$.}
+\end{statement}
+
+\begin{tip}
+در md شماره‌ی این مسئله «۳-۲۵» خوانده شده و بند (ب) به‌هم‌ریخته است. طبق شکل ۳-۱۷ کتاب، $a$، $c$ و
+$e$ روی بی‌درروی پایینی‌اند و $b$، $d$ و $f$ روی بی‌درروی بالایی. خطوط هاشوری $a$-$b$، $c$-$d$ و $e$-$f$
+قائم‌اند، یعنی هم‌حجم و با کار اتلافی (مثلاً هم زدن). این مسئله در کلید جواب ندارد.
+\end{tip}
+
+\begin{keyidea}
+همه‌ی مسیرها بی‌دررو هستند. طبق تعریف کتاب، کار بی‌دررو بین دو حالت تعادل برابر
+$-(U_d - U_a)$ و مستقل از مسیر است. کار پیکربندی $\int P\,dV$ است و کار اتلافی همیشه منفی است.
+\end{keyidea}
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=9cm, height=6.5cm, axis lines=left,
+    xlabel={$V$}, ylabel={$P$}, xmin=0.5, xmax=3.6, ymin=0, ymax=2.1,
+    xtick=\empty, ytick=\empty]
+  \addplot[solcurve, domain=0.8:3.4, samples=80] {x^(-1.4)};
+  \addplot[line width=1.1pt, cB, domain=0.8:3.4, samples=80] {1.75*x^(-1.4)};
+  \fill[pattern=horizontal lines, pattern color=cG] (axis cs:0.96,1) rectangle (axis cs:1.04,1.75);
+  \fill[pattern=horizontal lines, pattern color=cG] (axis cs:1.96,0.379) rectangle (axis cs:2.04,0.663);
+  \fill[pattern=horizontal lines, pattern color=cG] (axis cs:2.96,0.215) rectangle (axis cs:3.04,0.376);
+  \node[soldot] at (axis cs:1,1) {};      \node[below left,  font=\footnotesize] at (axis cs:1,1) {$a$};
+  \node[soldot] at (axis cs:1,1.75) {};   \node[above right, font=\footnotesize] at (axis cs:1,1.75) {$b$};
+  \node[soldot] at (axis cs:2,0.379) {};  \node[below, font=\footnotesize] at (axis cs:2,0.379) {$c$};
+  \node[soldot] at (axis cs:2,0.663) {};  \node[above right, font=\footnotesize] at (axis cs:2,0.663) {$d$};
+  \node[soldot] at (axis cs:3,0.215) {};  \node[below, font=\footnotesize] at (axis cs:3,0.215) {$e$};
+  \node[soldot] at (axis cs:3,0.376) {};  \node[above right, font=\footnotesize] at (axis cs:3,0.376) {$f$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{طرح شکل ۳-۱۷ کتاب: دو بی‌درروی برگشت‌پذیر و سه فرایند هم‌حجم اتلافی (هاشوری).}
+
+\band{الف} هر سه مسیر بی‌دررو هستند و دو سرشان یکی است. پس
+\[ W_{abd} = W_{acd} = W_{acefd} = \boxed{-(U_d - U_a)} \]
+
+\band{ب} مسیرهای $a$-$b$، $c$-$d$ و $e$-$f$ هم‌حجم‌اند، پس $dV = 0$ و
+$W_{\text{پیکربندی}} = \int P\,dV = \boxed{0}$. تمام کار این مسیرها اتلافی است.
+
+\band{ج} کار کل در هر مسیر برابر کار پیکربندی روی بی‌درروها به‌اضافه‌ی کار اتلافی روی پاره‌خط قائم است:
+\[ W_{abd} = W^{\text{اتلافی}}_{ab} + \int_b^d P\,dV,\qquad
+   W_{acd} = \int_a^c P\,dV + W^{\text{اتلافی}}_{cd} \]
+بی‌درروی بالایی در هر حجم فشار بیشتری دارد، پس $\int_b^dP\,dV > \int_a^cP\,dV$. چون دو کار کل برابرند:
+\[ W^{\text{اتلافی}}_{ab} < W^{\text{اتلافی}}_{cd} \]
+به همین ترتیب، از برابری $W_{acd}$ و $W_{acefd}$، که در آن پاره‌ی $f\to d$ روی بی‌درروی بالایی تراکم است:
+\[ W^{\text{اتلافی}}_{cd} = \int_c^eP\,dV + W^{\text{اتلافی}}_{ef} - \int_d^fP\,dV
+   \;\Longrightarrow\; W^{\text{اتلافی}}_{cd} < W^{\text{اتلافی}}_{ef} \]
+چون همه‌ی کارهای اتلافی منفی‌اند، از نظر جبری
+$\boxed{W_{ab} < W_{cd} < W_{ef}}$ است. از نظر اندازه، هرچه پاره‌خط قائم در حجم کمتری باشد، انرژی بیشتری
+با هم زدن لازم است.
+
+\begin{finalanswer}
+(الف) همه برابر $-(U_d - U_a)$ \quad (ب) $\int P\,dV = 0$ در مسیرهای هم‌حجم \quad
+(ج) $W^{\text{اتلافی}}_{ab} < W^{\text{اتلافی}}_{cd} < W^{\text{اتلافی}}_{ef}<0$
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-21}{انرژی داخلی برحسب حجم برای فرایندهای شکل ۳-۱۷}
+\begin{statement}
+\dade{فرایندهای شکل ۳-۱۷ کتاب (مسئله‌ی ۳-۲۰)}
+\khaste{نمودار $U$ برحسب $V$.}
+\end{statement}
+
+\begin{keyidea}
+روی بی‌درروی برگشت‌پذیر $dU = -\dbar W = -P\,dV$. پس $U$ با افزایش $V$ کم می‌شود و شیبش $-P$ است. روی
+خطوط هم‌حجم، $U$ به اندازه‌ی کار اتلافی بالا می‌رود: $\Delta U = -W^{\text{اتلافی}}>0$.
+\end{keyidea}
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=9cm, height=6.5cm, axis lines=left,
+    xlabel={$V$}, ylabel={$U$}, xmin=0.5, xmax=3.6, ymin=0, ymax=8,
+    xtick=\empty, ytick=\empty]
+  \addplot[solcurve, domain=0.8:3.4, samples=80] {4*x^(-0.4)};
+  \addplot[line width=1.1pt, cB, domain=0.8:3.4, samples=80] {7*x^(-0.4)};
+  \addplot[line width=1.1pt, cG] coordinates {(1,4) (1,7)};
+  \addplot[line width=1.1pt, cG] coordinates {(2,3.031) (2,5.305)};
+  \addplot[line width=1.1pt, cG] coordinates {(3,2.578) (3,4.512)};
+  \node[soldot] at (axis cs:1,4) {}; \node[below left, font=\footnotesize] at (axis cs:1,4) {$a$};
+  \node[soldot] at (axis cs:1,7) {}; \node[above right, font=\footnotesize] at (axis cs:1,7) {$b$};
+  \node[soldot] at (axis cs:2,3.031) {}; \node[below, font=\footnotesize] at (axis cs:2,3.031) {$c$};
+  \node[soldot] at (axis cs:2,5.305) {}; \node[above right, font=\footnotesize] at (axis cs:2,5.305) {$d$};
+  \node[soldot] at (axis cs:3,2.578) {}; \node[below, font=\footnotesize] at (axis cs:3,2.578) {$e$};
+  \node[soldot] at (axis cs:3,4.512) {}; \node[above right, font=\footnotesize] at (axis cs:3,4.512) {$f$};
+  \node[font=\footnotesize, cA] at (axis cs:3.1,1.7) {slope $=-P$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{طرح کیفی $U$ برحسب $V$. دو بی‌دررو با شیب $-P$ پایین می‌آیند و پاره‌خط‌های قائم افزایش $U$ در
+اثر کار اتلافی‌اند. طول آنها به ترتیب $ab>cd>ef$ است.}
+
+نکته‌های شکل:
+\begin{itemize}
+\item هر دو منحنی نزولی‌اند و با افزایش حجم کم‌شیب‌تر می‌شوند، چون $P$ کم می‌شود.
+\item منحنی $b$-$d$-$f$ بالاتر و تندتر است، چون در هر حجم فشار بیشتری دارد.
+\item طول پاره‌خط‌های قائم برابر $|W^{\text{اتلافی}}|$ است و طبق مسئله‌ی ۳-۲۰ از $ab$ به $ef$ کوتاه می‌شود.
+\end{itemize}
+
+\begin{finalanswer}
+شکل بالا. بی‌دررو: $(\partial U/\partial V)_{\text{بی‌دررو}} = -P$. هم‌حجم اتلافی: پاره‌خط قائم رو به بالا.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-22}{گرمایش الکتریکی شاره در ظرف بی‌دررو}
+\begin{statement}
+\dade{شاره در ظرف بی‌دررو؛\quad $I = 10\unit{A}$،\quad $R = 4\,\Omega$،\quad $t = 70\unit{s}$}
+\khaste{$\Delta U$ شاره.}
+\end{statement}
+
+\begin{tip}
+در md عددها «۱۵ آمپر» و «۷۵ ثانیه» خوانده شده‌اند. کتاب چاپی ۱۰ آمپر و ۷۰ ثانیه دارد.
+\end{tip}
+
+\begin{keyidea}
+ظرف بی‌دررو است و $Q = 0$. کار الکتریکی روی مقاومت اتلافی است: $W = -I^2Rt$. پس
+$\Delta U = -W = I^2Rt$. سیستم شامل شاره و مقاومت است.
+\end{keyidea}
+
+\[ \Delta U = I^2Rt = (10)^2(4)(70) = \boxed{2.80\times10^{4}\unit{J}} \]
+
+\begin{finalanswer}
+$\Delta U = 2.80\times10^{4}\unit{J}$، که با کلید یکی است.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-23}{انفجار در بالون عایق}
+\begin{statement}
+\dade{انفجار گاز در بالون کاملاً عایق؛ افزایش حجم ۱۰ درصد}
+\khaste{علامت $\Delta U$ بالون، یا کافی نبودن داده‌ها؛ با توضیح.}
+\end{statement}
+
+\begin{tip}
+در md «۱۵ درصد» آمده است که احتمالاً همان «۱۰» است. جواب به این عدد بستگی ندارد.
+\end{tip}
+
+\begin{keyidea}
+سیستم را محتوای بالون همراه با پوسته‌ی آن بگیرید. چون عایق است، $Q = 0$ و
+$\Delta U = -W$.
+\end{keyidea}
+
+بالون منبسط می‌شود و جو بیرون را پس می‌زند. پس سیستم کار مثبت
+$W\approx P_{\text{atm}}\Delta V>0$ انجام می‌دهد. نتیجه:
+\[ \Delta U = -W < 0\quad\Longrightarrow\quad\boxed{\text{انرژی داخلی کاهش می‌یابد}} \]
+گرم شدن گاز در اثر انفجار به این معنا نیست که $U$ زیاد شده است. انرژی شیمیایی که بخشی از $U$ است به
+انرژی گرمایی تبدیل می‌شود. فقط آنچه به صورت کار از سیستم خارج می‌شود، $U$ را تغییر می‌دهد. برای
+تعیین \textbf{مقدار} $\Delta U$ داده کافی نیست، چون فشار جو و حجم بالون داده نشده‌اند، ولی علامت آن روشن
+است.
+
+\begin{finalanswer}
+$\Delta U<0$، کاهش. چون $Q = 0$ و سیستم در انبساط روی محیط کار انجام می‌دهد.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-24}{انفجار در ظرف صلب و عایق}
+\begin{statement}
+\dade{مخلوط $\mathrm{H_2}$ و $\mathrm{O_2}$ در ظرف صلب و عایق؛ انفجار با جرقه (انرژی جرقه ناچیز)؛ $T$ و $P$ افزایش می‌یابند}
+\khaste{(الف) $Q$؛ (ب) $W$؛ (ج) $\Delta U$.}
+\end{statement}
+
+\band{الف} $\boxed{Q = 0}$: ظرف عایق است.
+\band{ب} $\boxed{W = 0}$: ظرف صلب است و $\Delta V = 0$، و جز جرقه که از آن صرف‌نظر شده است، کار دیگری
+انجام نمی‌شود.
+\band{ج} $\Delta U = Q - W = \boxed{0}$. افزایش دما و فشار از تبدیل انرژی شیمیایی به انرژی جنبشی
+مولکول‌ها است. انرژی کل درون سیستم بازآرایی می‌شود، ولی $U$ ثابت می‌ماند.
+
+\begin{finalanswer}
+(الف) خیر \quad (ب) خیر \quad (ج) خیر، $\Delta U = 0$
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-25}{سکون آب چرخان در ظرف عایق}
+\begin{statement}
+\dade{آب چرخان در ظرف صلب استوانه‌ای عایق که با گران‌روی به سکون می‌رسد؛ سیستم: ظرف و آب}
+\khaste{(الف) $W$؛ (ب) $Q$؛ (ج) $\Delta U$.}
+\end{statement}
+
+\begin{keyidea}
+قانون اول در شکل کلی (بخش ۳-۱۳ کتاب): $Q - W = \Delta U + \Delta E_k + \Delta E_p$. انرژی جنبشی
+چرخش آب بخشی از $U$ نیست.
+\end{keyidea}
+
+\band{الف} $\boxed{W = 0}$: محیط هیچ نیرو یا گشتاوری روی سیستم وارد نمی‌کند. کار نیروهای چسبندگی
+داخلی است.
+\band{ب} $\boxed{Q = 0}$: ظرف عایق است.
+\band{ج} از قانون اول، $\Delta U = -\Delta E_k = E_{k,\text{اولیه}} > 0$. پس
+$\boxed{U\ \text{به اندازه‌ی انرژی جنبشی اولیه‌ی چرخش افزایش می‌یابد}}$. دمای آب کمی بالا می‌رود.
+انرژی کل ($U + E_k$) ثابت است.
+
+\begin{finalanswer}
+(الف) خیر \quad (ب) خیر \quad (ج) بله، $\Delta U = +E_{k,\text{اولیه}}$
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-26}{گرما و کار در مسیرهای مختلف بین دو حالت}
+\begin{statement}
+\dade{شکل ۳-۱۸ کتاب؛ مسیر $acb$:\quad $Q = 80\unit{J}$،\quad $W = 30\unit{J}$ (توسط سیستم)؛\quad
+مسیر $adb$:\quad $W = 10\unit{J}$؛ بازگشت $b \to a$ روی مسیر منحنی:\quad $W_{\text{روی}} = 20\unit{J}$؛\quad $U_a = 0$،\quad $U_d = 40\unit{J}$}
+\khaste{(الف) $Q$ در $adb$؛ (ب) $Q$ در بازگشت (جذب یا آزاد)؛ (ج) $Q$ در $ad$ و $db$.}
+\end{statement}
+
+\begin{tip}
+در md اعداد «$85$، $35$، $15$، $25$» آمده‌اند. کلید فقط با $80$، $30$، $10$ و $20\unit{J}$ جور است:
+$Q_{adb} = 60$ و گرمای آزادشده $70$. در بند (ج) هم md «$U_b = 40$» دارد، ولی $U_b$ از داده‌ها
+$50\unit{J}$ به دست می‌آید. شرط درست $U_d = 40\unit{J}$ است که کلید هم آن را تأیید می‌کند. طبق شکل ۳-۱۸
+کتاب، $a$-$c$ و $d$-$b$ هم‌حجم‌اند و $c$-$b$ و $a$-$d$ هم‌فشار. پس $W_{db} = 0$ و $W_{ac} = 0$.
+\end{tip}
+
+\begin{keyidea}
+$\Delta U_{ab}$ به مسیر بستگی ندارد: $\Delta U_{ab} = Q_{acb} - W_{acb} = 80 - 30 = 50\unit{J}$.
+\end{keyidea}
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=8cm, height=6cm, axis lines=left,
+    xlabel={$V$}, ylabel={$P$}, xmin=0, xmax=4, ymin=0, ymax=4,
+    xtick=\empty, ytick=\empty]
+  \addplot[solcurve, -{Stealth[length=2.4mm]}] coordinates {(1,1) (1,3)};
+  \addplot[solcurve, -{Stealth[length=2.4mm]}] coordinates {(1,3) (3,3)};
+  \addplot[line width=1.1pt, cB, -{Stealth[length=2.4mm]}] coordinates {(1,1) (3,1)};
+  \addplot[line width=1.1pt, cB, -{Stealth[length=2.4mm]}] coordinates {(3,1) (3,3)};
+  \draw[line width=1.1pt, cC, postaction={decorate, decoration={markings,
+      mark=at position 0.35 with {\arrow{Stealth[length=2.4mm]}},
+      mark=at position 0.7 with {\arrow{Stealth[length=2.4mm]}}}}]
+    (axis cs:1,1) .. controls (axis cs:1.3,2.2) and (axis cs:2.0,2.8) .. (axis cs:3,3);
+  \draw[solaux] (axis cs:1,1) -- (axis cs:0,1);
+  \draw[solaux] (axis cs:1,3) -- (axis cs:0,3);
+  \draw[solaux] (axis cs:1,1) -- (axis cs:1,0);
+  \draw[solaux] (axis cs:3,1) -- (axis cs:3,0);
+  \node[soldot] at (axis cs:1,1) {}; \node[below left, font=\footnotesize] at (axis cs:1,1) {$a$};
+  \node[soldot] at (axis cs:1,3) {}; \node[above left, font=\footnotesize] at (axis cs:1,3) {$c$};
+  \node[soldot] at (axis cs:3,3) {}; \node[above right, font=\footnotesize] at (axis cs:3,3) {$b$};
+  \node[soldot] at (axis cs:3,1) {}; \node[below right, font=\footnotesize] at (axis cs:3,1) {$d$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{بازسازی شکل ۳-۱۸ کتاب: مسیر $acb$ (آبی)، مسیر $adb$ (قرمز) و مسیر منحنی (سبز). پیکان‌های
+منحنی مثل کتاب از $a$ به $b$ هستند. در بند (ب)، همین منحنی از $b$ به $a$ پیموده می‌شود.}
+
+\band{الف} \[ Q_{adb} = \Delta U_{ab} + W_{adb} = 50 + 10 = \boxed{60\unit{J}} \]
+\band{ب} $W_{ba} = -20\unit{J}$ و $\Delta U_{ba} = -50\unit{J}$:
+\[ Q_{ba} = -50 + (-20) = -70\unit{J}\;\Longrightarrow\;\boxed{\text{سیستم }70\unit{J}\text{ گرما آزاد می‌کند}} \]
+\band{ج} $U_b = 50$ و $U_d = 40\unit{J}$. با $W_{ad} = 10$ و $W_{db} = 0$:
+\[ Q_{ad} = (40 - 0) + 10 = \boxed{50\unit{J}},\qquad Q_{db} = (50 - 40) + 0 = \boxed{10\unit{J}} \]
+
+\begin{finalanswer}
+(الف) $60\unit{J}$ \quad (ب) $70\unit{J}$ آزاد می‌کند \quad (ج) $Q_{ad} = 50\unit{J}$ و $Q_{db} = 10\unit{J}$. همه با کلید
+یکی‌اند.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-27}{چرخه‌ی $a$-$b$-$c$-$a$ با یک بی‌دررو}
+\begin{statement}
+\dade{شکل ۳-۱۹ کتاب؛ $ac$ بی‌دررو با $W_{\text{روی}} = 1000\unit{J}$؛\quad $bc$:\quad $W_{\text{روی}} = 1500\unit{J}$،\quad $Q_{\text{خروجی}} = 600\unit{J}$}
+\khaste{(الف) $W$، $Q$، $\Delta U$ هر مرحله و کل چرخه‌ی $abca$؛ (ب) رسم در $P$--$V$؛ (ج) محدودیت‌های مقادیر ممکن برای $bc$.}
+\end{statement}
+
+\begin{tip}
+در md اعداد «$1500$، $1500$، $650$» آمده‌اند. کلید ($\Delta U_{bc} = 900$، $\Delta U_{ca} = -1000$،
+$W_{\text{چرخه}} = -500$) فقط با $1000$، $1500$ و $600\unit{J}$ جور است. اگر جای $1000$ و $1500$ عوض شود،
+کار چرخه $+500$ می‌شود. در md شماره‌ی شکل «۴-۱۹» خوانده شده است. شکل ۳-۱۹ کتاب نمودار $V$–$T$ است:
+$a$-$b$ هم‌حجم است (که با $W_{ab} = 0$ در کلید جور است)، $b$-$c$ هم‌دما است و $a$-$c$ منحنی بی‌دررو.
+چون $\Delta U_{bc} = 900\unit{J}\neq0$ است، سیستم گاز کامل نیست. پس شکل منحنی‌ها در نمودار $P$–$V$ بند
+(ب) فقط کیفی است.
+\end{tip}
+
+\begin{keyidea}
+قانون اول $Q = \Delta U + W$ را برای هر پاره به کار ببرید. $\Delta U$ در کل چرخه صفر است و
+$\Delta U_{ab}$ از تفاضل دو مسیر به $c$ به دست می‌آید.
+\end{keyidea}
+
+\band{الف}
+\begin{itemize}
+\item $a\to c$ (بی‌دررو): $W_{ac} = -1000$، $Q_{ac} = 0$، پس $\Delta U_{ac} = +1000\unit{J}$. در چرخه این
+مسیر وارون ($c\to a$) پیموده می‌شود.
+\item $b\to c$ (هم‌دما): $W_{bc} = -1500$ و $Q_{bc} = -600$، پس $\Delta U_{bc} = -600 + 1500 = +900\unit{J}$.
+\item $a\to b$ (هم‌حجم): $W_{ab} = 0$ و $\Delta U_{ab} = \Delta U_{ac} - \Delta U_{bc} = 100\unit{J}$، پس $Q_{ab} = 100\unit{J}$.
+\end{itemize}
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+فرایند & $W$ (J) & $Q$ (J) & $\Delta U$ (J) \\
+\midrule
+$a\to b$ & $0$ & $100$ & $100$ \\
+$b\to c$ & $-1500$ & $-600$ & $900$ \\
+$c\to a$ & $1000$ & $0$ & $-1000$ \\
+\midrule
+چرخه & $-500$ & $-500$ & $0$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\band{ب}
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=7.2cm, height=6.2cm, axis lines=left,
+    xlabel={$T$}, ylabel={$V$}, xmin=0.8, xmax=1.45, ymin=0.6, ymax=2.3,
+    xtick=\empty, ytick=\empty]
+  \addplot[line width=1.1pt, cB, domain=1:1.32, samples=60] {2*x^(-2.5)};
+  \addplot[solcurve] coordinates {(1,2) (1.32,2)};
+  \addplot[solcurve] coordinates {(1.32,2) (1.32,1)};
+  \node[soldot] at (axis cs:1,2) {};    \node[above left, font=\footnotesize] at (axis cs:1,2) {$a$};
+  \node[soldot] at (axis cs:1.32,2) {}; \node[above right, font=\footnotesize] at (axis cs:1.32,2) {$b$};
+  \node[soldot] at (axis cs:1.32,1) {}; \node[below right, font=\footnotesize] at (axis cs:1.32,1) {$c$};
+\end{axis}
+\end{tikzpicture}\quad
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=7.2cm, height=6.2cm, axis lines=left,
+    xlabel={$V$}, ylabel={$P$}, xmin=0.5, xmax=2.5, ymin=0, ymax=3.1,
+    xtick=\empty, ytick=\empty]
+  \addplot[line width=1.1pt, cB, domain=1:2, samples=60,
+    postaction={decorate, decoration={markings, mark=at position 0.5 with {\arrowreversed{Stealth[length=2.4mm]}}}}]
+    {(2/x)^1.4};
+  \addplot[solcurve, -{Stealth[length=2.4mm]}] coordinates {(2,1) (2,1.32)};
+  \addplot[solcurve, domain=1:2, samples=60,
+    postaction={decorate, decoration={markings, mark=at position 0.5 with {\arrowreversed{Stealth[length=2.4mm]}}}}]
+    {2.639/x};
+  \node[soldot] at (axis cs:2,1) {};     \node[below right, font=\footnotesize] at (axis cs:2,1) {$a$};
+  \node[soldot] at (axis cs:2,1.32) {};  \node[right, font=\footnotesize] at (axis cs:2,1.32) {$b$};
+  \node[soldot] at (axis cs:1,2.639) {}; \node[above left, font=\footnotesize] at (axis cs:1,2.639) {$c$};
+  \node[font=\footnotesize, cB] at (axis cs:1.3,1.25) {adiabatic};
+  \node[font=\footnotesize, cA] at (axis cs:1.75,2.0) {isothermal};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{چپ: بازسازی شکل ۳-۱۹ کتاب در صفحه‌ی $V$–$T$. راست: همان چرخه در صفحه‌ی $P$–$V$: $a\to b$
+هم‌حجم، $b\to c$ تراکم هم‌دما با خروج گرما و $c\to a$ انبساط بی‌دررو. منحنی بی‌دررو تندتر از هم‌دما است،
+پس چرخه پادساعتگرد است و $W_{\text{چرخه}}<0$. شکل منحنی‌ها کیفی است.}
+
+\band{ج} $U_c - U_a = 1000\unit{J}$ ثابت است. پس برای هر فرایند $b\to c$:
+\[ Q_{bc} - W_{bc} = \Delta U_{bc} = 1000 - \Delta U_{ab} \]
+یعنی $Q_{bc}$ و $W_{bc}$ را نمی‌توان مستقل از هم انتخاب کرد. وقتی حالت $b$ مشخص است، در این مسئله
+$\Delta U_{ab} = 100\unit{J}$، تفاضل آن دو باید $\boxed{900\unit{J}}$ باشد. هر کار بیشتری که روی
+سیستم انجام شود باید با خروج همان مقدار اضافه به صورت گرما همراه باشد، و هر کار کمتری با ورود گرما.
+
+\begin{finalanswer}
+جدول بالا: $W_{\text{چرخه}} = Q_{\text{چرخه}} = -500\unit{J}$ و $\Delta U_{\text{چرخه}} = 0$. با کلید یکی است.
+(ج) $Q_{bc} - W_{bc} = 900\unit{J}$.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-28}{گرمای ویژه‌ی تجربی $c_P = a + 2bT - cT^{-2}$}
+\begin{statement}
+\dade{$c_P = a + 2bT - cT^{-2}$؛\quad منگنز ($\mathrm{J\,kilomole^{-1}\,K^{-1}}$):\quad $a = 25.7\times10^{3}$،\quad $b = 3.13$،\quad $c = 3.27\times10^{8}$}
+\khaste{(الف) $Q$ برای $n$ مول از $T_1$ به $T_2$ در $P$ ثابت؛ (ب) $\bar c_P$ بین $T_1$ و $T_2$؛
+(ج) $c_P$ منگنز در $300\unit{K}$ و $\bar c_P$ بین $300$ و $500\unit{K}$.}
+\end{statement}
+
+\begin{tip}
+ثابت‌ها در md به‌هم‌ریخته بودند و از متنی که فرستادید گرفته شدند. کلید در بند (الف) جمله‌ی دوم را
+$b(T_1^2 - T_2^2)$ نوشته است که علامتش وارونه است. انتگرال $\int2bT\,dT$ برابر $b(T_2^2 - T_1^2)$ است و
+جواب عددی بند (ج) کلید هم با همین علامت درست درمی‌آید. کلید برای $c_P(300)$ عدد $24.0\times10^{3}$ را
+می‌دهد. محاسبه $23.9\times10^{3}$ می‌دهد و اختلاف فقط از گرد کردن است.
+\end{tip}
+
+\band{الف}
+\[ Q = n\int_{T_1}^{T_2}\left(a + 2bT - \frac{c}{T^2}\right)dT
+   = \boxed{n\left[a(T_2 - T_1) + b(T_2^2 - T_1^2) + c\left(\frac1{T_2} - \frac1{T_1}\right)\right]} \]
+
+\band{ب} با تقسیم بر $n(T_2 - T_1)$ و با توجه به $\dfrac{1/T_2 - 1/T_1}{T_2 - T_1} = -\dfrac{1}{T_1T_2}$:
+\[ \boxed{\bar c_P = a + b(T_1 + T_2) - \frac{c}{T_1T_2}} \]
+
+\band{ج}
+\[ c_P(300) = 25.7\times10^3 + 2(3.13)(300) - \frac{3.27\times10^8}{9\times10^4}
+   = 25700 + 1878 - 3633\approx\boxed{23.9\times10^{3}\unit{J\,kilomole^{-1}\,K^{-1}}} \]
+\[ \bar c_P = 25.7\times10^3 + 3.13(800) - \frac{3.27\times10^8}{1.5\times10^5}
+   = 25700 + 2504 - 2180\approx\boxed{26.0\times10^{3}\unit{J\,kilomole^{-1}\,K^{-1}}} \]
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=9cm, height=6cm, axis lines=left,
+    xlabel={$T$ (K)}, ylabel={$c_P$ ($10^3$ J\,kilomole$^{-1}$\,K$^{-1}$)},
+    xmin=280, xmax=520, ymin=23, ymax=28.5, xtick={300,400,500}, ytick={24,26,28}]
+  \fill[cA!10] (axis cs:300,23) rectangle (axis cs:500,26.02);
+  \addplot[solcurve, domain=290:510, samples=60] {(25700 + 6.26*x - 3.27e8/x^2)/1000};
+  \addplot[line width=1.1pt, cB, densely dashed] coordinates {(300,26.02) (500,26.02)};
+  \node[soldot] at (axis cs:300,23.94) {};
+  \node[font=\footnotesize, cB, above] at (axis cs:330,26.02) {$\bar c_P$};
+  \node[font=\footnotesize, cA] at (axis cs:470,27.9) {$c_P(T)$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{$c_P$ منگنز بین $300$ و $500\unit{K}$. مساحت مستطیل زیر $\bar c_P$ با مساحت زیر منحنی برابر است.}
+
+\begin{finalanswer}
+(الف) $Q = n[a(T_2-T_1) + b(T_2^2-T_1^2) + c(1/T_2 - 1/T_1)]$ \quad
+(ب) $\bar c_P = a + b(T_1+T_2) - c/T_1T_2$ \quad
+(ج) $c_P(300)\approx23.9\times10^{3}$ (کلید $24.0$) و $\bar c_P\approx26.0\times10^{3}\unit{J\,kilomole^{-1}\,K^{-1}}$
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-29}{قانون $T^3$ دبای برای $\mathrm{NaCl}$}
+\begin{statement}
+\dade{$c_v = A(T/\theta)^3$،\quad $A = 19.4\times10^{5}\unit{J\,kilomole^{-1}\,K^{-1}}$،\quad $\theta_{\mathrm{NaCl}} = 320\unit{K}$؛\quad $n = 2$ کیلومول}
+\khaste{$c_v$ در (الف) $10\unit{K}$ و (ب) $50\unit{K}$؛ (ج) $Q$ برای $10\to50\unit{K}$ در $V$ ثابت؛ (د) $\bar c_v$ در این بازه.}
+\end{statement}
+
+\begin{tip}
+در md دمای دبای $\theta$ و برچسب بند (ج) جا افتاده‌اند. کتاب چاپی $\theta = 320\unit{K}$ دارد. کلید
+$0.589$، $73.6$، $1850\unit{J}$ و $37.3$ را می‌دهد که سه عدد اول صدم جواب‌های زیرند. مقدار $A$ در صورت مسئله
+درست است: نظریه‌ی دبای $A = 12\pi^4R/5 = 1.94\times10^{6}\unit{J\,kilomole^{-1}\,K^{-1}}$ را می‌دهد. پس اختلاف
+از کلید است، احتمالاً با محاسبه برحسب $\mathrm{J\,mole^{-1}}$ به‌جای $\mathrm{J\,kilomole^{-1}}$. عدد (د) کلید
+($37.3$) حتی با جواب‌های خود کلید هم نمی‌خواند: $1850/(2\times40) = 23.1$. این عدد به میانگین ساده‌ی (الف) و
+(ب) ($37.1$) نزدیک است، ولی چنین میانگینی برای $c_v\propto T^3$ درست نیست.
+\end{tip}
+
+\begin{keyidea}
+$A/\theta^3 = 1.94\times10^6/(320)^3 = 5.92\times10^{-2}\unit{J\,kilomole^{-1}\,K^{-4}}$. گرما برابر
+$Q = n\int c_v\,dT = \dfrac{nA}{4\theta^3}\left(T_2^4 - T_1^4\right)$ است.
+\end{keyidea}
+
+\band{الف} \[ c_v(10) = (5.92\times10^{-2})(10)^3\approx\boxed{59.2\unit{J\,kilomole^{-1}\,K^{-1}}} \]
+\band{ب} \[ c_v(50) = (5.92\times10^{-2})(50)^3\approx\boxed{7.40\times10^{3}\unit{J\,kilomole^{-1}\,K^{-1}}} \]
+\band{ج} \[ Q = \frac{2(5.92\times10^{-2})}{4}\left(50^4 - 10^4\right) = (2.96\times10^{-2})(6.24\times10^6)
+   \approx\boxed{1.85\times10^{5}\unit{J}} \]
+\band{د} \[ \bar c_v = \frac{Q}{n\,\Delta T} = \frac{1.85\times10^5}{2\times40}\approx\boxed{2.31\times10^{3}\unit{J\,kilomole^{-1}\,K^{-1}}} \]
+این مقدار تقریباً یک‌سوم $c_v(50)$ است، چون $c_v$ با توان سوم دما تند بالا می‌رود.
+
+\begin{finalanswer}
+(الف) $59.2$ \quad (ب) $7.40\times10^{3}$ \quad (ج) $1.85\times10^{5}\unit{J}$ \quad
+(د) $2.31\times10^{3}\unit{J\,kilomole^{-1}\,K^{-1}}$. کلید (الف) تا (ج) را صد برابر کوچک‌تر می‌دهد و (د) آن با خود
+کلید هم سازگار نیست.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-30}{گرم کردن مس از روی شکل ۳-۱۰ کتاب}
+\begin{statement}
+\dade{$1\unit{g}$ مس،\quad $T: 300\to600\unit{K}$؛ داده‌های شکل ۳-۱۰ کتاب}
+\khaste{$Q$ در (الف) $V$ ثابت و (ب) $P$ ثابت؛ (ج) $\Delta U$ هر مورد؛ (د) چرا $c_P > c_v$.}
+\end{statement}
+
+\begin{tip}
+در md شماره‌ی این مسئله «۳-۳» خوانده شده است. مقادیر میانگین $c_v$ و $c_P$ در شکل زیر را خودم از روی
+تصویر نخوانده‌ام. فقط توضیح متنی شکل ۳-۱۰ را داشتم. مقادیر طوری انتخاب شده‌اند که با شکل‌کلی منحنی‌ها
+و با کلید سازگار باشند. کلید برای بند (ج) فقط یک عدد ($118\unit{J}$) می‌دهد. پایین‌تر توضیح داده‌ام که
+$\Delta U$ در فشار ثابت حدود $124\unit{J}$ است، نه $118$.
+\end{tip}
+
+\begin{keyidea}
+$n = 10^{-3}/63.5 = 1.575\times10^{-5}\unit{kilomole}$ و $Q = n\,\bar c\,\Delta T$. در بازه‌ی $300$ تا $600\unit{K}$،
+$c_v$ تقریباً ثابت و حدود $3R\approx25.0\times10^3$ است و $c_P$ کمی بالا می‌رود و میانگینش حدود
+$26.2\times10^3\unit{J\,kilomole^{-1}\,K^{-1}}$ است.
+\end{keyidea}
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=10cm, height=6.5cm, axis lines=left,
+    xlabel={$T$ (K)}, ylabel={$c_P,\ c_v$ ($10^3$ J\,kilomole$^{-1}$\,K$^{-1}$)},
+    xmin=0, xmax=1250, ymin=0, ymax=32, xtick={0,200,...,1200}, ytick={0,5,...,30}]
+  \fill[cA!10] (axis cs:300,0) rectangle (axis cs:600,25);
+  \addplot[line width=1.1pt, cB, smooth] coordinates
+    {(0,0) (50,6) (100,16.2) (150,20.9) (200,23.1) (300,25.0) (400,25.9) (500,26.6) (600,27.2)
+     (800,27.9) (1000,28.5) (1200,29)};
+  \addplot[solcurve, smooth] coordinates
+    {(0,0) (50,6) (100,16) (150,20.6) (200,22.8) (300,24.6) (400,24.9) (500,25.1) (600,25.3)
+     (800,25.6) (1000,25.8) (1200,26)};
+  \node[font=\footnotesize, cB] at (axis cs:1120,30.4) {$c_P$};
+  \node[font=\footnotesize, cA] at (axis cs:1120,24.3) {$c_v$};
+  \node[font=\footnotesize] at (axis cs:450,12) {$300$--$600$ K};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{طرح شکل ۳-۱۰ کتاب، بازسازی‌شده از توضیح متنی آن. ناحیه‌ی رنگی گستره‌ی این مسئله است.}
+
+\band{الف} \[ Q_v = (1.575\times10^{-5})(25.0\times10^3)(300)\approx\boxed{118\unit{J}} \]
+\band{ب} \[ Q_P = (1.575\times10^{-5})(26.2\times10^3)(300)\approx\boxed{124\unit{J}} \]
+\band{ج} در حجم ثابت $W = 0$، پس $\Delta U_v = Q_v = \boxed{118\unit{J}}$. در فشار ثابت
+$\Delta U_P = Q_P - P\,\Delta V$. حجم یک گرم مس $1.1\times10^{-7}\unit{m^3}$ است و
+$\Delta V\approx3\alpha V\Delta T\sim10^{-9}\unit{m^3}$، پس $P\,\Delta V\sim10^{-4}\unit{J}$ و
+$\Delta U_P\approx\boxed{124\unit{J}}$. دو حالت پایانی یکی نیستند: در حالت دوم حجم بیشتر است. پس دو
+$\Delta U$ هم لازم نیست برابر باشند.
+\band{د} در فشار ثابت، جامد منبسط می‌شود. کار $P\,dV$ بسیار ناچیز است. بیشتر گرمای اضافه صرف دور کردن
+اتم‌ها در برابر نیروهای جاذبه‌ی بین‌اتمی می‌شود، یعنی صرف افزایش انرژی پتانسیل داخلی، همان جمله‌ی
+$\pd{u}{v}{T}$. این گرما دما را بالا نمی‌برد، پس برای افزایش دمای یکسان، گرمای بیشتری لازم است.
+
+\begin{finalanswer}
+(الف) $118\unit{J}$ \quad (ب) $124\unit{J}$ \quad (ج) $\Delta U_v = 118\unit{J}$ و $\Delta U_P\approx124\unit{J}$ (کلید فقط
+$118$ را آورده است) \quad (د) کار در برابر نیروهای بین‌اتمی هنگام انبساط
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-31}{ظرفیت گرمایی از منحنی دما–زمان}
+\begin{statement}
+\dade{مقاومت عایق با توان ثابت $\mathcal{P}$؛ برای بند (ب): $0.5\unit{kg}$ کادمیوم (وزن اتمی ۱۱۲)،\quad $\mathcal{P} = 31.2\unit{W}$:}
+\begin{center}
+\begin{tabular}{c|ccccccccccc}
+$t$ (s) & $0$ & $15$ & $45$ & $105$ & $165$ & $225$ & $285$ & $345$ & $405$ & $465$ & $525$ \\
+\hline
+$T$ (K) & $34$ & $45$ & $57$ & $80$ & $100$ & $118$ & $137$ & $155$ & $172$ & $191$ & $208$ \\
+\end{tabular}
+\end{center}
+\khaste{(الف) ظرفیت گرمایی برحسب $dT/dt$؛ (ب) نمودار $T(t)$ و از روی شیب‌ها نمودار $c_P(T)$ مولی کادمیوم.}
+\end{statement}
+
+\begin{tip}
+جدول دما و زمان با کتاب چاپی تطبیق داده شد. کلید برای بند (ب) عددی ندارد.
+\end{tip}
+
+\band{الف} در زمان $dt$ گرمای $\mathcal{P}\,dt$ دما را $dT$ بالا می‌برد:
+\[ \boxed{C = \frac{\mathcal{P}\,dt}{dT} = \frac{\mathcal{P}}{dT/dt}} \]
+که با کلید یکی است. برای گرمای ویژه‌ی مولی $c_P = C/n$.
+
+\band{ب} $n = 0.5/112 = 4.46\times10^{-3}\unit{kilomole}$ و
+$\mathcal{P}/n = 6.99\times10^{3}\unit{J\,kilomole^{-1}\,s^{-1}}$. پس $c_P = (6.99\times10^3)/(dT/dt)$. شیب‌ها از
+تفاضل دو اندازه‌گیری پی‌درپی به دست آمده‌اند و به دمای وسط بازه نسبت داده شده‌اند:
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+$\bar T$ (K) & $dT/dt$ (K\,s$^{-1}$) & $c_P$ ($10^3$ J\,kilomole$^{-1}$\,K$^{-1}$) \\
+\midrule
+$39.5$ & $0.733$ & $9.5$ \\
+$51$ & $0.400$ & $17.5$ \\
+$68.5$ & $0.383$ & $18.2$ \\
+$90$ & $0.333$ & $21.0$ \\
+$109$ & $0.300$ & $23.3$ \\
+$127.5$ & $0.317$ & $22.1$ \\
+$146$ & $0.300$ & $23.3$ \\
+$163.5$ & $0.283$ & $24.7$ \\
+$181.5$ & $0.317$ & $22.1$ \\
+$199.5$ & $0.283$ & $24.7$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+بالای حدود $100\unit{K}$، دقت $1\unit{K}$ در خواندن دما به خطای حدود ۵ درصد در شیب منجر می‌شود. شیب
+میانگین بین $165$ و $525\unit{s}$ برابر $(208 - 100)/360 = 0.300\unit{K\,s^{-1}}$ است، یعنی
+$c_P\approx23.3\times10^{3}$. این به $3R\approx24.9\times10^{3}$ نزدیک می‌شود.
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=7.4cm, height=6cm, axis lines=left,
+    xlabel={$t$ (s)}, ylabel={$T$ (K)}, xmin=0, xmax=560, ymin=0, ymax=230]
+  \addplot[cA, mark=*, mark size=1.6pt, line width=1pt, smooth] coordinates
+    {(0,34) (15,45) (45,57) (105,80) (165,100) (225,118) (285,137) (345,155) (405,172) (465,191) (525,208)};
+\end{axis}
+\end{tikzpicture}\quad
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=7.4cm, height=6cm, axis lines=left,
+    xlabel={$T$ (K)}, ylabel={$c_P$ ($10^3$ J\,kilomole$^{-1}$\,K$^{-1}$)},
+    xmin=0, xmax=220, ymin=0, ymax=28]
+  \addplot[only marks, mark=*, mark size=1.6pt, cB] coordinates
+    {(39.5,9.5) (51,17.5) (68.5,18.2) (90,21.0) (109,23.3) (127.5,22.1) (146,23.3) (163.5,24.7) (181.5,22.1) (199.5,24.7)};
+  \addplot[cB, smooth, line width=1pt] coordinates {(39.5,10.5) (55,16.5) (70,19) (90,21) (120,22.6) (160,23.4) (200,23.8)};
+  \addplot[solaux] coordinates {(0,24.94) (220,24.94)};
+  \node[font=\footnotesize, cG, above] at (axis cs:40,24.94) {$3R$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{چپ: داده‌های دما–زمان. راست: $c_P$ کادمیوم از شیب‌ها. منحنی پیوسته برازش چشمی است.}
+
+\begin{finalanswer}
+(الف) $C = \mathcal{P}/(dT/dt)$ \quad (ب) $c_P$ از حدود $10\times10^3$ در $40\unit{K}$ تا حدود $23$ تا $24\times10^3$ در
+$200\unit{K}$ بالا می‌رود و به $3R$ نزدیک می‌شود.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-32}{منحنی گرمایش یک فلز تخیلی}
+\begin{statement}
+\dade{فلز فرضی: وزن اتمی ۲۷،\quad $\rho = 3000\unit{kg\,m^{-3}}$؛\quad $T_m = 900\unit{K}$،\quad $\ell_{\text{گداز}} = 4\times10^{5}\unit{J\,kg^{-1}}$؛\quad
+$T_b = 1300\unit{K}$،\quad $\ell_{\text{تبخیر}} = 1.20\times10^{7}\unit{J\,kg^{-1}}$؛\\
+$c_P^{\text{جامد}} = 750 + 0.5T$،\quad $c_P^{\text{مایع}} = 1200\unit{J\,kg^{-1}\,K^{-1}}$؛\quad $m = 10\unit{g}$،\quad توان $1\unit{W}$،\quad $T: 300\to1200\unit{K}$}
+\khaste{(الف) نمودار $T(t)$؛ (ب) گرمای کل لازم.}
+\end{statement}
+
+\begin{tip}
+در md نقطه‌ی ذوب «$9000\unit{K}$» خوانده شده و دمای پایانی هم «$1\unit{K}$» یا «$1200$» آمده است. جواب کلید
+($1.39\times10^{4}\unit{J}$) دقیقاً با ذوب در $900\unit{K}$ و دمای پایانی $1200\unit{K}$ به دست می‌آید.
+نقطه‌ی جوش $1300\unit{K}$ است و با کلید مسئله‌ی ۳-۳۳ هم جور است. آهنگ $1\unit{W}$ را کلید تأیید نمی‌کند و
+فقط مقیاس محور زمان به آن بستگی دارد.
+\end{tip}
+
+\band{ب} (اول بند ب، چون شکل به آن نیاز دارد.) برای $m = 0.01\unit{kg}$:
+\[ Q_{\text{جامد}} = m\int_{300}^{900}(750 + 0.5T)\,dT = 0.01\left[750(600) + 0.25(900^2 - 300^2)\right]
+   = 0.01(4.50 + 1.80)\times10^5 = 6300\unit{J} \]
+\[ Q_{\text{ذوب}} = mL_f = 0.01(4\times10^5) = 4000\unit{J},\qquad
+   Q_{\text{مایع}} = m c_P\Delta T = 0.01(1200)(300) = 3600\unit{J} \]
+\[ Q = 6300 + 4000 + 3600 = \boxed{1.39\times10^{4}\unit{J}} \]
+
+\band{الف} با $\mathcal{P} = 1\unit{W}$، در فاز جامد
+$0.01\left[750(T - 300) + 0.25(T^2 - 300^2)\right] = t$، پس
+$T(t) = -1500 + \sqrt{3.24\times10^6 + 400\,t}$ با $t$ برحسب ثانیه. ذوب در دمای ثابت $900\unit{K}$ از
+$t = 6300$ تا $10300\unit{s}$ طول می‌کشد. سپس دما با شیب ثابت $1/12\unit{K\,s^{-1}}$ تا $t = 13900\unit{s}$ به
+$1200\unit{K}$ می‌رسد.
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=10cm, height=6.5cm, axis lines=left,
+    xlabel={$t$ ($10^3$ s)}, ylabel={$T$ (K)},
+    xmin=0, xmax=15, ymin=200, ymax=1300, xtick={0,2,...,14}, ytick={300,600,900,1200}]
+  \addplot[solcurve, domain=0:6.3, samples=60] {-1500 + sqrt(3.24e6 + 4e5*x)};
+  \addplot[line width=1.1pt, cB] coordinates {(6.3,900) (10.3,900)};
+  \addplot[line width=1.1pt, cC] coordinates {(10.3,900) (13.9,1200)};
+  \node[soldot] at (axis cs:6.3,900) {};
+  \node[soldot] at (axis cs:10.3,900) {};
+  \node[soldot] at (axis cs:13.9,1200) {};
+  \node[font=\footnotesize, cA] at (axis cs:2.8,450) {solid};
+  \node[font=\footnotesize, cB, below] at (axis cs:8.3,900) {melting};
+  \node[font=\footnotesize, cC] at (axis cs:11.4,1100) {liquid};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{منحنی گرمایش با آهنگ $1\unit{W}$. شیب جامد با گرم شدن کم می‌شود، چون $c_P$ آن با $T$ زیاد
+می‌شود. ذوب یک خط افقی است.}
+
+\begin{finalanswer}
+(الف) شکل بالا: جامد تا $6.3\times10^3\unit{s}$، ذوب تا $10.3\times10^3\unit{s}$، مایع تا $13.9\times10^3\unit{s}$ \quad
+(ب) $Q = 1.39\times10^{4}\unit{J}$، که با کلید یکی است.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-33}{گرمای تصعید و تغییر انرژی داخلی در گذار فاز}
+\begin{statement}
+\dade{فلز مسئله‌ی ۳-۳۲؛ گرماهای نهان مستقل از $T$ و $P$}
+\khaste{(الف) گرمای تصعید؛ (ب) $\Delta U$ در ذوب؛ (ج) $\Delta U$ در تبخیر؛ با توجیه تقریب‌ها.}
+\end{statement}
+
+\begin{tip}
+برچسب «(الف)» در md جا افتاده است. جواب‌ها برای نمونه‌ی $10\unit{g}$ هستند و کلید هم همین را می‌دهد. گذارها
+در فشار جو در نظر گرفته شده‌اند.
+\end{tip}
+
+\begin{keyidea}
+گذار فاز در دما و فشار ثابت رخ می‌دهد: $Q = mL$ و $\Delta U = mL - P\,\Delta V$. حجم مایع
+$V = m/\rho = 0.01/3000 = 3.3\times10^{-6}\unit{m^3}$ است. بخار را گاز کامل بگیرید.
+\end{keyidea}
+
+\band{الف} طبق فرض، تصعید یعنی ذوب و سپس تبخیر:
+\[ Q_s = m(L_f + L_v) = 0.01\,(4\times10^5 + 1.20\times10^7) = \boxed{1.24\times10^{5}\unit{J}} \]
+یعنی $l_s = 1.24\times10^{7}\unit{J\,kg^{-1}}$.
+
+\band{ب} در ذوب تغییر حجم بخش کوچکی از $3.3\times10^{-6}\unit{m^3}$ است، پس
+$P\Delta V\lesssim(10^5)(3\times10^{-7})\approx0.03\unit{J}$. این در برابر $4000\unit{J}$ ناچیز است:
+\[ \Delta U_f\approx mL_f = \boxed{4000\unit{J}} \]
+
+\band{ج} در تبخیر، حجم بخار بسیار بزرگ‌تر از حجم مایع است، پس $P\Delta V\approx PV_{\text{بخار}} = nRT_b$:
+\[ n = \frac{0.01}{27} = 3.70\times10^{-4}\unit{kilomole},\qquad
+   nRT_b = (3.70\times10^{-4})(8314)(1300)\approx4.0\times10^{3}\unit{J} \]
+\[ \Delta U_v = mL_v - nRT_b = 1.20\times10^5 - 0.040\times10^5\approx\boxed{1.16\times10^{5}\unit{J}} \]
+حجم بخار در $1\unit{atm}$ حدود $0.04\unit{m^3}$ است، یعنی ده‌هزار برابر حجم مایع. پس چشم‌پوشی از حجم مایع و
+فرض گاز کامل برای بخار موجه است.
+
+\begin{finalanswer}
+(الف) $1.24\times10^{5}\unit{J}$ \quad (ب) $4000\unit{J}$ \quad (ج) $1.16\times10^{5}\unit{J}$. همه با کلید یکی‌اند.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-34}{$c_P$ و $\beta$ در یک سیستم دوفازی}
+\begin{statement}
+\khaste{استدلال فیزیکی برای بی‌نهایت بودن $c_P$ و $\beta$ در سیستم دوفازی در حال تعادل.}
+\end{statement}
+
+\begin{keyidea}
+وقتی دو فاز در تعادل‌اند، فشار و دما به هم بسته‌اند: در فشار ثابت، دما هم ثابت می‌ماند تا یک فاز
+تمام شود.
+\end{keyidea}
+
+\textbf{گرمای ویژه.} در فشار ثابت، گرمای داده‌شده فقط مقداری از یک فاز را به فاز دیگر تبدیل می‌کند، مثلاً
+آب را به بخار، و دما ثابت می‌ماند. پس $\dbar q\neq0$ در حالی که $dT = 0$:
+\[ c_P = \left(\frac{\dbar q}{dT}\right)_P\to\infty \]
+
+\textbf{ضریب انبساط.} در همین فرایند، با تبدیل فاز حجم تغییر می‌کند، چون حجم ویژه‌ی دو فاز متفاوت است.
+ولی دما تغییر نمی‌کند:
+\[ \beta = \frac1v\pd{v}{T}{P}\to\infty\qquad(dv\neq0,\ dT = 0) \]
+هر دو کمیت وقتی بی‌نهایت می‌شوند که سیستم مثل یک «منبع» رفتار کند: گرما یا حجم را بدون تغییر دما جذب
+می‌کند، مشابه بحث $c_T = \pm\infty$ در بخش ۴-۲ کتاب.
+
+\begin{finalanswer}
+در فشار ثابت $dT = 0$ ولی $\dbar q\neq0$ و $dv\neq0$، پس $c_P\to\infty$ و $\beta\to\infty$.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-35}{تراکم هم‌دما با پیستون دارای اصطکاک}
+\begin{statement}
+\dade{$0.2\unit{kilomole}$ گاز کامل؛ پیستون بی‌وزن به مساحت $0.5\unit{m^2}$؛\quad $f = 10\unit{N}$؛\quad $P_0 = 1\unit{atm}$،\quad $T = 300\unit{K}$ (ثابت)؛ کاهش آرام حجم به اندازه‌ی ۱۰٪}
+\khaste{(الف) کار نیروی خارجی؛ (ب) کار پیکربندی؛ (ج) کار اتلافی؛ (د) تغییر پاسخ‌ها اگر پیستون $1\unit{kg}$ و قائم باشد.}
+\end{statement}
+
+\begin{tip}
+کتاب چاپی مساحت $0.5\unit{m^2}$، اصطکاک $10\unit{N}$ و فشار $1\unit{atm}$ را تأیید می‌کند. در md مساحت
+«$5\unit{m^2}$» و مقدار گاز «$1\unit{g/kmole}$» خوانده شده‌اند. $n = 0.2\unit{kilomole}$ با جواب بند (ب) کلید جور
+است. کلید کار اتلافی را $-0.98\times10^{3}\unit{J}$ می‌دهد که صد برابر جواب زیر است. این همان عددی است که
+با جابه‌جایی $98\unit{m}$ یا مساحت $0.005\unit{m^2}$ به دست می‌آید، پس احتمالاً خطای محاسبه در کلید است.
+جواب (الف) کلید ($-5.35\times10^{4}$) هم از همین عدد آمده است.
+\end{tip}
+
+\begin{keyidea}
+کار کل نیروی خارجی برابر کار پیکربندی (روی گاز) به‌اضافه‌ی کار اتلافی (اصطکاک) است (بخش ۳-۵ کتاب).
+کار پیکربندی در تراکم هم‌دمای برگشت‌پذیر $nRT\ln(V_2/V_1)$ است. کار اتلافی $-f\Delta x$ است، با
+$\Delta x = |\Delta V|/A$.
+\end{keyidea}
+
+\[ nRT = (0.2)(8314)(300) = 4.99\times10^5\unit{J},\qquad V_1 = \frac{nRT}{P_1} = 4.92\unit{m^3},\qquad
+   |\Delta V| = 0.492\unit{m^3} \]
+
+\band{ب}
+\[ W_{\text{پیکربندی}} = nRT\ln0.9 = (4.99\times10^5)(-0.1054)\approx\boxed{-5.26\times10^{4}\unit{J}} \]
+که با کلید ($-5.25\times10^{4}$) جور است. اختلاف کوچک از گرد کردن $R$ است.
+
+\band{ج} $\Delta x = 0.492/0.5 = 0.985\unit{m}$:
+\[ W_{\text{اتلافی}} = -f\Delta x = -(10)(0.985)\approx\boxed{-9.85\unit{J}} \]
+
+\band{الف}
+\[ W = W_{\text{پیکربندی}} + W_{\text{اتلافی}} = -5.258\times10^4 - 9.85\approx\boxed{-5.26\times10^{4}\unit{J}} \]
+اصطکاک فقط حدود $0.02$ درصد کار کل را تشکیل می‌دهد.
+
+\band{د} حالت‌های گاز و مسیر آن تغییر نمی‌کنند، پس کار پیکربندی و کار اتلافی مثل قبل‌اند. فقط کار نیروی
+خارجی تغییر می‌کند، چون حالا گرانش هم روی پیستون کار می‌کند. اگر پیستون در تراکم پایین برود، گرانش
+$mg\Delta x = (1)(9.8)(0.985)\approx9.7\unit{J}$ کار انجام می‌دهد و نیروی خارجی به همین اندازه کمتر کار لازم
+دارد. اگر بالا برود، $9.7\unit{J}$ بیشتر لازم است. فشار اضافه‌ی ناشی از وزن پیستون،
+$mg/A\approx20\unit{N\,m^{-2}}$، در برابر $1\unit{atm}$ ناچیز است.
+
+\begin{finalanswer}
+(الف) $-5.26\times10^{4}\unit{J}$ \quad (ب) $-5.26\times10^{4}\unit{J}$ (کلید $-5.25$) \quad (ج) $-9.85\unit{J}$. کلید
+برای (الف) و (ج) $-5.35\times10^{4}$ و $-0.98\times10^{3}\unit{J}$ می‌دهد که با داده‌های کتاب نمی‌خواند.
+(د) کار خارجی به اندازه‌ی $mg\Delta x\approx9.7\unit{J}$ تغییر می‌کند.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-36}{توربین بخار و معادله‌ی انرژی جریان پایا}
+\begin{statement}
+\dade{توربین بخار:\quad $\dot m = 5000\unit{kg\,h^{-1}}$،\quad توان $500\unit{kW}$، بدون اتلاف گرما؛\quad
+برای بند (ب): $v_{\text{ورود}} = 60\unit{m\,s^{-1}}$،\quad $v_{\text{خروج}} = 360\unit{m\,s^{-1}}$،\quad ورودی $3\unit{m}$ بالاتر}
+\khaste{$\Delta h$ ویژه‌ی بخار: (الف) بدون اختلاف ارتفاع و سرعت؛ (ب) با داده‌های بند (ب).}
+\end{statement}
+
+\begin{tip}
+در md توان «۵۵۰ کیلووات» خوانده شده است. کلید بند (الف) ($-3.6\times10^{5}\unit{J\,kg^{-1}}$) دقیقاً با
+$500\unit{kW}$ به دست می‌آید. کلید بند (ب) را $-4.22\times10^{5}$ می‌دهد. محاسبه $-4.23\times10^{5}$ می‌دهد و
+اختلاف حدود $0.2$ درصد است.
+\end{tip}
+
+\begin{keyidea}
+معادله‌ی انرژی جریان پایا (بخش ۳-۱۴ کتاب) بر واحد جرم:
+$q - w = (h_2 - h_1) + \tfrac12(v_2^2 - v_1^2) + g(z_2 - z_1)$، با $q = 0$ و
+$w = \mathcal{P}/\dot m$.
+\end{keyidea}
+
+\[ \dot m = \frac{5000}{3600} = 1.389\unit{kg\,s^{-1}},\qquad w = \frac{5\times10^5}{1.389} = 3.60\times10^{5}\unit{J\,kg^{-1}} \]
+
+\band{الف} \[ h_2 - h_1 = -w = \boxed{-3.60\times10^{5}\unit{J\,kg^{-1}}} \]
+
+\band{ب}
+\[ \tfrac12(v_2^2 - v_1^2) = \tfrac12(360^2 - 60^2) = 6.30\times10^{4},\qquad g(z_2 - z_1) = 9.8(-3) = -29.4 \]
+\[ h_2 - h_1 = -3.60\times10^5 - 6.30\times10^4 + 29.4\approx\boxed{-4.23\times10^{5}\unit{J\,kg^{-1}}} \]
+بیشتر افت اضافه‌ی آنتالپی صرف شتاب دادن بخار می‌شود. سهم ارتفاع ناچیز است.
+
+\begin{finalanswer}
+(الف) $-3.60\times10^{5}\unit{J\,kg^{-1}}$ (با کلید یکی) \quad (ب) $-4.23\times10^{5}\unit{J\,kg^{-1}}$ (کلید $-4.22$)
+\end{finalanswer}
