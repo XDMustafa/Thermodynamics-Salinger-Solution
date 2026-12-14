@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Update the progress section of README.md from chN.tex files."""
+"""Update the progress section of README.md and README.fa.md from chN.tex files."""
 
 import re
 from pathlib import Path
 from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parent
-README = ROOT / "README.md"
+READMES = {ROOT / "README.md": "en", ROOT / "README.fa.md": "fa"}
 SVG = ROOT / "assets" / "progress.svg"
 
 # (chapter, title, number of problems in the book). Use 0 to hide a chapter for now.
@@ -94,7 +94,14 @@ def render_svg(rows: list) -> None:
     SVG.write_text("\n".join(out), encoding="utf-8")
 
 
-def build_section() -> str:
+SUMMARY = {
+    "en": "**{done} / {all} problems solved · {fig} with figures**",
+    "fa": "**{done} از {all} مسئله حل شده · {fig} مسئله با شکل**",
+}
+
+
+def totals() -> tuple[int, int, int]:
+    """Scan the chapters, draw the SVG once and return the overall counts."""
     solved, figured = scan()
     rows, t_done, t_all, t_fig = [], 0, 0, 0
     for ch, title, n in CHAPTERS:
@@ -106,21 +113,33 @@ def build_section() -> str:
         t_done, t_all, t_fig = t_done + done, t_all + n, t_fig + figs
     rows.append(("    Overall", t_done, t_all, t_fig, True))
     render_svg(rows)
+    return t_done, t_all, t_fig
+
+
+def build_section(lang: str, done: int, total: int, figs: int) -> str:
+    summary = SUMMARY[lang].format(done=done, all=total, fig=figs)
     return (
         f"{START}\n"
-        f'<p><img src="assets/progress.svg" alt="Progress: {t_done} of {t_all} problems solved"></p>\n\n'
-        f"**{t_done} / {t_all} problems solved · {t_fig} with figures**\n"
+        f'<p><img src="assets/progress.svg" alt="Progress: {done} of {total} problems solved"></p>\n\n'
+        f"{summary}\n"
         f"{END}"
     )
 
 
 def main() -> None:
-    text = README.read_text(encoding="utf-8")
-    if START not in text or END not in text:
-        raise SystemExit("README.md needs the PROGRESS:START and PROGRESS:END markers.")
+    done, total, figs = totals()
     pattern = re.compile(re.escape(START) + r".*?" + re.escape(END), re.S)
-    README.write_text(pattern.sub(lambda _: build_section(), text, count=1), encoding="utf-8")
-    print(f"README.md and {SVG.relative_to(ROOT)} updated")
+    for readme, lang in READMES.items():
+        if not readme.exists():
+            print(f"skipped {readme.name} (not found)")
+            continue
+        text = readme.read_text(encoding="utf-8")
+        if START not in text or END not in text:
+            raise SystemExit(f"{readme.name} needs the PROGRESS:START and PROGRESS:END markers.")
+        section = build_section(lang, done, total, figs)
+        readme.write_text(pattern.sub(lambda _: section, text, count=1), encoding="utf-8")
+        print(f"{readme.name} updated")
+    print(f"{SVG.relative_to(ROOT)} updated")
 
 
 if __name__ == "__main__":

@@ -18,4 +18,12 @@ marker_out/
 
 # Manim renders
 media/
+
+# macOS
 .DS_Store
+
+# Release PDFs (uploaded to GitHub Releases, not committed)
+Thermodynamics-Solutions-*.pdf
+
+# Working files of the English translation
+en/parts/

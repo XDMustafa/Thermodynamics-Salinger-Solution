@@ -1,0 +1,1552 @@
+% =====================================================================
+%  Chapter 3 — The First Law of Thermodynamics (Problems 3-1 to 3-36)
+%  Sign convention of the book: W is the work done BY the system, \dbar W = P\,dV
+%  Magnetic work: \dbar W = -\mathcal{H}\,dM  with  M = \mu_0 V\mathcal{M}  (Eq. 3-10)
+% =====================================================================
+
+% ---------------------------------------------------------------------
+\problem{3-1}{Work done against the atmosphere when water evaporates}
+\begin{statement}
+\dade{$m = 10\unit{kg}$ of water,\quad $V_{\text{vapor}} = 16.7\unit{m^3}$,\quad $P = 1\unit{atm}$}
+\khaste{The work done against atmospheric pressure.}
+\end{statement}
+
+\begin{keyidea}
+The external pressure is constant and equal to atmospheric pressure, so $W = \int P\,dV = P_{\mathrm{atm}}(V_2 - V_1)$.
+The initial volume of the liquid water is $V_1 = 10/1000 = 0.01\unit{m^3}$.
+\end{keyidea}
+
+\[ W = (1.013\times10^5)(16.7 - 0.01) = (1.013\times10^5)(16.69)\approx\boxed{1.69\times10^{6}\unit{J}} \]
+$W>0$: the expanding vapor does work on the atmosphere. The volume of the liquid is practically negligible
+compared with that of the vapor (about $0.06$\%).
+
+\begin{finalanswer}
+$W\approx1.69\times10^{6}\unit{J}$ (work done by the system)
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-2}{Work of steam in one stroke of a steam engine}
+\begin{statement}
+\dade{$P = 30\unit{atm}$ (constant),\quad stroke $0.5\unit{m}$,\quad cylinder diameter $0.4\unit{m}$}
+\khaste{Work done by the steam per stroke (joules).}
+\end{statement}
+
+\begin{tip}
+The scanned copy reads the pressure as ``$3\unit{atm}$''. With $3\unit{atm}$ the work would be $1.91\times10^{4}\unit{J}$,
+but the book's key gives $1.91\times10^{5}\unit{J}$, which only $30\unit{atm}$ produces. The data were therefore
+written with $30\unit{atm}$. The stroke and diameter appear in the scan as ``$5/10$'' and ``$4/10$'', i.e.\ $0.5$
+and $0.4\unit{m}$.
+\end{tip}
+
+\begin{keyidea}
+The pressure is constant during the stroke: $W = P\,\Delta V$, where $\Delta V$ is the swept volume of the cylinder.
+\end{keyidea}
+
+\[ \Delta V = \pi\left(\frac{0.4}{2}\right)^2(0.5) = 6.28\times10^{-2}\unit{m^3},\qquad
+   P = 30\times1.013\times10^5 = 3.04\times10^6\unit{N\,m^{-2}} \]
+\[ W = (3.04\times10^6)(6.28\times10^{-2})\approx\boxed{1.91\times10^{5}\unit{J}} \]
+
+\begin{finalanswer}
+$W\approx1.91\times10^{5}\unit{J}$ per stroke, in agreement with the key.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-3}{Compression of an ideal gas in the process $P = AV$}
+\begin{statement}
+\dade{Ideal gas, initial state $(T_1, P_1)$; reversible compression to $V_1/2$ with $P = AV$ ($A$ constant)}
+\khaste{(a) $P$--$V$ diagram; (b) work done on the gas in terms of $n$, $R$, $T_1$.}
+\end{statement}
+
+\begin{tip}
+An earlier draft took the process as $P = AV^2$. The book has $P = AV$, and the key gives $-3nRT_1/8$.
+\end{tip}
+
+\begin{keyidea}
+$P = AV$ is a straight line through the origin. At the start $AV_1^2 = P_1V_1 = nRT_1$. Since
+$T = PV/nR = AV^2/nR$, halving the volume brings the temperature down to one quarter.
+\end{keyidea}
+
+\band{a} Final state: $V_2 = V_1/2$, $P_2 = AV_2 = P_1/2$ and $T_2 = T_1/4$. The path is a segment of a line through
+the origin that goes down from the $T_1$ isotherm to the $T_1/4$ isotherm.
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=9cm, height=7cm, axis lines=left,
+    xlabel={$V/V_1$}, ylabel={$P/P_1$},
+    xmin=0, xmax=1.4, ymin=0, ymax=1.5,
+    xtick={0.5,1}, xticklabels={$\tfrac12$,$1$}, ytick={0.5,1}, yticklabels={$\tfrac12$,$1$}]
+  \addplot[solaux, domain=0:0.5] {x};
+  \addplot[cG, thick, dashed, domain=0.69:1.4, samples=60] {1/x};
+  \addplot[cG, thick, dashed, domain=0.18:1.4, samples=60] {0.25/x};
+  \node[font=\footnotesize, cG] at (axis cs:1.3,0.86) {$T_1$};
+  \node[font=\footnotesize, cG] at (axis cs:1.3,0.27) {$T_1/4$};
+  \addplot[fill=cA!12, draw=none, domain=0.5:1] {x} \closedcycle;
+  \addplot[solcurve, -{Stealth[length=2.6mm]}] coordinates {(1,1) (0.5,0.5)};
+  \node[soldot] at (axis cs:1,1) {};
+  \node[soldot] at (axis cs:0.5,0.5) {};
+  \node[right, font=\footnotesize] at (axis cs:1,1) {1 $(V_1,P_1,T_1)$};
+  \node[above left, font=\footnotesize] at (axis cs:0.5,0.5) {2};
+  \node[font=\footnotesize, cA] at (axis cs:0.6,0.78) {$P = AV$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{The path $P = AV$ and the two isotherms $T_1$ and $T_1/4$. The area under the path is the magnitude of the work done on the gas.}
+
+\band{b}
+\[ W = \int_{V_1}^{V_1/2} AV\,dV = \frac{A}{2}\left(\frac{V_1^2}{4} - V_1^2\right) = -\frac38\,AV_1^2
+   = \boxed{-\frac{3}{8}\,nRT_1} \]
+$W$ is the work done by the system and is negative. So the work done on the gas is $\tfrac38\,nRT_1$.
+
+\begin{finalanswer}
+(a) A line through the origin, from $(V_1,P_1,T_1)$ to $(V_1/2,\,P_1/2,\,T_1/4)$ \quad
+(b) $W = -3nRT_1/8$, i.e.\ $3nRT_1/8$ of work done on the gas. Agrees with the key.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-4}{Work of the trapped air in the U-tube of Problem 2-4}
+\begin{statement}
+\dade{U-tube of Problem 2-4; reversible isothermal process}
+\khaste{Work done by the trapped air in the left arm.}
+\end{statement}
+
+\begin{keyidea}
+From the solution of Problem 2-4: the cross-section is $1\unit{cm^2}$, the air column goes from $50$ to $75\unit{cm}$
+and the initial pressure is $P_1 = 750\unit{Torr} = 0.99993\times10^5\unit{N\,m^{-2}}$. For an isothermal process
+$W = P_1V_1\ln(V_2/V_1)$.
+\end{keyidea}
+
+\[ W = (0.99993\times10^5)(50\times10^{-6})\ln\frac{75}{50} = (5.00)(0.405)\approx\boxed{2.03\unit{J}} \]
+
+Where does this work go? The forces on the mercury are balanced at every instant:
+$P_{\text{left}} = P_{\text{right}} + \rho g(2x)$. So
+\[ W = \int P_{\text{left}}\,dV = \underbrace{\int P_{\text{right}}\,dV}_{\text{pushing the air in the right arm}}
+   + \underbrace{\Delta E_p}_{\text{raising the mercury}} \]
+$25\unit{cm^3}$ of mercury ($0.34\unit{kg}$) rises from a mean height of $37.5$ to $62.5\unit{cm}$, so
+$\Delta E_p = (0.34)(9.8)(0.25)\approx0.83\unit{J}$. The rest, about $1.2\unit{J}$, goes into driving the air in the
+right arm towards the pump, whose pressure falls gradually from $750\unit{Torr}$ to zero.
+
+\begin{finalanswer}
+$W\approx2.03\unit{J}$, in agreement with the key.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-5}{Work of the trapped air in the U-tube of Problem 2-5}
+\begin{statement}
+\dade{U-tube of Problem 2-5; reversible process}
+\khaste{Work done by the gas in the left arm, and why it is not equal to the work of raising the center of mass of the mercury.}
+\end{statement}
+
+\begin{tip}
+In Problem 2-5 the air is heated from $300$ to $456\unit{K}$, so the process cannot be isothermal. The word
+``isothermal'' was probably added in translation. The solution is for the process of Problem 2-5, assuming only
+reversibility, and the key's answer ($1.13\unit{J}$) confirms this.
+\end{tip}
+
+\begin{keyidea}
+The right arm is open. If the air column is $L$, then $P = 75 + 2(L - 50)$ in $\mathrm{cmHg}$, so $P$ is a linear function
+of $V$. The work is therefore the area of the trapezoid under the path.
+\end{keyidea}
+
+\[ W = \frac{P_1 + P_2}{2}\,\Delta V = \frac{75 + 95}{2}\unit{cmHg}\times10\unit{cm^3}
+   = (85\times1333.2)(10\times10^{-6})\approx\boxed{1.13\unit{J}} \]
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=9cm, height=6.5cm, axis lines=left,
+    xlabel={$V$ (cm$^3$)}, ylabel={$P$ (cmHg)},
+    xmin=45, xmax=65, ymin=0, ymax=105, xtick={50,60}, ytick={75,95}]
+  \fill[cA!12] (axis cs:50,0) rectangle (axis cs:60,75);
+  \fill[cB!25] (axis cs:50,75) -- (axis cs:60,95) -- (axis cs:60,75) -- cycle;
+  \addplot[solcurve, -{Stealth[length=2.6mm]}] coordinates {(50,75) (60,95)};
+  \addplot[solaux] coordinates {(45,75) (65,75)};
+  \node[soldot] at (axis cs:50,75) {};
+  \node[soldot] at (axis cs:60,95) {};
+  \node[font=\footnotesize, cA] at (axis cs:55,38) {$P_{\rm atm}\Delta V \approx 1.00$ J};
+  \node[font=\footnotesize, cB] at (axis cs:58.2,80.5) {$0.13$ J};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{Work of the trapped air: the blue rectangle is the work against the atmosphere and the red triangle the work of raising the mercury.}
+
+This work has two parts:
+\begin{itemize}
+\item pushing back the atmosphere: $P_{\mathrm{atm}}\Delta V = (0.99993\times10^5)(10^{-5})\approx1.00\unit{J}$;
+\item raising the mercury: $10\unit{cm^3}$ of mercury ($0.136\unit{kg}$) rises from a mean height of $45$ to $55\unit{cm}$,
+so $mg\Delta h = (0.136)(9.8)(0.10)\approx0.13\unit{J}$.
+\end{itemize}
+So only about 12\% of the work goes into raising the center of gravity of the mercury. Most of it goes into pushing the
+atmosphere above the open arm.
+
+\begin{finalanswer}
+$W\approx1.13\unit{J} = 1.00\unit{J}$ (against the atmosphere) $+\;0.13\unit{J}$ (raising the mercury). Agrees with the key.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-6}{Isothermal compression of an ideal gas and of copper}
+\begin{statement}
+\dade{Ideal gas and a block of copper, both: $T = 300\unit{K}$,\quad $P_0 = 1\unit{atm}$,\quad $V_0 = 0.5\unit{m^3}$; reversible isothermal compression to $5\unit{atm}$;\quad
+$\kappa_{\mathrm{Cu}} = 0.7\times10^{-6}\unit{atm^{-1}}$}
+\khaste{(a) the difference between the two works on a $P$--$V$ diagram; (b) which is larger; (c) the work done on each; (d) $\Delta V$ of each.}
+\end{statement}
+
+\begin{tip}
+With $\kappa = 0.7\times10^{-6}\unit{atm^{-1}}$ the work done on the copper is $0.426\unit{J}$ and $|\Delta V|$ is
+$1.40\times10^{-6}\unit{m^3}$. The key gives $0.434\unit{J}$ and $1.44\times10^{-6}\unit{m^3}$. These two key values are not
+consistent with any single value of $\kappa$: $\kappa = 0.72\times10^{-6}$ gives $1.44\times10^{-6}$ but makes the work
+$0.438\unit{J}$. The difference is 2 to 3 percent and probably comes from rounding or a different constant in the key's
+calculation. The numbers below use the given data.
+\end{tip}
+
+\begin{keyidea}
+Work depends on the change in volume, not the change in pressure. For the gas $PV$ is constant. For copper at constant
+temperature $dV = -\kappa V\,dP$ and $V$ stays almost constant, so $W = \int P\,dV = -\kappa V\int P\,dP$.
+\end{keyidea}
+
+\band{a}
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=9cm, height=7cm, axis lines=left,
+    xlabel={$V$ (m$^3$)}, ylabel={$P$ (atm)},
+    xmin=0, xmax=0.6, ymin=0, ymax=6, xtick={0.1,0.2,0.3,0.4,0.5}, ytick={1,2,3,4,5}]
+  \addplot[fill=cA!12, draw=none, domain=0.1:0.5, samples=80] {0.5/x} \closedcycle;
+  \addplot[solcurve, domain=0.1:0.5, samples=80] {0.5/x};
+  \addplot[line width=1.4pt, cB] coordinates {(0.5,1) (0.5,5)};
+  \node[soldot] at (axis cs:0.5,1) {};
+  \node[font=\footnotesize, cA] at (axis cs:0.22,3.4) {ideal gas: $PV=$ const};
+  \node[font=\footnotesize, cB, right] at (axis cs:0.505,4.2) {Cu};
+  \node[font=\footnotesize, right] at (axis cs:0.505,1) {$(0.5, 1)$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{The gas is compressed along the isotherm to $0.1\unit{m^3}$ and encloses a large area under the curve. The
+copper rises along an almost vertical line ($\Delta V\sim10^{-6}\unit{m^3}$), so the area under it is almost zero.}
+
+Both processes have the same change in pressure, but the work is $\int P\,dV$. The gas reduces its volume to one fifth,
+while the copper keeps its volume practically constant.
+
+\band{b} The work done on the \textbf{gas} is much larger, by a factor of about $2\times10^{5}$.
+
+\band{c}
+\[ \text{gas: }\; W = P_1V_1\ln\frac{V_2}{V_1} = -P_1V_1\ln\frac{P_2}{P_1}
+   = -(1.013\times10^5)(0.5)\ln5\approx\boxed{-8.15\times10^{4}\unit{J}} \]
+\[ \text{copper: }\; W = -\frac{\kappa V}{2}\left(P_2^2 - P_1^2\right)
+   = -\frac{(0.7\times10^{-6})(0.5)}{2}(25 - 1)\unit{atm\,m^3}
+   = -4.2\times10^{-6}\unit{atm\,m^3}\approx\boxed{-0.426\unit{J}} \]
+The minus sign means work is done on the system: $8.15\times10^{4}\unit{J}$ on the gas and $0.426\unit{J}$ on the copper.
+
+\band{d}
+\[ \text{gas: }\; V_2 = \frac{V_1}{5} = 0.1\unit{m^3}\;\Rightarrow\;\boxed{\Delta V = -0.4\unit{m^3}} \]
+\[ \text{copper: }\; \Delta V\approx-\kappa V\Delta P = -(0.7\times10^{-6})(0.5)(4) = \boxed{-1.40\times10^{-6}\unit{m^3}} \]
+
+\begin{finalanswer}
+(b) on the gas \quad (c) gas $-8.15\times10^{4}\unit{J}$ (agrees with the key), copper $-0.426\unit{J}$ (key $0.434$) \quad
+(d) gas $-0.4\unit{m^3}$, copper $-1.40\times10^{-6}\unit{m^3}$ (key $1.44\times10^{-6}$)
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-7}{Isothermal work of a van der Waals gas}
+\begin{statement}
+\dade{Van der Waals gas, reversible isothermal expansion $v_1 \to v_2$; constants from Table 2-1 of the book;\quad
+for part (b): $n = 2$ kilomoles of steam,\quad $t = 100\degC$,\quad $V: 30 \to 60\unit{m^3}$}
+\khaste{(a) general expression for the work per kilomole; (b) numerical value; (c) work of an ideal gas in the same expansion.}
+\end{statement}
+
+\begin{tip}
+The scanned copy gives the temperature as ``$10\degC$'' and the volumes as ``$3$'' and ``$6\unit{m^3}$''. Only $100\degC$,
+$30$ and $60\unit{m^3}$ reproduce the key: with $3$ to $6\unit{m^3}$ the work would be $3.98\times10^{6}\unit{J}$. The scan also
+reads the specific volumes as ``$T_1$'' and ``$T_2$'', which are $v_1$ and $v_2$. Constants for water from Table 2-1:
+$a = 580\times10^{3}\unit{J\,m^3\,kilomole^{-2}}$ and $b = 0.0319\unit{m^3\,kilomole^{-1}}$.
+\end{tip}
+
+\band{a} From the van der Waals equation, $P = \dfrac{RT}{v - b} - \dfrac{a}{v^2}$:
+\[ w = \int_{v_1}^{v_2}P\,dv = \boxed{RT\ln\frac{v_2 - b}{v_1 - b} + a\left(\frac{1}{v_2} - \frac{1}{v_1}\right)} \]
+
+\band{b} $v_1 = 30/2 = 15$, $v_2 = 60/2 = 30\unit{m^3\,kilomole^{-1}}$ and
+$RT = (8.31\times10^3)(373) = 3.100\times10^6\unit{J\,kilomole^{-1}}$:
+\[ RT\ln\frac{30 - 0.0319}{15 - 0.0319} = (3.100\times10^6)(0.69421) = 2.152\times10^6 \]
+\[ a\left(\frac1{30} - \frac1{15}\right) = -\frac{580\times10^3}{30} = -1.93\times10^4 \]
+\[ W = 2\,(2.152\times10^6 - 0.019\times10^6)\approx\boxed{4.26\times10^{6}\unit{J}} \]
+(With $R = 8.314\times10^3$ and $T = 373.15\unit{K}$ the result is $4.27\times10^{6}\unit{J}$; the difference is only rounding.)
+
+\band{c}
+\[ W = nRT\ln\frac{V_2}{V_1} = 2(3.100\times10^6)\ln2\approx\boxed{4.30\times10^{6}\unit{J}} \]
+The $b$ term increases the work slightly and the $a$ term (molecular attraction) decreases it. The net effect is a decrease of about 1\%.
+
+\begin{finalanswer}
+(a) $w = RT\ln\frac{v_2-b}{v_1-b} + a\left(\frac1{v_2}-\frac1{v_1}\right)$ \quad
+(b) $4.26\times10^{6}\unit{J}$ \quad (c) $4.30\times10^{6}\unit{J}$. All agree with the key.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-8}{Work in terms of $\beta$ and $\kappa$}
+\begin{statement}
+\khaste{(a) proof of $\dbar W = PV\beta\,dT - PV\kappa\,dP$ for an arbitrary process; (b) work of an ideal gas in an arbitrary process.}
+\end{statement}
+
+\begin{tip}
+The scanned key reads $nR\,dT + nRT\,dP/P$. The correct sign is negative: in an isothermal compression $dP>0$ and
+$\dbar W<0$. ``Work done on the gas'' in the problem is the book's $\dbar W$, i.e.\ the reversible work $P\,dV$ in an
+arbitrary process.
+\end{tip}
+
+\begin{keyidea}
+Take $V$ as a function of $T$ and $P$ and use the definitions $\beta = \frac1V\pd{V}{T}{P}$ and
+$\kappa = -\frac1V\pd{V}{P}{T}$.
+\end{keyidea}
+
+\band{a}
+\[ dV = \pd{V}{T}{P}dT + \pd{V}{P}{T}dP = \beta V\,dT - \kappa V\,dP \]
+\[ \Longrightarrow\quad\boxed{\dbar W = P\,dV = PV\beta\,dT - PV\kappa\,dP} \]
+
+\band{b} For an ideal gas $\beta = 1/T$, $\kappa = 1/P$ and $PV = nRT$:
+\[ \boxed{\dbar W = nR\,dT - nRT\,\frac{dP}{P}} \]
+The second term is not an exact differential, because $T$ changes along the path. So
+$W = nR(T_2 - T_1) - nR\int T\,d(\ln P)$ depends on the path. In the isothermal case the familiar result
+$W = -nRT\ln(P_2/P_1)$ follows.
+
+\begin{finalanswer}
+(a) $\dbar W = PV\beta\,dT - PV\kappa\,dP$ \quad (b) $\dbar W = nR\,dT - nRT\,dP/P$. The sign of the second term is
+misread in the scanned key.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-9}{Work of a stretched wire}
+\begin{statement}
+\dade{Stretched wire with changes $dT$ and $d\mathcal{F}$}
+\khaste{(a) the counterpart of the relation in Problem 3-8; (b) work at constant $\mathcal{F}$ and its sign when $T$ increases;
+(c) work at constant $T$ and its sign when $\mathcal{F}$ decreases.}
+\end{statement}
+
+\begin{keyidea}
+The work of a wire is $\dbar W = -\mathcal{F}\,dL$ (Eq.~3-6 of the book). Take $L$ as a function of $T$ and $\mathcal{F}$.
+The linear expansivity is $\alpha = \frac1L\pd{L}{T}{\mathcal{F}}$ and the isothermal Young's modulus is
+$Y = \frac{L}{A}\pd{\mathcal{F}}{L}{T}$. Because the change in length is small, $L\approx L_0$.
+\end{keyidea}
+
+\band{a}
+\[ dL = \alpha L_0\,dT + \frac{L_0}{YA}\,d\mathcal{F}
+   \;\Longrightarrow\;\boxed{\dbar W = -\mathcal{F}L_0\left(\frac{d\mathcal{F}}{YA} + \alpha\,dT\right)} \]
+
+\band{b} At constant $\mathcal{F}$:
+\[ \boxed{W = -\mathcal{F}L_0\,\alpha\,(T_2 - T_1)} \]
+If $\alpha>0$ and the temperature rises, the wire lengthens and $W<0$. That is, the external agent maintaining the
+tension does work on the wire.
+
+\band{c} At constant $T$:
+\[ \boxed{W = -\frac{L_0}{2YA}\left(\mathcal{F}_2^2 - \mathcal{F}_1^2\right)} \]
+If the tension decreases, $\mathcal{F}_2<\mathcal{F}_1$ and $W>0$. The wire shortens and does work itself.
+
+\begin{finalanswer}
+(a) $\dbar W = -\mathcal{F}L_0(d\mathcal{F}/YA + \alpha\,dT)$ \quad
+(b) $W = -\mathcal{F}L_0\alpha(T_2 - T_1)$, negative \quad
+(c) $W = -L_0(\mathcal{F}_2^2 - \mathcal{F}_1^2)/2YA$, positive. All agree with the key.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-10}{Work of a paramagnetic salt}
+\begin{statement}
+\dade{Paramagnetic salt with changes $dT$ and $d\mathcal{H}$}
+\khaste{(a) the counterpart of the relation in Problem 3-8; (b) work at constant $\mathcal{H}$, its sign when $T$ increases, and what does the work;
+(c) work at constant $T$ when $\mathcal{H}$ increases, and its sign when $\mathcal{H}$ decreases.}
+\end{statement}
+
+\begin{tip}
+The scanned copy reads the number of this problem as ``4-15''. An earlier draft had a factor $\mu_0$ and the symbol $C$.
+By Eq.~3-10 of the book, $M = \mu_0V\mathcal{M}$ and Curie's law is written $M = C_C\mathcal{H}/T$, so $\mu_0$ does not appear separately.
+\end{tip}
+
+\begin{keyidea}
+$\dbar W = -\mathcal{H}\,dM$, with $M = C_C\mathcal{H}/T$ and
+$dM = \dfrac{C_C}{T}\,d\mathcal{H} - \dfrac{C_C\mathcal{H}}{T^2}\,dT$.
+\end{keyidea}
+
+\band{a}
+\[ \boxed{\dbar W = -\frac{C_C\mathcal{H}}{T}\,d\mathcal{H} + \frac{C_C\mathcal{H}^2}{T^2}\,dT} \]
+
+\band{b} At constant $\mathcal{H}$:
+\[ \boxed{W = C_C\mathcal{H}^2\int_{T_1}^{T_2}\frac{dT}{T^2} = -C_C\mathcal{H}^2\left(\frac1{T_2} - \frac1{T_1}\right)} \]
+When the temperature rises, $1/T_2 < 1/T_1$ and $W>0$. Heating reduces the magnetization of the sample and $dM<0$. So the
+\textbf{sample} itself does work, on the current source of the solenoid that keeps $\mathcal{H}$ constant.
+
+\band{c} At constant $T$:
+\[ \boxed{W = -\frac{C_C}{2T}\left(\mathcal{H}_f^2 - \mathcal{H}_i^2\right)} \]
+When $\mathcal{H}$ increases the work is negative and is done on the sample. When $\mathcal{H}$ decreases, $W>0$.
+
+\begin{finalanswer}
+(a) $\dbar W = -C_C\mathcal{H}\,d\mathcal{H}/T + C_C\mathcal{H}^2\,dT/T^2$ \quad
+(b) $W = -C_C\mathcal{H}^2(1/T_2 - 1/T_1)>0$; the sample does the work \quad
+(c) $W = -(C_C/2T)(\mathcal{H}_f^2 - \mathcal{H}_i^2)$; when the field decreases, $W>0$. All agree with the key.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-11}{Doubling the magnetization of a rod in a solenoid}
+\begin{statement}
+\dade{Thin paramagnetic rod filling the volume $V$ of a coaxial solenoid ($N$ turns, no resistance); uniform $\mathcal{H}$, no end effects}
+\khaste{Reversible isothermal work to double $M$; the effect of the solenoid's resistance.}
+\end{statement}
+
+\begin{tip}
+The scanned copy reads the volume as ``$\frac12$''; it means the volume $V$ of the solenoid. The key gives the total work,
+i.e.\ the work on the sample plus the work of the field in vacuum.
+\end{tip}
+
+\begin{keyidea}
+Total work from Eq.~3-8 of the book, with $M = \mu_0V\mathcal{M}$:
+$\dbar W = -\mu_0V\mathcal{H}\,d\mathcal{H} - \mathcal{H}\,dM$. At constant temperature, by Curie's law
+$M\propto\mathcal{H}$, so doubling the magnetization means $\mathcal{H}_i\to2\mathcal{H}_i$.
+\end{keyidea}
+
+\[ W = -\mu_0V\int_{\mathcal{H}_i}^{2\mathcal{H}_i}\mathcal{H}\,d\mathcal{H}
+       - \frac{C_C}{T}\int_{\mathcal{H}_i}^{2\mathcal{H}_i}\mathcal{H}\,d\mathcal{H}
+   = \boxed{-\frac32\left(\mu_0V + \frac{C_C}{T}\right)\mathcal{H}_i^2} \]
+The $\mu_0V$ term is the work of building the field in vacuum and the $C_C/T$ term the work of magnetizing the sample.
+With $\mathcal{H} = NI/L$ (the book's equation) the answer can also be written in terms of the initial current:
+$W = -\tfrac32(\mu_0V + C_C/T)(NI_i/L)^2$.
+
+\textbf{A solenoid with resistance.} Besides this work, the source must also supply the Joule heat $\int I^2R\,dt$. This
+work is dissipative and makes the process irreversible. Its size depends on how fast the current changes: the slower the
+process, the larger $\int I^2R\,dt$. The configuration work on the rod is unchanged.
+
+\begin{finalanswer}
+$W = -\tfrac32(\mu_0V + C_C/T)\mathcal{H}_i^2$, in agreement with the key. With resistance, the dissipative work
+$\int I^2R\,dt$ is added.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-12}{Work of charging a capacitor with a dielectric}
+\begin{statement}
+\dade{Parallel-plate capacitor with a dielectric}
+\khaste{Proof of $\dbar W = -E\,d\mathcal{P}$ from the work of charging.}
+\end{statement}
+
+\begin{keyidea}
+In Eq.~3-11 of the book, $\mathcal{P}$ is the total dipole moment of the slab: the polarization times the volume $V = Al$.
+The free charge on a plate is related to the electric displacement by $q/A = D = \varepsilon_0E + \mathcal{P}/V$. The
+potential difference between the plates is $El$.
+\end{keyidea}
+
+The work of the source to add a charge $dq$ is $(El)\,dq$:
+\[ (El)\,dq = (El)\,A\,dD = VE\,d\!\left(\varepsilon_0E + \frac{\mathcal{P}}{V}\right)
+   = d\!\left(\tfrac12\varepsilon_0VE^2\right) + E\,d\mathcal{P} \]
+The first term is the work needed to build the field even without the dielectric, like the first term of Eq.~3-8 in the
+magnetic case. The work done on the dielectric is $E\,d\mathcal{P}$. With the book's sign convention, where work done on
+the system is negative:
+\[ \boxed{\dbar W = -E\,d\mathcal{P}} \]
+
+\begin{finalanswer}
+After setting aside the work of the field in vacuum, $\dbar W = -E\,d\mathcal{P}$.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-13}{Inflating a rubber balloon}
+\begin{statement}
+\dade{Spherical rubber balloon, slowly enlarged by 20 percent}
+\khaste{The work required.}
+\end{statement}
+
+\begin{tip}
+The printed translation gives neither the radius of the balloon nor the tension of the rubber sheet, and does not say which
+quantity increases by 20 percent. The Chapter 3 text has no data about the balloon either. But the printed key gives
+$-2.03\times10^{3}\unit{J}$, so the original problem did contain data. Most likely a sentence of the problem was dropped in
+translation, since in the English original the data are part of the problem itself: the volume increases by 20\%, the
+initial radius is $r_0 = 20\unit{cm}$ and the sheet tension is $\sigma = 3\times10^{4}\unit{N\,m^{-1}}$. The exponent was
+unclear in the online source, but only $10^{4}$ matches the order of magnitude of the key. The sheet is treated as a single
+surface with tension $\sigma$; treating it as two surfaces doubles the answer and does not match the key.
+\end{tip}
+
+\begin{keyidea}
+From Eq.~3-13 of the book, $\dbar W = -\sigma\,dA$ with $A = 4\pi r^2$. Since $V\propto r^3$, a 20 percent increase in volume
+means $r_1 = r_0(1.2)^{1/3}$ and $A_1 = A_0(1.2)^{2/3}$.
+\end{keyidea}
+
+General answer, for an initial radius $r_0$ and tension $\sigma$:
+\[ W = -\sigma\,4\pi r_0^2\left[(1.2)^{2/3} - 1\right]\approx-0.129\,(4\pi r_0^2\sigma) \]
+With the data of the English text:
+\[ A_0 = 4\pi(0.2)^2 = 0.5027\unit{m^2},\qquad
+   \Delta A = A_0\left[(1.2)^{2/3} - 1\right] = 0.5027\times0.1292 = 0.0650\unit{m^2} \]
+\[ W = -\sigma\,\Delta A = -(3\times10^4)(0.0650)\approx\boxed{-1.95\times10^{3}\unit{J}} \]
+The key gives $-2.03\times10^{3}\unit{J}$. The linear approximation $\Delta A\approx\tfrac23(\Delta V/V)A_0$ gives
+$-2.01\times10^{3}\unit{J}$, closer to the key but not identical. With the data above a 4 percent difference remains,
+and its origin is unclear.
+
+\begin{finalanswer}
+$W = -0.129\,(4\pi r_0^2\sigma)$. With the data of the English text ($r_0 = 20\unit{cm}$ and $\sigma = 3\times10^4\unit{N\,m^{-1}}$),
+$W\approx-1.95\times10^{3}\unit{J}$ (work done on the balloon). The key gives $-2.03\times10^{3}\unit{J}$.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-14}{Isobaric and isothermal compression of oxygen}
+\begin{statement}
+\dade{$V_0 = 10\unit{m^3}$,\quad $m = 8\unit{kg}$ of oxygen,\quad $T_0 = 300\unit{K}$,\quad $V_f = 5\unit{m^3}$}
+\khaste{Work at (a) constant pressure; (b) constant temperature; (c) final $T$ in (a); (d) final $P$ in (b); (e) both on a $P$--$V$ diagram.}
+\end{statement}
+
+\begin{tip}
+The scanned copy reads the temperature as ``$355\unit{K}$''. The key gives $150\unit{K}$ for part (c), which is half of
+$300\unit{K}$. The key gives $-3.11\times10^{5}$ for part (a) and the calculation gives $-3.12\times10^{5}$; the difference
+is only rounding.
+\end{tip}
+
+\begin{keyidea}
+$n = 8/32 = 0.25\unit{kilomole}$,
+$nRT = (0.25)(8314)(300) = 6.24\times10^5\unit{J}$ and $P_1 = nRT/V_1 = 6.24\times10^4\unit{N\,m^{-2}}$.
+\end{keyidea}
+
+\band{a} \[ W = P_1(V_2 - V_1) = (6.24\times10^4)(-5)\approx\boxed{-3.12\times10^{5}\unit{J}} \]
+\band{b} \[ W = nRT\ln\frac{V_2}{V_1} = (6.24\times10^5)\ln\frac12\approx\boxed{-4.32\times10^{5}\unit{J}} \]
+\band{c} \[ T_2 = T_1\frac{V_2}{V_1} = \boxed{150\unit{K}} \]
+\band{d} \[ P_2 = P_1\frac{V_1}{V_2} = 2P_1\approx\boxed{1.25\times10^{5}\unit{N\,m^{-2}}} \]
+\band{e}
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=9.5cm, height=7cm, axis lines=left,
+    xlabel={$V$ (m$^3$)}, ylabel={$P$ ($10^4$ N\,m$^{-2}$)},
+    xmin=0, xmax=11.5, ymin=0, ymax=14.5, xtick={5,10}, ytick={6.24,12.47}]
+  \addplot[line width=1.1pt, cB, domain=5:10, samples=60] {62.4/x};
+  \addplot[solcurve, -{Stealth[length=2.6mm]}] coordinates {(10,6.24) (5,6.24)};
+  \node[soldot] at (axis cs:10,6.24) {};
+  \node[soldot] at (axis cs:5,6.24) {};
+  \node[soldot] at (axis cs:5,12.47) {};
+  \node[above right, font=\footnotesize] at (axis cs:10,6.24) {300 K};
+  \node[below, font=\footnotesize, cA] at (axis cs:7.5,6.24) {(a) isobaric};
+  \node[font=\footnotesize, cB] at (axis cs:8.2,9.6) {(b) isothermal};
+  \node[left, font=\footnotesize] at (axis cs:5,6.24) {150 K};
+  \node[left, font=\footnotesize] at (axis cs:5,12.47) {300 K};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{The isotherm (red) lies above the isobar (blue), so the area under it, and hence the work required, is larger.}
+
+\begin{finalanswer}
+(a) $-3.12\times10^{5}\unit{J}$ (key $-3.11$) \quad (b) $-4.32\times10^{5}\unit{J}$ \quad (c) $150\unit{K}$ \quad
+(d) $1.25\times10^{5}\unit{N\,m^{-2}}$
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-15}{Adiabatic, isothermal and isobaric expansion and compression}
+\begin{statement}
+\dade{Initial state $(P_0, V_0)$; three expansions to $V_1$: adiabatic, isothermal and isobaric}
+\khaste{(a) least work in expansion; (b) least work in compression to $V_0/2$; (c) all processes on a $P$--$T$ diagram starting at $(P_0, T_0)$, with the relative positions of the end points.}
+\end{statement}
+
+\begin{tip}
+The scanned copy reads the final volume of the expansion as ``$V_0$'' all three times, which is impossible; a factor
+is missing, and the key has no answer for this problem. The qualitative result is the same for any $V_1>V_0$. The
+figures and numbers use $V_1 = 2V_0$ and an ideal gas with $\gamma = 1.4$. Neither assumption comes from the book.
+\end{tip}
+
+\begin{keyidea}
+From a common point, the isobar is horizontal, the isotherm ($PV = $ const) falls, and the adiabat
+($PV^\gamma = $ const, with $\gamma>1$) falls more steeply than either. The work is the area under the curve.
+\end{keyidea}
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=10cm, height=7.5cm, axis lines=left,
+    xlabel={$V/V_0$}, ylabel={$P/P_0$},
+    xmin=0, xmax=2.3, ymin=0, ymax=2.9, xtick={0.5,1,2}, ytick={0.5,1,2},
+    legend pos=north east]
+  \addplot[line width=1.1pt, cA] coordinates {(0.5,1) (2,1)};
+  \addlegendentry{isobaric}
+  \addplot[line width=1.1pt, cC, domain=0.5:2, samples=80] {1/x};
+  \addlegendentry{isothermal}
+  \addplot[line width=1.1pt, cB, domain=0.5:2, samples=80] {x^(-1.4)};
+  \addlegendentry{adiabatic}
+  \addplot[solaux, forget plot] coordinates {(1,0) (1,1)};
+  \node[soldot] at (axis cs:1,1) {};
+  \node[above right, font=\footnotesize] at (axis cs:1,1) {$(V_0,P_0)$};
+  \node[font=\footnotesize] at (axis cs:1.6,0.2) {expansion $\rightarrow$};
+  \node[font=\footnotesize] at (axis cs:0.75,0.2) {$\leftarrow$ compression};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{The three processes on the $P$--$V$ plane. To the right of $V_0$ is expansion, to the left compression.}
+
+\band{a} In expansion the adiabat is the lowest curve, so it involves the least work. With $V_1 = 2V_0$:
+\[ W_{\text{isobaric}} = P_0V_0 \;>\; W_{\text{isothermal}} = P_0V_0\ln2\approx0.69P_0V_0 \;>\;
+   W_{\text{adiabatic}} = \frac{P_0V_0\left(1 - 2^{1-\gamma}\right)}{\gamma - 1}\approx0.61P_0V_0 \]
+\[ \Longrightarrow\quad\boxed{\text{least work: the adiabatic process}} \]
+
+\band{b} In compression the order of the curves is reversed: the adiabat is highest and the isobar lowest. The
+magnitude of the work done on the system:
+\[ |W|_{\text{isobaric}} = 0.50P_0V_0 \;<\; |W|_{\text{isothermal}}\approx0.69P_0V_0 \;<\;
+   |W|_{\text{adiabatic}}\approx0.80P_0V_0 \]
+So the least work is done in the $\boxed{\text{isobaric}}$ process. (If ``least'' is read algebraically, i.e.\ the most
+negative $W$, the answer is the adiabatic process.)
+
+\band{c} End points as $(T/T_0,\,P/P_0)$, using $T\propto PV$:
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Process & expansion to $2V_0$ & compression to $V_0/2$ \\
+\midrule
+isobaric & $(2,\;1)$ & $(0.5,\;1)$ \\
+isothermal & $(1,\;0.5)$ & $(1,\;2)$ \\
+adiabatic & $(0.76,\;0.38)$ & $(1.32,\;2.64)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+On the $P$--$T$ plane the isobar is horizontal, the isotherm vertical and the adiabat the curve
+$P\propto T^{\gamma/(\gamma-1)} = T^{3.5}$.
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=10cm, height=7.5cm, axis lines=left,
+    xlabel={$T/T_0$}, ylabel={$P/P_0$},
+    xmin=0, xmax=2.3, ymin=0, ymax=2.9, xtick={0.5,1,2}, ytick={0.5,1,2},
+    legend pos=north west]
+  \addplot[line width=1.1pt, cA] coordinates {(0.5,1) (2,1)};
+  \addlegendentry{isobaric}
+  \addplot[line width=1.1pt, cC] coordinates {(1,0.5) (1,2)};
+  \addlegendentry{isothermal}
+  \addplot[line width=1.1pt, cB, domain=0.758:1.320, samples=80] {x^3.5};
+  \addlegendentry{adiabatic}
+  \addplot[only marks, mark=*, mark size=2.2pt, forget plot] coordinates {(2,1) (1,0.5) (0.758,0.379)};
+  \addplot[only marks, mark=o, mark size=2.4pt, thick, forget plot] coordinates {(0.5,1) (1,2) (1.320,2.639)};
+  \node[soldot] at (axis cs:1,1) {};
+  \node[below right, font=\footnotesize] at (axis cs:1,1) {$(T_0,P_0)$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{The same processes on the $P$--$T$ plane. Filled dots are the ends of the expansions, open dots the ends of the compressions.}
+
+\begin{finalanswer}
+(a) adiabatic \quad (b) isobaric, in terms of the magnitude of the work \quad (c) the figures and the table of end points.
+The key has no answer for this problem.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-16}{Isochoric, isothermal and isobaric cycle}
+\begin{statement}
+\dade{Ideal gas from $(P_1, V_1)$: isochoric to $2P_1$, then isothermal to $P_1$, then isobaric back to $V_1$;\quad
+$n = 2\unit{kilomole}$,\quad $P_1 = 2\unit{atm}$,\quad $V_1 = 4\unit{m^3}$}
+\khaste{(a) diagrams on $P$--$V$ and $P$--$T$; (b) the work of each step and of the whole cycle.}
+\end{statement}
+
+\begin{tip}
+The data in the scanned copy ($P_1 = 2\unit{atm}$ and $V_1 = 4\unit{m^3}$) agree with the key. The key apparently takes
+$1\unit{atm} = 1.01\times10^5\unit{N\,m^{-2}}$; with $1.013\times10^5$ the numbers are about $0.3$\% larger. The printed
+book confirms $n = 2\unit{kilomole}$. The works do not depend on $n$, because only the product $P_1V_1$ enters them. Only
+the initial temperature depends on $n$: $T_1 = P_1V_1/nR\approx49\unit{K}$, which is low for an ideal gas but does not
+affect the answers.
+\end{tip}
+
+\begin{keyidea}
+States: $1\,(P_1,V_1,T_1)\to2\,(2P_1,V_1,2T_1)\to3\,(P_1,2V_1,2T_1)\to1$. On the isochore $W = 0$, on the isotherm
+$W = nRT\ln(V_f/V_i)$, and on the isobar $W = P\,\Delta V$.
+\end{keyidea}
+
+\band{a}
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=7.4cm, height=6.4cm, axis lines=left,
+    xlabel={$V/V_1$}, ylabel={$P/P_1$},
+    xmin=0, xmax=2.5, ymin=0, ymax=2.5, xtick={1,2}, ytick={1,2}]
+  \addplot[solcurve, -{Stealth[length=2.4mm]}] coordinates {(1,1) (1,2)};
+  \addplot[solcurve, domain=1:2, samples=60, postaction={decorate,
+      decoration={markings, mark=at position 0.55 with {\arrow{Stealth[length=2.4mm]}}}}] {2/x};
+  \addplot[solcurve, -{Stealth[length=2.4mm]}] coordinates {(2,1) (1,1)};
+  \node[soldot] at (axis cs:1,1) {};
+  \node[soldot] at (axis cs:1,2) {};
+  \node[soldot] at (axis cs:2,1) {};
+  \node[below left, font=\footnotesize] at (axis cs:1,1) {1};
+  \node[above left, font=\footnotesize] at (axis cs:1,2) {2};
+  \node[below right, font=\footnotesize] at (axis cs:2,1) {3};
+\end{axis}
+\end{tikzpicture}\quad
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=7.4cm, height=6.4cm, axis lines=left,
+    xlabel={$T/T_1$}, ylabel={$P/P_1$},
+    xmin=0, xmax=2.5, ymin=0, ymax=2.5, xtick={1,2}, ytick={1,2}]
+  \addplot[solaux] coordinates {(0,0) (1,1)};
+  \addplot[solcurve, -{Stealth[length=2.4mm]}] coordinates {(1,1) (2,2)};
+  \addplot[solcurve, -{Stealth[length=2.4mm]}] coordinates {(2,2) (2,1)};
+  \addplot[solcurve, -{Stealth[length=2.4mm]}] coordinates {(2,1) (1,1)};
+  \node[soldot] at (axis cs:1,1) {};
+  \node[soldot] at (axis cs:2,2) {};
+  \node[soldot] at (axis cs:2,1) {};
+  \node[below right, font=\footnotesize] at (axis cs:1,1) {1};
+  \node[above, font=\footnotesize] at (axis cs:2,2) {2};
+  \node[right, font=\footnotesize] at (axis cs:2,1) {3};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{The cycle on the $P$--$V$ plane (left) and the $P$--$T$ plane (right). On the $P$--$T$ plane the isochore lies on a line through the origin.}
+
+\band{b} With $P_1V_1 = 2(1.013\times10^5)(4) = 8.10\times10^5\unit{J}$:
+\[ W_{12} = \boxed{0} \]
+\[ W_{23} = (2P_1V_1)\ln2 = (1.62\times10^6)(0.693)\approx\boxed{1.12\times10^{6}\unit{J}} \]
+\[ W_{31} = P_1(V_1 - 2V_1) = -P_1V_1\approx\boxed{-8.10\times10^{5}\unit{J}} \]
+\[ W_{\text{cycle}} = 1.1235\times10^6 - 0.8104\times10^6\approx\boxed{3.13\times10^{5}\unit{J}} \]
+The net work is positive: the cycle is traversed clockwise on the $P$--$V$ plane.
+
+\begin{finalanswer}
+$W_{12} = 0$, $W_{23} = 1.12\times10^{6}\unit{J}$, $W_{31} = -8.10\times10^{5}\unit{J}$ and
+$W_{\text{cycle}} = 3.13\times10^{5}\unit{J}$. With $1\unit{atm} = 1.01\times10^5$ the key gives $11.2\times10^5$,
+$-8.08\times10^5$ and $3.12\times10^5$.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-17}{Rectangular cycle on the $P$--$V$ plane}
+\begin{statement}
+\dade{One kilomole of an ideal gas, the cycle of the book's Fig.~3-15, traversed ten times, reversibly}
+\khaste{(a) the total work; (b) the direction of the cycle if the net work is positive.}
+\end{statement}
+
+\begin{keyidea}
+The work in a cycle equals the area enclosed on the $P$--$V$ plane (Eq.~3-14 of the book). Per the book's Fig.~3-15 the
+cycle is a rectangle between $V = 1$ and $4\unit{m^3}$ and $P = 1$ and $3\times10^5\unit{N\,m^{-2}}$. The work does not
+depend on the kind or amount of substance.
+\end{keyidea}
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=9cm, height=6.5cm, axis lines=left,
+    xlabel={$V$ (m$^3$)}, ylabel={$P$ ($10^5$ N\,m$^{-2}$)},
+    xmin=0, xmax=5, ymin=0, ymax=4, xtick={1,2,3,4}, ytick={1,2,3}]
+  \fill[cA!12] (axis cs:1,1) rectangle (axis cs:4,3);
+  \draw[solcurve, postaction={decorate, decoration={markings,
+      mark=at position 0.13 with {\arrow{Stealth[length=2.6mm]}},
+      mark=at position 0.38 with {\arrow{Stealth[length=2.6mm]}},
+      mark=at position 0.63 with {\arrow{Stealth[length=2.6mm]}},
+      mark=at position 0.88 with {\arrow{Stealth[length=2.6mm]}}}}]
+    (axis cs:1,1) -- (axis cs:1,3) -- (axis cs:4,3) -- (axis cs:4,1) -- cycle;
+  \node[font=\footnotesize, cA] at (axis cs:2.5,2) {$W = +6\times10^5$ J};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{The rectangular cycle of Problem 3-17. A clockwise cycle has positive net work.}
+
+\band{a}
+\[ W_{\text{one cycle}} = \Delta P\,\Delta V = (2\times10^5)(3) = 6\times10^{5}\unit{J},\qquad
+   W_{10} = \boxed{6\times10^{6}\unit{J}} \]
+\band{b} The net work is positive when the high-pressure leg ($P = 3\times10^5$) is traversed in the direction of
+increasing volume, i.e.\ the cycle is $\boxed{\text{clockwise}}$.
+
+\begin{finalanswer}
+(a) $6\times10^{6}\unit{J}$ \quad (b) clockwise. Both agree with the key.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-18}{Triangular cycle of a magnetic material}
+\begin{statement}
+\dade{$1\unit{cm^3}$ of a magnetic material, the cycle of the book's Fig.~3-16, reversible}
+\khaste{(a) the work done on the material; (b) the direction of the cycle if the net work is positive.}
+\end{statement}
+
+\begin{tip}
+In the printed statement, as in the scanned copy, no number is visible before ``$\mathrm{cm^3}$''. The value
+$1\unit{cm^3}$ is taken from the original English text; for any other volume the answer scales in proportion. The printed
+key gives ``$2.51\times10^{8}\unit{J}$'', which is physically impossible: the magnetic energy of such weak fields in
+$1\unit{cm^3}$ is of order $10^{-8}\unit{J}$. Probably the minus sign of the exponent was lost ($2.51\times10^{-8}$).
+Even so, the key is exactly $\tfrac23$ of the answer below, and the origin of this discrepancy is unclear.
+\end{tip}
+
+\begin{keyidea}
+$\dbar W = -\mathcal{H}\,dM$ with $M = \mu_0V\mathcal{M}$. So the work done on the sample in one cycle is
+$-W = \mu_0V\oint\mathcal{H}\,d\mathcal{M}$, i.e.\ $\mu_0V$ times the area enclosed on the
+$\mathcal{H}$--$\mathcal{M}$ plane. Per the book's Fig.~3-16 the cycle is a triangle with vertices $(10,1000)$,
+$(40,1000)$ and $(40,3000)$, all in $\mathrm{A\,m^{-1}}$.
+\end{keyidea}
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=9cm, height=6.5cm, axis lines=left,
+    xlabel={$\mathcal{H}$ (A\,m$^{-1}$)}, ylabel={$\mathcal{M}$ (A\,m$^{-1}$)},
+    xmin=0, xmax=48, ymin=0, ymax=3600, xtick={10,20,30,40}, ytick={1000,2000,3000},
+    scaled y ticks=false]
+  \fill[cA!12] (axis cs:10,1000) -- (axis cs:40,1000) -- (axis cs:40,3000) -- cycle;
+  \draw[solcurve, postaction={decorate, decoration={markings,
+      mark=at position 0.17 with {\arrow{Stealth[length=2.6mm]}},
+      mark=at position 0.47 with {\arrow{Stealth[length=2.6mm]}},
+      mark=at position 0.80 with {\arrow{Stealth[length=2.6mm]}}}}]
+    (axis cs:10,1000) -- (axis cs:40,1000) -- (axis cs:40,3000) -- cycle;
+  \node[font=\footnotesize, cA] at (axis cs:32,1500) {area $=3\times10^4$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{The triangular cycle of Problem 3-18. Counterclockwise, $\oint\mathcal{H}\,d\mathcal{M}>0$ and the net work on the sample is positive.}
+
+\band{a}
+\[ \text{area} = \tfrac12(40 - 10)(3000 - 1000) = 3\times10^{4}\unit{A^2\,m^{-2}} \]
+\[ |W| = \mu_0V\times\text{area} = (4\pi\times10^{-7})(10^{-6})(3\times10^4)\approx\boxed{3.77\times10^{-8}\unit{J}} \]
+\band{b} With $\mathcal{H}$ horizontal and $\mathcal{M}$ vertical, $\oint\mathcal{H}\,d\mathcal{M}$ is positive for a
+counterclockwise path. So the work on the sample is positive when the cycle is traversed $\boxed{\text{counterclockwise}}$:
+$\mathcal{H}$ increases at low $\mathcal{M}$, then $\mathcal{M}$ increases at high $\mathcal{H}$, and the return is along the hypotenuse.
+
+\begin{finalanswer}
+(a) $3.77\times10^{-8}\unit{J}$ for $1\unit{cm^3}$; the key's ``$2.51\times10^{8}$'' does not match \quad
+(b) counterclockwise, in agreement with the key.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-19}{Withdrawing a paramagnetic rod from a solenoid}
+\begin{statement}
+\dade{Thin paramagnetic rod (Curie's law), coaxial solenoid of the same diameter with no resistance;\quad $\mathcal{H}$ constant; isothermal reversible process}
+\khaste{The work required to withdraw the rod.}
+\end{statement}
+
+\begin{keyidea}
+At constant $\mathcal{H}$ and $T$, the moment of the rod goes from $M = C_C\mathcal{H}/T$ to zero. The magnetic work of
+the rod, from Eq.~3-10 of the book: $W = -\int\mathcal{H}\,dM = -\mathcal{H}\,\Delta M$. Since $\mathcal{H}$ is constant,
+the work of the field in vacuum does not change.
+\end{keyidea}
+
+\[ W = -\mathcal{H}\left(0 - \frac{C_C\mathcal{H}}{T}\right) = \boxed{\frac{C_C\mathcal{H}^2}{T}} \]
+$W>0$: as it leaves, the magnetization of the rod decreases and the rod does work on the current source that keeps
+$\mathcal{H}$ constant. This is the reverse of magnetizing at constant $\mathcal{H}$.
+
+\begin{finalanswer}
+$W = C_C\mathcal{H}^2/T$, in agreement with the key.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-20}{Configuration work and dissipative work between two adiabats}
+\begin{statement}
+\dade{Adiabatic processes from $a$ to $d$ (the book's Fig.~3-17); $ace$ and $bdf$ reversible adiabats; the rest irreversible}
+\khaste{(a) equality of the total work along $abd$, $acd$, $acefd$; (b) zero configuration work along $ab$, $cd$, $ef$;
+(c) the dissipative work along $cd$ lies between the values for $ab$ and $ef$.}
+\end{statement}
+
+\begin{tip}
+The scanned copy reads the number of this problem as ``3-25'' and part (b) is garbled. Per the book's Fig.~3-17, $a$,
+$c$ and $e$ lie on the lower adiabat and $b$, $d$ and $f$ on the upper one. The hatched lines $a$-$b$, $c$-$d$ and $e$-$f$
+are vertical, i.e.\ isochoric with dissipative work (stirring, for example). The key has no answer for this problem.
+\end{tip}
+
+\begin{keyidea}
+All paths are adiabatic. By the book's definition, the adiabatic work between two equilibrium states is
+$-(U_d - U_a)$, independent of the path. The configuration work is $\int P\,dV$, and dissipative work is always negative.
+\end{keyidea}
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=9cm, height=6.5cm, axis lines=left,
+    xlabel={$V$}, ylabel={$P$}, xmin=0.5, xmax=3.6, ymin=0, ymax=2.1,
+    xtick=\empty, ytick=\empty]
+  \addplot[solcurve, domain=0.8:3.4, samples=80] {x^(-1.4)};
+  \addplot[line width=1.1pt, cB, domain=0.8:3.4, samples=80] {1.75*x^(-1.4)};
+  \fill[pattern=horizontal lines, pattern color=cG] (axis cs:0.96,1) rectangle (axis cs:1.04,1.75);
+  \fill[pattern=horizontal lines, pattern color=cG] (axis cs:1.96,0.379) rectangle (axis cs:2.04,0.663);
+  \fill[pattern=horizontal lines, pattern color=cG] (axis cs:2.96,0.215) rectangle (axis cs:3.04,0.376);
+  \node[soldot] at (axis cs:1,1) {};      \node[below left,  font=\footnotesize] at (axis cs:1,1) {$a$};
+  \node[soldot] at (axis cs:1,1.75) {};   \node[above right, font=\footnotesize] at (axis cs:1,1.75) {$b$};
+  \node[soldot] at (axis cs:2,0.379) {};  \node[below, font=\footnotesize] at (axis cs:2,0.379) {$c$};
+  \node[soldot] at (axis cs:2,0.663) {};  \node[above right, font=\footnotesize] at (axis cs:2,0.663) {$d$};
+  \node[soldot] at (axis cs:3,0.215) {};  \node[below, font=\footnotesize] at (axis cs:3,0.215) {$e$};
+  \node[soldot] at (axis cs:3,0.376) {};  \node[above right, font=\footnotesize] at (axis cs:3,0.376) {$f$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{Sketch of the setup: two reversible adiabats and three dissipative isochoric processes (hatched).}
+
+\band{a} All three paths are adiabatic and have the same end points. So
+\[ W_{abd} = W_{acd} = W_{acefd} = \boxed{-(U_d - U_a)} \]
+
+\band{b} The paths $a$-$b$, $c$-$d$ and $e$-$f$ are isochoric, so $dV = 0$ and
+$W_{\text{config}} = \int P\,dV = \boxed{0}$. All the work along these paths is dissipative.
+
+\band{c} The total work along each path is the configuration work on the adiabats plus the dissipative work on the vertical segment:
+\[ W_{abd} = W^{\text{diss}}_{ab} + \int_b^d P\,dV,\qquad
+   W_{acd} = \int_a^c P\,dV + W^{\text{diss}}_{cd} \]
+The upper adiabat has a higher pressure at every volume, so $\int_b^dP\,dV > \int_a^cP\,dV$. Since the two total works are equal:
+\[ W^{\text{diss}}_{ab} < W^{\text{diss}}_{cd} \]
+Likewise, from the equality of $W_{acd}$ and $W_{acefd}$, where the segment $f\to d$ is a compression along the upper adiabat:
+\[ W^{\text{diss}}_{cd} = \int_c^eP\,dV + W^{\text{diss}}_{ef} - \int_d^fP\,dV
+   \;\Longrightarrow\; W^{\text{diss}}_{cd} < W^{\text{diss}}_{ef} \]
+Since all dissipative works are negative, algebraically $\boxed{W_{ab} < W_{cd} < W_{ef}}$. In magnitude, the smaller
+the volume of the vertical segment, the more energy must be supplied by stirring.
+
+\begin{finalanswer}
+(a) all equal $-(U_d - U_a)$ \quad (b) $\int P\,dV = 0$ along the isochores \quad
+(c) $W^{\text{diss}}_{ab} < W^{\text{diss}}_{cd} < W^{\text{diss}}_{ef}<0$
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-21}{Internal energy versus volume for the processes of Fig.~3-17}
+\begin{statement}
+\dade{The processes of the book's Fig.~3-17 (Problem 3-20)}
+\khaste{A diagram of $U$ against $V$.}
+\end{statement}
+
+\begin{keyidea}
+On a reversible adiabat $dU = -\dbar W = -P\,dV$, so $U$ decreases as $V$ increases, with slope $-P$. On the isochores
+$U$ rises by the dissipative work: $\Delta U = -W^{\text{diss}}>0$.
+\end{keyidea}
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=9cm, height=6.5cm, axis lines=left,
+    xlabel={$V$}, ylabel={$U$}, xmin=0.5, xmax=3.6, ymin=0, ymax=8,
+    xtick=\empty, ytick=\empty]
+  \addplot[solcurve, domain=0.8:3.4, samples=80] {4*x^(-0.4)};
+  \addplot[line width=1.1pt, cB, domain=0.8:3.4, samples=80] {7*x^(-0.4)};
+  \addplot[line width=1.1pt, cG] coordinates {(1,4) (1,7)};
+  \addplot[line width=1.1pt, cG] coordinates {(2,3.031) (2,5.305)};
+  \addplot[line width=1.1pt, cG] coordinates {(3,2.578) (3,4.512)};
+  \node[soldot] at (axis cs:1,4) {}; \node[below left, font=\footnotesize] at (axis cs:1,4) {$a$};
+  \node[soldot] at (axis cs:1,7) {}; \node[above right, font=\footnotesize] at (axis cs:1,7) {$b$};
+  \node[soldot] at (axis cs:2,3.031) {}; \node[below, font=\footnotesize] at (axis cs:2,3.031) {$c$};
+  \node[soldot] at (axis cs:2,5.305) {}; \node[above right, font=\footnotesize] at (axis cs:2,5.305) {$d$};
+  \node[soldot] at (axis cs:3,2.578) {}; \node[below, font=\footnotesize] at (axis cs:3,2.578) {$e$};
+  \node[soldot] at (axis cs:3,4.512) {}; \node[above right, font=\footnotesize] at (axis cs:3,4.512) {$f$};
+  \node[font=\footnotesize, cA] at (axis cs:3.1,1.7) {slope $=-P$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{Qualitative sketch of $U$ against $V$. The two adiabats fall with slope $-P$, and the vertical segments are the
+rise in $U$ due to dissipative work. Their lengths are in the order $ab>cd>ef$.}
+
+Features of the diagram:
+\begin{itemize}
+\item Both curves fall and flatten as the volume increases, because $P$ decreases.
+\item The curve $b$-$d$-$f$ is higher and steeper, because it has a higher pressure at every volume.
+\item The length of each vertical segment is $|W^{\text{diss}}|$ and, by Problem 3-20, decreases from $ab$ to $ef$.
+\end{itemize}
+
+\begin{finalanswer}
+The diagram above. Adiabat: $(\partial U/\partial V)_{\text{adiabatic}} = -P$. Dissipative isochore: an upward vertical segment.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-22}{Electrical heating of a fluid in an adiabatic container}
+\begin{statement}
+\dade{Fluid in an adiabatic container;\quad $I = 10\unit{A}$,\quad $R = 4\,\Omega$,\quad $t = 70\unit{s}$}
+\khaste{$\Delta U$ of the fluid.}
+\end{statement}
+
+\begin{tip}
+The scanned copy reads the numbers as ``15 A'' and ``75 s''. The printed book has 10 A and 70 s.
+\end{tip}
+
+\begin{keyidea}
+The container is adiabatic, so $Q = 0$. The electrical work on the resistor is dissipative: $W = -I^2Rt$. So
+$\Delta U = -W = I^2Rt$. The system consists of the fluid and the resistor.
+\end{keyidea}
+
+\[ \Delta U = I^2Rt = (10)^2(4)(70) = \boxed{2.80\times10^{4}\unit{J}} \]
+
+\begin{finalanswer}
+$\Delta U = 2.80\times10^{4}\unit{J}$, in agreement with the key.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-23}{Explosion in an insulated balloon}
+\begin{statement}
+\dade{Gas explosion in a perfectly insulated balloon; 10 percent increase in volume}
+\khaste{The sign of $\Delta U$ of the balloon, or whether the data are insufficient; with an explanation.}
+\end{statement}
+
+\begin{tip}
+The scanned copy has ``15 percent'', which is probably the same ``10''. The answer does not depend on this number.
+\end{tip}
+
+\begin{keyidea}
+Take the system to be the contents of the balloon together with its skin. Since it is insulated, $Q = 0$ and
+$\Delta U = -W$.
+\end{keyidea}
+
+The balloon expands and pushes back the surrounding atmosphere. So the system does positive work
+$W\approx P_{\text{atm}}\Delta V>0$. Result:
+\[ \Delta U = -W < 0\quad\Longrightarrow\quad\boxed{\text{the internal energy decreases}} \]
+The heating of the gas by the explosion does not mean $U$ has increased. Chemical energy, which is part of $U$, is
+converted into thermal energy. Only what leaves the system as work changes $U$. There are not enough data to find the
+\textbf{value} of $\Delta U$, because the atmospheric pressure and the volume of the balloon are not given, but its sign is clear.
+
+\begin{finalanswer}
+$\Delta U<0$, a decrease, because $Q = 0$ and the system does work on the surroundings as it expands.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-24}{Explosion in a rigid insulated container}
+\begin{statement}
+\dade{Mixture of $\mathrm{H_2}$ and $\mathrm{O_2}$ in a rigid insulated container; exploded by a spark (spark energy negligible); $T$ and $P$ increase}
+\khaste{(a) $Q$; (b) $W$; (c) $\Delta U$.}
+\end{statement}
+
+\band{a} $\boxed{Q = 0}$: the container is insulated.
+\band{b} $\boxed{W = 0}$: the container is rigid, so $\Delta V = 0$, and apart from the spark, which is neglected, no other work is done.
+\band{c} $\Delta U = Q - W = \boxed{0}$. The rise in temperature and pressure comes from the conversion of chemical energy
+into kinetic energy of the molecules. The energy within the system is redistributed, but $U$ stays constant.
+
+\begin{finalanswer}
+(a) no \quad (b) no \quad (c) no, $\Delta U = 0$
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-25}{Rotating water coming to rest in an insulated container}
+\begin{statement}
+\dade{Rotating water in a rigid insulated cylindrical container, brought to rest by viscosity; system: container and water}
+\khaste{(a) $W$; (b) $Q$; (c) $\Delta U$.}
+\end{statement}
+
+\begin{keyidea}
+The first law in general form (Section 3-13 of the book): $Q - W = \Delta U + \Delta E_k + \Delta E_p$. The kinetic
+energy of the water's rotation is not part of $U$.
+\end{keyidea}
+
+\band{a} $\boxed{W = 0}$: the surroundings exert no force or torque on the system. The work of the viscous forces is internal.
+\band{b} $\boxed{Q = 0}$: the container is insulated.
+\band{c} From the first law, $\Delta U = -\Delta E_k = E_{k,\text{initial}} > 0$. So
+$\boxed{U\ \text{increases by the initial kinetic energy of rotation}}$. The temperature of the water rises slightly.
+The total energy ($U + E_k$) is constant.
+
+\begin{finalanswer}
+(a) no \quad (b) no \quad (c) yes, $\Delta U = +E_{k,\text{initial}}$
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-26}{Heat and work along different paths between two states}
+\begin{statement}
+\dade{The book's Fig.~3-18; path $acb$:\quad $Q = 80\unit{J}$,\quad $W = 30\unit{J}$ (by the system);\quad
+path $adb$:\quad $W = 10\unit{J}$; return $b \to a$ along the curved path:\quad $W_{\text{on}} = 20\unit{J}$;\quad $U_a = 0$,\quad $U_d = 40\unit{J}$}
+\khaste{(a) $Q$ along $adb$; (b) $Q$ on the return (absorbed or liberated); (c) $Q$ along $ad$ and $db$.}
+\end{statement}
+
+\begin{tip}
+The scanned copy has the numbers ``$85$, $35$, $15$, $25$''. The key ($Q_{adb} = 60$ and $70$ liberated) matches only
+$80$, $30$, $10$ and $20\unit{J}$. In part (c) the scanned copy also has ``$U_b = 40$'', but the data give
+$U_b = 50\unit{J}$. The correct condition is $U_d = 40\unit{J}$, which the key confirms. Per the book's Fig.~3-18,
+$a$-$c$ and $d$-$b$ are isochoric and $c$-$b$ and $a$-$d$ isobaric. So $W_{db} = 0$ and $W_{ac} = 0$.
+\end{tip}
+
+\begin{keyidea}
+$\Delta U_{ab}$ does not depend on the path: $\Delta U_{ab} = Q_{acb} - W_{acb} = 80 - 30 = 50\unit{J}$.
+\end{keyidea}
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=8cm, height=6cm, axis lines=left,
+    xlabel={$V$}, ylabel={$P$}, xmin=0, xmax=4, ymin=0, ymax=4,
+    xtick=\empty, ytick=\empty]
+  \addplot[solcurve, -{Stealth[length=2.4mm]}] coordinates {(1,1) (1,3)};
+  \addplot[solcurve, -{Stealth[length=2.4mm]}] coordinates {(1,3) (3,3)};
+  \addplot[line width=1.1pt, cB, -{Stealth[length=2.4mm]}] coordinates {(1,1) (3,1)};
+  \addplot[line width=1.1pt, cB, -{Stealth[length=2.4mm]}] coordinates {(3,1) (3,3)};
+  \draw[line width=1.1pt, cC, postaction={decorate, decoration={markings,
+      mark=at position 0.35 with {\arrow{Stealth[length=2.4mm]}},
+      mark=at position 0.7 with {\arrow{Stealth[length=2.4mm]}}}}]
+    (axis cs:1,1) .. controls (axis cs:1.3,2.2) and (axis cs:2.0,2.8) .. (axis cs:3,3);
+  \draw[solaux] (axis cs:1,1) -- (axis cs:0,1);
+  \draw[solaux] (axis cs:1,3) -- (axis cs:0,3);
+  \draw[solaux] (axis cs:1,1) -- (axis cs:1,0);
+  \draw[solaux] (axis cs:3,1) -- (axis cs:3,0);
+  \node[soldot] at (axis cs:1,1) {}; \node[below left, font=\footnotesize] at (axis cs:1,1) {$a$};
+  \node[soldot] at (axis cs:1,3) {}; \node[above left, font=\footnotesize] at (axis cs:1,3) {$c$};
+  \node[soldot] at (axis cs:3,3) {}; \node[above right, font=\footnotesize] at (axis cs:3,3) {$b$};
+  \node[soldot] at (axis cs:3,1) {}; \node[below right, font=\footnotesize] at (axis cs:3,1) {$d$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{The paths of Problem 3-26: $acb$ (blue), $adb$ (red) and the curved path (green). The arrows on the curve point
+from $a$ to $b$; in part (b) the same curve is traversed from $b$ to $a$.}
+
+\band{a} \[ Q_{adb} = \Delta U_{ab} + W_{adb} = 50 + 10 = \boxed{60\unit{J}} \]
+\band{b} $W_{ba} = -20\unit{J}$ and $\Delta U_{ba} = -50\unit{J}$:
+\[ Q_{ba} = -50 + (-20) = -70\unit{J}\;\Longrightarrow\;\boxed{\text{the system liberates }70\unit{J}\text{ of heat}} \]
+\band{c} $U_b = 50$ and $U_d = 40\unit{J}$. With $W_{ad} = 10$ and $W_{db} = 0$:
+\[ Q_{ad} = (40 - 0) + 10 = \boxed{50\unit{J}},\qquad Q_{db} = (50 - 40) + 0 = \boxed{10\unit{J}} \]
+
+\begin{finalanswer}
+(a) $60\unit{J}$ \quad (b) $70\unit{J}$ liberated \quad (c) $Q_{ad} = 50\unit{J}$ and $Q_{db} = 10\unit{J}$. All agree with the key.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-27}{The cycle $a$-$b$-$c$-$a$ with one adiabat}
+\begin{statement}
+\dade{The book's Fig.~3-19; $ac$ adiabatic with $W_{\text{on}} = 1000\unit{J}$;\quad $bc$:\quad $W_{\text{on}} = 1500\unit{J}$,\quad $Q_{\text{out}} = 600\unit{J}$}
+\khaste{(a) $W$, $Q$, $\Delta U$ for each step and for the whole cycle $abca$; (b) a $P$--$V$ diagram; (c) the constraints on the possible values for $bc$.}
+\end{statement}
+
+\begin{tip}
+The scanned copy has the numbers ``$1500$, $1500$, $650$''. The key ($\Delta U_{bc} = 900$, $\Delta U_{ca} = -1000$,
+$W_{\text{cycle}} = -500$) matches only $1000$, $1500$ and $600\unit{J}$. If $1000$ and $1500$ were swapped, the work of the
+cycle would be $+500$. The scanned copy reads the figure number as ``4-19''. The book's Fig.~3-19 is a $V$--$T$ diagram:
+$a$-$b$ is isochoric (consistent with $W_{ab} = 0$ in the key), $b$-$c$ isothermal and $a$-$c$ the adiabat. Since
+$\Delta U_{bc} = 900\unit{J}\neq0$, the system is not an ideal gas, so the shapes of the curves on the $P$--$V$ diagram of
+part (b) are only qualitative.
+\end{tip}
+
+\begin{keyidea}
+Apply the first law $Q = \Delta U + W$ to each leg. $\Delta U$ is zero over the cycle, and $\Delta U_{ab}$ follows from the
+difference between the two paths to $c$.
+\end{keyidea}
+
+\band{a}
+\begin{itemize}
+\item $a\to c$ (adiabatic): $W_{ac} = -1000$, $Q_{ac} = 0$, so $\Delta U_{ac} = +1000\unit{J}$. In the cycle this path is
+traversed in reverse ($c\to a$).
+\item $b\to c$ (isothermal): $W_{bc} = -1500$ and $Q_{bc} = -600$, so $\Delta U_{bc} = -600 + 1500 = +900\unit{J}$.
+\item $a\to b$ (isochoric): $W_{ab} = 0$ and $\Delta U_{ab} = \Delta U_{ac} - \Delta U_{bc} = 100\unit{J}$, so $Q_{ab} = 100\unit{J}$.
+\end{itemize}
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Process & $W$ (J) & $Q$ (J) & $\Delta U$ (J) \\
+\midrule
+$a\to b$ & $0$ & $100$ & $100$ \\
+$b\to c$ & $-1500$ & $-600$ & $900$ \\
+$c\to a$ & $1000$ & $0$ & $-1000$ \\
+\midrule
+cycle & $-500$ & $-500$ & $0$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\band{b}
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=7.2cm, height=6.2cm, axis lines=left,
+    xlabel={$T$}, ylabel={$V$}, xmin=0.8, xmax=1.45, ymin=0.6, ymax=2.3,
+    xtick=\empty, ytick=\empty]
+  \addplot[line width=1.1pt, cB, domain=1:1.32, samples=60] {2*x^(-2.5)};
+  \addplot[solcurve] coordinates {(1,2) (1.32,2)};
+  \addplot[solcurve] coordinates {(1.32,2) (1.32,1)};
+  \node[soldot] at (axis cs:1,2) {};    \node[above left, font=\footnotesize] at (axis cs:1,2) {$a$};
+  \node[soldot] at (axis cs:1.32,2) {}; \node[above right, font=\footnotesize] at (axis cs:1.32,2) {$b$};
+  \node[soldot] at (axis cs:1.32,1) {}; \node[below right, font=\footnotesize] at (axis cs:1.32,1) {$c$};
+\end{axis}
+\end{tikzpicture}\quad
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=7.2cm, height=6.2cm, axis lines=left,
+    xlabel={$V$}, ylabel={$P$}, xmin=0.5, xmax=2.5, ymin=0, ymax=3.1,
+    xtick=\empty, ytick=\empty]
+  \addplot[line width=1.1pt, cB, domain=1:2, samples=60,
+    postaction={decorate, decoration={markings, mark=at position 0.5 with {\arrowreversed{Stealth[length=2.4mm]}}}}]
+    {(2/x)^1.4};
+  \addplot[solcurve, -{Stealth[length=2.4mm]}] coordinates {(2,1) (2,1.32)};
+  \addplot[solcurve, domain=1:2, samples=60,
+    postaction={decorate, decoration={markings, mark=at position 0.5 with {\arrowreversed{Stealth[length=2.4mm]}}}}]
+    {2.639/x};
+  \node[soldot] at (axis cs:2,1) {};     \node[below right, font=\footnotesize] at (axis cs:2,1) {$a$};
+  \node[soldot] at (axis cs:2,1.32) {};  \node[right, font=\footnotesize] at (axis cs:2,1.32) {$b$};
+  \node[soldot] at (axis cs:1,2.639) {}; \node[above left, font=\footnotesize] at (axis cs:1,2.639) {$c$};
+  \node[font=\footnotesize, cB] at (axis cs:1.3,1.25) {adiabatic};
+  \node[font=\footnotesize, cA] at (axis cs:1.75,2.0) {isothermal};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{Left: the cycle on the $V$--$T$ plane. Right: the same cycle on the $P$--$V$ plane: $a\to b$ isochoric,
+$b\to c$ isothermal compression with heat rejected, and $c\to a$ adiabatic expansion. The adiabat is steeper than the
+isotherm, so the cycle is counterclockwise and $W_{\text{cycle}}<0$. The shapes of the curves are qualitative.}
+
+\band{c} $U_c - U_a = 1000\unit{J}$ is fixed. So for any process $b\to c$:
+\[ Q_{bc} - W_{bc} = \Delta U_{bc} = 1000 - \Delta U_{ab} \]
+That is, $Q_{bc}$ and $W_{bc}$ cannot be chosen independently. Once the state $b$ is fixed (here
+$\Delta U_{ab} = 100\unit{J}$), their difference must be $\boxed{900\unit{J}}$. Any additional work done on the system
+must be accompanied by the same additional amount of heat leaving it, and any less work by heat entering.
+
+\begin{finalanswer}
+The table above: $W_{\text{cycle}} = Q_{\text{cycle}} = -500\unit{J}$ and $\Delta U_{\text{cycle}} = 0$, in agreement with the key.
+(c) $Q_{bc} - W_{bc} = 900\unit{J}$.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-28}{Empirical specific heat $c_P = a + 2bT - cT^{-2}$}
+\begin{statement}
+\dade{$c_P = a + 2bT - cT^{-2}$;\quad manganese ($\mathrm{J\,kilomole^{-1}\,K^{-1}}$):\quad $a = 25.7\times10^{3}$,\quad $b = 3.13$,\quad $c = 3.27\times10^{8}$}
+\khaste{(a) $Q$ for $n$ moles from $T_1$ to $T_2$ at constant $P$; (b) $\bar c_P$ between $T_1$ and $T_2$;
+(c) $c_P$ of manganese at $300\unit{K}$ and $\bar c_P$ between $300$ and $500\unit{K}$.}
+\end{statement}
+
+\begin{tip}
+The constants were garbled in the scanned copy and were taken from the original text. In part (a) the key writes the
+second term as $b(T_1^2 - T_2^2)$, with the sign reversed. The integral $\int2bT\,dT$ is $b(T_2^2 - T_1^2)$, and the
+key's own numerical answer to part (c) comes out right only with this sign. The key gives $24.0\times10^{3}$ for
+$c_P(300)$; the calculation gives $23.9\times10^{3}$ and the difference is only rounding.
+\end{tip}
+
+\band{a}
+\[ Q = n\int_{T_1}^{T_2}\left(a + 2bT - \frac{c}{T^2}\right)dT
+   = \boxed{n\left[a(T_2 - T_1) + b(T_2^2 - T_1^2) + c\left(\frac1{T_2} - \frac1{T_1}\right)\right]} \]
+
+\band{b} Dividing by $n(T_2 - T_1)$ and using $\dfrac{1/T_2 - 1/T_1}{T_2 - T_1} = -\dfrac{1}{T_1T_2}$:
+\[ \boxed{\bar c_P = a + b(T_1 + T_2) - \frac{c}{T_1T_2}} \]
+
+\band{c}
+\[ c_P(300) = 25.7\times10^3 + 2(3.13)(300) - \frac{3.27\times10^8}{9\times10^4}
+   = 25700 + 1878 - 3633\approx\boxed{23.9\times10^{3}\unit{J\,kilomole^{-1}\,K^{-1}}} \]
+\[ \bar c_P = 25.7\times10^3 + 3.13(800) - \frac{3.27\times10^8}{1.5\times10^5}
+   = 25700 + 2504 - 2180\approx\boxed{26.0\times10^{3}\unit{J\,kilomole^{-1}\,K^{-1}}} \]
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=9cm, height=6cm, axis lines=left,
+    xlabel={$T$ (K)}, ylabel={$c_P$ ($10^3$ J\,kilomole$^{-1}$\,K$^{-1}$)},
+    xmin=280, xmax=520, ymin=23, ymax=28.5, xtick={300,400,500}, ytick={24,26,28}]
+  \fill[cA!10] (axis cs:300,23) rectangle (axis cs:500,26.02);
+  \addplot[solcurve, domain=290:510, samples=60] {(25700 + 6.26*x - 3.27e8/x^2)/1000};
+  \addplot[line width=1.1pt, cB, densely dashed] coordinates {(300,26.02) (500,26.02)};
+  \node[soldot] at (axis cs:300,23.94) {};
+  \node[font=\footnotesize, cB, above] at (axis cs:330,26.02) {$\bar c_P$};
+  \node[font=\footnotesize, cA] at (axis cs:470,27.9) {$c_P(T)$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{$c_P$ of manganese between $300$ and $500\unit{K}$. The area of the rectangle under $\bar c_P$ equals the area under the curve.}
+
+\begin{finalanswer}
+(a) $Q = n[a(T_2-T_1) + b(T_2^2-T_1^2) + c(1/T_2 - 1/T_1)]$ \quad
+(b) $\bar c_P = a + b(T_1+T_2) - c/T_1T_2$ \quad
+(c) $c_P(300)\approx23.9\times10^{3}$ (key $24.0$) and $\bar c_P\approx26.0\times10^{3}\unit{J\,kilomole^{-1}\,K^{-1}}$
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-29}{Debye $T^3$ law for $\mathrm{NaCl}$}
+\begin{statement}
+\dade{$c_v = A(T/\theta)^3$,\quad $A = 19.4\times10^{5}\unit{J\,kilomole^{-1}\,K^{-1}}$,\quad $\theta_{\mathrm{NaCl}} = 320\unit{K}$;\quad $n = 2$ kilomoles}
+\khaste{$c_v$ at (a) $10\unit{K}$ and (b) $50\unit{K}$; (c) $Q$ for $10\to50\unit{K}$ at constant $V$; (d) $\bar c_v$ over this range.}
+\end{statement}
+
+\begin{tip}
+The scanned copy is missing the Debye temperature $\theta$ and the label of part (c). The printed book has
+$\theta = 320\unit{K}$. The key gives $0.589$, $73.6$, $1850\unit{J}$ and $37.3$; the first three are one hundredth of the
+answers below. The value of $A$ in the statement is correct: Debye theory gives
+$A = 12\pi^4R/5 = 1.94\times10^{6}\unit{J\,kilomole^{-1}\,K^{-1}}$. So the discrepancy comes from the key, probably from a
+calculation in $\mathrm{J\,mole^{-1}}$ instead of $\mathrm{J\,kilomole^{-1}}$. The key's value for (d) ($37.3$) does not even
+agree with the key's own answers: $1850/(2\times40) = 23.1$. It is close to the simple average of (a) and (b) ($37.1$), but
+such an average is not correct for $c_v\propto T^3$.
+\end{tip}
+
+\begin{keyidea}
+$A/\theta^3 = 1.94\times10^6/(320)^3 = 5.92\times10^{-2}\unit{J\,kilomole^{-1}\,K^{-4}}$. The heat is
+$Q = n\int c_v\,dT = \dfrac{nA}{4\theta^3}\left(T_2^4 - T_1^4\right)$.
+\end{keyidea}
+
+\band{a} \[ c_v(10) = (5.92\times10^{-2})(10)^3\approx\boxed{59.2\unit{J\,kilomole^{-1}\,K^{-1}}} \]
+\band{b} \[ c_v(50) = (5.92\times10^{-2})(50)^3\approx\boxed{7.40\times10^{3}\unit{J\,kilomole^{-1}\,K^{-1}}} \]
+\band{c} \[ Q = \frac{2(5.92\times10^{-2})}{4}\left(50^4 - 10^4\right) = (2.96\times10^{-2})(6.24\times10^6)
+   \approx\boxed{1.85\times10^{5}\unit{J}} \]
+\band{d} \[ \bar c_v = \frac{Q}{n\,\Delta T} = \frac{1.85\times10^5}{2\times40}\approx\boxed{2.31\times10^{3}\unit{J\,kilomole^{-1}\,K^{-1}}} \]
+This is about one third of $c_v(50)$, because $c_v$ rises steeply as the cube of the temperature.
+
+\begin{finalanswer}
+(a) $59.2$ \quad (b) $7.40\times10^{3}$ \quad (c) $1.85\times10^{5}\unit{J}$ \quad
+(d) $2.31\times10^{3}\unit{J\,kilomole^{-1}\,K^{-1}}$. The key gives (a) to (c) a hundred times smaller, and its (d) is not
+consistent with the key itself.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-30}{Heating copper using the book's Fig.~3-10}
+\begin{statement}
+\dade{$1\unit{g}$ of copper,\quad $T: 300\to600\unit{K}$; data from the book's Fig.~3-10}
+\khaste{$Q$ at (a) constant $V$ and (b) constant $P$; (c) $\Delta U$ in each case; (d) why $c_P > c_v$.}
+\end{statement}
+
+\begin{tip}
+The scanned copy reads the number of this problem as ``3-3''. The mean values of $c_v$ and $c_P$ in the figure below
+were not read from the book's graph itself; only the textual description of Fig.~3-10 was available. The values were
+chosen to be consistent with the general shape of the curves and with the key. For part (c) the key gives only one number
+($118\unit{J}$). As explained below, $\Delta U$ at constant pressure is about $124\unit{J}$, not $118$.
+\end{tip}
+
+\begin{keyidea}
+$n = 10^{-3}/63.5 = 1.575\times10^{-5}\unit{kilomole}$ and $Q = n\,\bar c\,\Delta T$. Between $300$ and $600\unit{K}$,
+$c_v$ is nearly constant at about $3R\approx25.0\times10^3$, while $c_P$ rises slightly and averages about
+$26.2\times10^3\unit{J\,kilomole^{-1}\,K^{-1}}$.
+\end{keyidea}
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=10cm, height=6.5cm, axis lines=left,
+    xlabel={$T$ (K)}, ylabel={$c_P,\ c_v$ ($10^3$ J\,kilomole$^{-1}$\,K$^{-1}$)},
+    xmin=0, xmax=1250, ymin=0, ymax=32, xtick={0,200,...,1200}, ytick={0,5,...,30}]
+  \fill[cA!10] (axis cs:300,0) rectangle (axis cs:600,25);
+  \addplot[line width=1.1pt, cB, smooth] coordinates
+    {(0,0) (50,6) (100,16.2) (150,20.9) (200,23.1) (300,25.0) (400,25.9) (500,26.6) (600,27.2)
+     (800,27.9) (1000,28.5) (1200,29)};
+  \addplot[solcurve, smooth] coordinates
+    {(0,0) (50,6) (100,16) (150,20.6) (200,22.8) (300,24.6) (400,24.9) (500,25.1) (600,25.3)
+     (800,25.6) (1000,25.8) (1200,26)};
+  \node[font=\footnotesize, cB] at (axis cs:1120,30.4) {$c_P$};
+  \node[font=\footnotesize, cA] at (axis cs:1120,24.3) {$c_v$};
+  \node[font=\footnotesize] at (axis cs:450,12) {$300$--$600$ K};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{Qualitative sketch of $c_P$ and $c_v$ of copper. The shaded region is the range of this problem.}
+
+\band{a} \[ Q_v = (1.575\times10^{-5})(25.0\times10^3)(300)\approx\boxed{118\unit{J}} \]
+\band{b} \[ Q_P = (1.575\times10^{-5})(26.2\times10^3)(300)\approx\boxed{124\unit{J}} \]
+\band{c} At constant volume $W = 0$, so $\Delta U_v = Q_v = \boxed{118\unit{J}}$. At constant pressure
+$\Delta U_P = Q_P - P\,\Delta V$. The volume of one gram of copper is $1.1\times10^{-7}\unit{m^3}$ and
+$\Delta V\approx3\alpha V\Delta T\sim10^{-9}\unit{m^3}$, so $P\,\Delta V\sim10^{-4}\unit{J}$ and
+$\Delta U_P\approx\boxed{124\unit{J}}$. The two final states are not the same: in the second the volume is larger. So the
+two $\Delta U$ need not be equal.
+\band{d} At constant pressure the solid expands. The work $P\,dV$ is negligible. Most of the extra heat goes into
+separating the atoms against the interatomic attractive forces, i.e.\ into increasing the internal potential energy, the
+term $\pd{u}{v}{T}$. This heat does not raise the temperature, so more heat is needed for the same temperature rise.
+
+\begin{finalanswer}
+(a) $118\unit{J}$ \quad (b) $124\unit{J}$ \quad (c) $\Delta U_v = 118\unit{J}$ and $\Delta U_P\approx124\unit{J}$ (the key gives only
+$118$) \quad (d) work against the interatomic forces during expansion
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-31}{Heat capacity from a temperature--time curve}
+\begin{statement}
+\dade{Insulated resistor supplying constant power $\mathcal{P}$; for part (b): $0.5\unit{kg}$ of cadmium (atomic weight 112),\quad $\mathcal{P} = 31.2\unit{W}$:}
+\begin{center}
+\begin{tabular}{c|ccccccccccc}
+$t$ (s) & $0$ & $15$ & $45$ & $105$ & $165$ & $225$ & $285$ & $345$ & $405$ & $465$ & $525$ \\
+\hline
+$T$ (K) & $34$ & $45$ & $57$ & $80$ & $100$ & $118$ & $137$ & $155$ & $172$ & $191$ & $208$ \\
+\end{tabular}
+\end{center}
+\khaste{(a) the heat capacity in terms of $dT/dt$; (b) a graph of $T(t)$ and, from its slopes, a graph of the molar $c_P(T)$ of cadmium.}
+\end{statement}
+
+\begin{tip}
+The temperature--time table was checked against the printed book. The key has no numbers for part (b).
+\end{tip}
+
+\band{a} In time $dt$ the heat $\mathcal{P}\,dt$ raises the temperature by $dT$:
+\[ \boxed{C = \frac{\mathcal{P}\,dt}{dT} = \frac{\mathcal{P}}{dT/dt}} \]
+in agreement with the key. For the molar specific heat, $c_P = C/n$.
+
+\band{b} $n = 0.5/112 = 4.46\times10^{-3}\unit{kilomole}$ and
+$\mathcal{P}/n = 6.99\times10^{3}\unit{J\,kilomole^{-1}\,s^{-1}}$. So $c_P = (6.99\times10^3)/(dT/dt)$. The slopes are
+found from the difference of successive measurements and assigned to the midpoint temperature of each interval:
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+$\bar T$ (K) & $dT/dt$ (K\,s$^{-1}$) & $c_P$ ($10^3$ J\,kilomole$^{-1}$\,K$^{-1}$) \\
+\midrule
+$39.5$ & $0.733$ & $9.5$ \\
+$51$ & $0.400$ & $17.5$ \\
+$68.5$ & $0.383$ & $18.2$ \\
+$90$ & $0.333$ & $21.0$ \\
+$109$ & $0.300$ & $23.3$ \\
+$127.5$ & $0.317$ & $22.1$ \\
+$146$ & $0.300$ & $23.3$ \\
+$163.5$ & $0.283$ & $24.7$ \\
+$181.5$ & $0.317$ & $22.1$ \\
+$199.5$ & $0.283$ & $24.7$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Above about $100\unit{K}$, a precision of $1\unit{K}$ in reading the temperature leads to an error of about 5 percent in the
+slope. The mean slope between $165$ and $525\unit{s}$ is $(208 - 100)/360 = 0.300\unit{K\,s^{-1}}$, i.e.\
+$c_P\approx23.3\times10^{3}$. This approaches $3R\approx24.9\times10^{3}$.
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=7.4cm, height=6cm, axis lines=left,
+    xlabel={$t$ (s)}, ylabel={$T$ (K)}, xmin=0, xmax=560, ymin=0, ymax=230]
+  \addplot[cA, mark=*, mark size=1.6pt, line width=1pt, smooth] coordinates
+    {(0,34) (15,45) (45,57) (105,80) (165,100) (225,118) (285,137) (345,155) (405,172) (465,191) (525,208)};
+\end{axis}
+\end{tikzpicture}\quad
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=7.4cm, height=6cm, axis lines=left,
+    xlabel={$T$ (K)}, ylabel={$c_P$ ($10^3$ J\,kilomole$^{-1}$\,K$^{-1}$)},
+    xmin=0, xmax=220, ymin=0, ymax=28]
+  \addplot[only marks, mark=*, mark size=1.6pt, cB] coordinates
+    {(39.5,9.5) (51,17.5) (68.5,18.2) (90,21.0) (109,23.3) (127.5,22.1) (146,23.3) (163.5,24.7) (181.5,22.1) (199.5,24.7)};
+  \addplot[cB, smooth, line width=1pt] coordinates {(39.5,10.5) (55,16.5) (70,19) (90,21) (120,22.6) (160,23.4) (200,23.8)};
+  \addplot[solaux] coordinates {(0,24.94) (220,24.94)};
+  \node[font=\footnotesize, cG, above] at (axis cs:40,24.94) {$3R$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{Left: the temperature--time data. Right: $c_P$ of cadmium from the slopes. The solid curve is a fit by eye.}
+
+\begin{finalanswer}
+(a) $C = \mathcal{P}/(dT/dt)$ \quad (b) $c_P$ rises from about $10\times10^3$ at $40\unit{K}$ to about $23$--$24\times10^3$ at
+$200\unit{K}$, approaching $3R$.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-32}{Heating curve of a fictitious metal}
+\begin{statement}
+\dade{Hypothetical metal: atomic weight 27,\quad $\rho = 3000\unit{kg\,m^{-3}}$;\quad $T_m = 900\unit{K}$,\quad $\ell_{\text{fusion}} = 4\times10^{5}\unit{J\,kg^{-1}}$;\quad
+$T_b = 1300\unit{K}$,\quad $\ell_{\text{vap}} = 1.20\times10^{7}\unit{J\,kg^{-1}}$;\\
+$c_P^{\text{solid}} = 750 + 0.5T$,\quad $c_P^{\text{liquid}} = 1200\unit{J\,kg^{-1}\,K^{-1}}$;\quad $m = 10\unit{g}$,\quad power $1\unit{W}$,\quad $T: 300\to1200\unit{K}$}
+\khaste{(a) a graph of $T(t)$; (b) the total heat required.}
+\end{statement}
+
+\begin{tip}
+The scanned copy reads the melting point as ``$9000\unit{K}$'' and the final temperature as ``$1\unit{K}$'' or ``$1200$''.
+The key's answer ($1.39\times10^{4}\unit{J}$) follows exactly from melting at $900\unit{K}$ and a final temperature of
+$1200\unit{K}$. The boiling point is $1300\unit{K}$, consistent with the key to Problem 3-33. The key does not confirm the
+rate of $1\unit{W}$; only the scale of the time axis depends on it.
+\end{tip}
+
+\band{b} (Part (b) first, since the graph needs it.) For $m = 0.01\unit{kg}$:
+\[ Q_{\text{solid}} = m\int_{300}^{900}(750 + 0.5T)\,dT = 0.01\left[750(600) + 0.25(900^2 - 300^2)\right]
+   = 0.01(4.50 + 1.80)\times10^5 = 6300\unit{J} \]
+\[ Q_{\text{melt}} = mL_f = 0.01(4\times10^5) = 4000\unit{J},\qquad
+   Q_{\text{liquid}} = m c_P\Delta T = 0.01(1200)(300) = 3600\unit{J} \]
+\[ Q = 6300 + 4000 + 3600 = \boxed{1.39\times10^{4}\unit{J}} \]
+
+\band{a} With $\mathcal{P} = 1\unit{W}$, in the solid phase
+$0.01\left[750(T - 300) + 0.25(T^2 - 300^2)\right] = t$, so
+$T(t) = -1500 + \sqrt{3.24\times10^6 + 400\,t}$ with $t$ in seconds. Melting at the constant temperature $900\unit{K}$
+lasts from $t = 6300$ to $10300\unit{s}$. The temperature then rises at a constant rate of $1/12\unit{K\,s^{-1}}$, reaching
+$1200\unit{K}$ at $t = 13900\unit{s}$.
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=10cm, height=6.5cm, axis lines=left,
+    xlabel={$t$ ($10^3$ s)}, ylabel={$T$ (K)},
+    xmin=0, xmax=15, ymin=200, ymax=1300, xtick={0,2,...,14}, ytick={300,600,900,1200}]
+  \addplot[solcurve, domain=0:6.3, samples=60] {-1500 + sqrt(3.24e6 + 4e5*x)};
+  \addplot[line width=1.1pt, cB] coordinates {(6.3,900) (10.3,900)};
+  \addplot[line width=1.1pt, cC] coordinates {(10.3,900) (13.9,1200)};
+  \node[soldot] at (axis cs:6.3,900) {};
+  \node[soldot] at (axis cs:10.3,900) {};
+  \node[soldot] at (axis cs:13.9,1200) {};
+  \node[font=\footnotesize, cA] at (axis cs:2.8,450) {solid};
+  \node[font=\footnotesize, cB, below] at (axis cs:8.3,900) {melting};
+  \node[font=\footnotesize, cC] at (axis cs:11.4,1100) {liquid};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{Heating curve at a rate of $1\unit{W}$. The slope in the solid phase decreases as it warms, because its $c_P$
+increases with $T$. Melting is a horizontal line.}
+
+\begin{finalanswer}
+(a) the graph above: solid up to $6.3\times10^3\unit{s}$, melting up to $10.3\times10^3\unit{s}$, liquid up to $13.9\times10^3\unit{s}$ \quad
+(b) $Q = 1.39\times10^{4}\unit{J}$, in agreement with the key.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-33}{Heat of sublimation and change of internal energy in a phase transition}
+\begin{statement}
+\dade{The metal of Problem 3-32; latent heats independent of $T$ and $P$}
+\khaste{(a) the heat of sublimation; (b) $\Delta U$ on melting; (c) $\Delta U$ on vaporization; with justification of the approximations.}
+\end{statement}
+
+\begin{tip}
+The label ``(a)'' is missing in the scanned copy. The answers are for the $10\unit{g}$ sample, as in the key. The
+transitions are taken at atmospheric pressure.
+\end{tip}
+
+\begin{keyidea}
+A phase transition takes place at constant temperature and pressure: $Q = mL$ and $\Delta U = mL - P\,\Delta V$. The
+volume of the liquid is $V = m/\rho = 0.01/3000 = 3.3\times10^{-6}\unit{m^3}$. Treat the vapor as an ideal gas.
+\end{keyidea}
+
+\band{a} By assumption, sublimation means melting followed by vaporization:
+\[ Q_s = m(L_f + L_v) = 0.01\,(4\times10^5 + 1.20\times10^7) = \boxed{1.24\times10^{5}\unit{J}} \]
+i.e.\ $l_s = 1.24\times10^{7}\unit{J\,kg^{-1}}$.
+
+\band{b} On melting, the change in volume is a small fraction of $3.3\times10^{-6}\unit{m^3}$, so
+$P\Delta V\lesssim(10^5)(3\times10^{-7})\approx0.03\unit{J}$. This is negligible compared with $4000\unit{J}$:
+\[ \Delta U_f\approx mL_f = \boxed{4000\unit{J}} \]
+
+\band{c} On vaporization, the volume of the vapor is much larger than that of the liquid, so $P\Delta V\approx PV_{\text{vapor}} = nRT_b$:
+\[ n = \frac{0.01}{27} = 3.70\times10^{-4}\unit{kilomole},\qquad
+   nRT_b = (3.70\times10^{-4})(8314)(1300)\approx4.0\times10^{3}\unit{J} \]
+\[ \Delta U_v = mL_v - nRT_b = 1.20\times10^5 - 0.040\times10^5\approx\boxed{1.16\times10^{5}\unit{J}} \]
+The volume of the vapor at $1\unit{atm}$ is about $0.04\unit{m^3}$, ten thousand times the volume of the liquid. So neglecting
+the liquid volume and treating the vapor as an ideal gas are justified.
+
+\begin{finalanswer}
+(a) $1.24\times10^{5}\unit{J}$ \quad (b) $4000\unit{J}$ \quad (c) $1.16\times10^{5}\unit{J}$. All agree with the key.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-34}{$c_P$ and $\beta$ of a two-phase system}
+\begin{statement}
+\khaste{A physical argument for why $c_P$ and $\beta$ are infinite for a two-phase system in equilibrium.}
+\end{statement}
+
+\begin{keyidea}
+When two phases are in equilibrium, pressure and temperature are tied together: at constant pressure the temperature
+also stays constant until one phase is used up.
+\end{keyidea}
+
+\textbf{Specific heat.} At constant pressure, the heat supplied only converts some of one phase into the other (water into
+steam, for example), and the temperature stays constant. So $\dbar q\neq0$ while $dT = 0$:
+\[ c_P = \left(\frac{\dbar q}{dT}\right)_P\to\infty \]
+
+\textbf{Expansivity.} In the same process the volume changes as the phase changes, because the specific volumes of the two
+phases differ. But the temperature does not change:
+\[ \beta = \frac1v\pd{v}{T}{P}\to\infty\qquad(dv\neq0,\ dT = 0) \]
+Both quantities become infinite when the system behaves like a ``reservoir'': it absorbs heat or volume without a change
+in temperature, as in the discussion of $c_T = \pm\infty$ in Section 4-2 of the book.
+
+\begin{finalanswer}
+At constant pressure $dT = 0$ but $\dbar q\neq0$ and $dv\neq0$, so $c_P\to\infty$ and $\beta\to\infty$.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-35}{Isothermal compression with a frictional piston}
+\begin{statement}
+\dade{$0.2\unit{kilomole}$ of an ideal gas; weightless piston of area $0.5\unit{m^2}$;\quad $f = 10\unit{N}$;\quad $P_0 = 1\unit{atm}$,\quad $T = 300\unit{K}$ (constant); slow reduction of volume by 10\%}
+\khaste{(a) the work of the external force; (b) the configuration work; (c) the dissipative work; (d) how the answers change for a vertical $1\unit{kg}$ piston.}
+\end{statement}
+
+\begin{tip}
+The printed book confirms the area $0.5\unit{m^2}$, the friction $10\unit{N}$ and the pressure $1\unit{atm}$. The scanned copy
+reads the area as ``$5\unit{m^2}$'' and the amount of gas as ``$1\unit{g/kmole}$''. $n = 0.2\unit{kilomole}$ agrees with the
+key's answer to part (b). The key gives the dissipative work as $-0.98\times10^{3}\unit{J}$, a hundred times the answer
+below. That is the value obtained with a displacement of $98\unit{m}$ or an area of $0.005\unit{m^2}$, so it is probably a
+calculation error in the key. The key's answer to (a) ($-5.35\times10^{4}$) comes from the same number.
+\end{tip}
+
+\begin{keyidea}
+The total work of the external force equals the configuration work (on the gas) plus the dissipative work (friction)
+(Section 3-5 of the book). The configuration work in a reversible isothermal compression is $nRT\ln(V_2/V_1)$. The
+dissipative work is $-f\Delta x$, with $\Delta x = |\Delta V|/A$.
+\end{keyidea}
+
+\[ nRT = (0.2)(8314)(300) = 4.99\times10^5\unit{J},\qquad V_1 = \frac{nRT}{P_1} = 4.92\unit{m^3},\qquad
+   |\Delta V| = 0.492\unit{m^3} \]
+
+\band{b}
+\[ W_{\text{config}} = nRT\ln0.9 = (4.99\times10^5)(-0.1054)\approx\boxed{-5.26\times10^{4}\unit{J}} \]
+in agreement with the key ($-5.25\times10^{4}$); the small difference comes from rounding $R$.
+
+\band{c} $\Delta x = 0.492/0.5 = 0.985\unit{m}$:
+\[ W_{\text{diss}} = -f\Delta x = -(10)(0.985)\approx\boxed{-9.85\unit{J}} \]
+
+\band{a}
+\[ W = W_{\text{config}} + W_{\text{diss}} = -5.258\times10^4 - 9.85\approx\boxed{-5.26\times10^{4}\unit{J}} \]
+Friction accounts for only about $0.02$ percent of the total work.
+
+\band{d} The states of the gas and its path do not change, so the configuration and dissipative works are as before. Only
+the work of the external force changes, because gravity now also does work on the piston. If the piston moves down
+during compression, gravity does $mg\Delta x = (1)(9.8)(0.985)\approx9.7\unit{J}$ of work and the external force needs to do
+that much less. If it moves up, $9.7\unit{J}$ more is needed. The extra pressure due to the weight of the piston,
+$mg/A\approx20\unit{N\,m^{-2}}$, is negligible compared with $1\unit{atm}$.
+
+\begin{finalanswer}
+(a) $-5.26\times10^{4}\unit{J}$ \quad (b) $-5.26\times10^{4}\unit{J}$ (key $-5.25$) \quad (c) $-9.85\unit{J}$. For (a) and (c) the key
+gives $-5.35\times10^{4}$ and $-0.98\times10^{3}\unit{J}$, which do not match the book's data.
+(d) the external work changes by $mg\Delta x\approx9.7\unit{J}$.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{3-36}{Steam turbine and the steady-flow energy equation}
+\begin{statement}
+\dade{Steam turbine:\quad $\dot m = 5000\unit{kg\,h^{-1}}$,\quad power $500\unit{kW}$, no heat loss;\quad
+for part (b): $v_{\text{in}} = 60\unit{m\,s^{-1}}$,\quad $v_{\text{out}} = 360\unit{m\,s^{-1}}$,\quad inlet $3\unit{m}$ higher}
+\khaste{The specific $\Delta h$ of the steam: (a) with no difference in height or velocity; (b) with the data of part (b).}
+\end{statement}
+
+\begin{tip}
+The scanned copy reads the power as ``550 kW''. The key's answer to (a) ($-3.6\times10^{5}\unit{J\,kg^{-1}}$) follows
+exactly from $500\unit{kW}$. The key gives $-4.22\times10^{5}$ for (b); the calculation gives $-4.23\times10^{5}$, a
+difference of about $0.2$ percent.
+\end{tip}
+
+\begin{keyidea}
+The steady-flow energy equation (Section 3-14 of the book), per unit mass:
+$q - w = (h_2 - h_1) + \tfrac12(v_2^2 - v_1^2) + g(z_2 - z_1)$, with $q = 0$ and
+$w = \mathcal{P}/\dot m$.
+\end{keyidea}
+
+\[ \dot m = \frac{5000}{3600} = 1.389\unit{kg\,s^{-1}},\qquad w = \frac{5\times10^5}{1.389} = 3.60\times10^{5}\unit{J\,kg^{-1}} \]
+
+\band{a} \[ h_2 - h_1 = -w = \boxed{-3.60\times10^{5}\unit{J\,kg^{-1}}} \]
+
+\band{b}
+\[ \tfrac12(v_2^2 - v_1^2) = \tfrac12(360^2 - 60^2) = 6.30\times10^{4},\qquad g(z_2 - z_1) = 9.8(-3) = -29.4 \]
+\[ h_2 - h_1 = -3.60\times10^5 - 6.30\times10^4 + 29.4\approx\boxed{-4.23\times10^{5}\unit{J\,kg^{-1}}} \]
+Most of the additional drop in enthalpy goes into accelerating the steam. The contribution of the height is negligible.
+
+\begin{finalanswer}
+(a) $-3.60\times10^{5}\unit{J\,kg^{-1}}$ (agrees with the key) \quad (b) $-4.23\times10^{5}\unit{J\,kg^{-1}}$ (key $-4.22$)
+\end{finalanswer}

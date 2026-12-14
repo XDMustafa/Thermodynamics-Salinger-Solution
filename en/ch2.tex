@@ -1,0 +1,1477 @@
+% =====================================================================
+%  Chapter 2 — Equations of State (Problems 2-1 to 2-37)
+% =====================================================================
+
+% ---------------------------------------------------------------------
+\problem{2-1}{The ratio $Pv/T$ for steam and the value of $R$}
+\begin{statement}
+\dade{$P$ and $v$ of steam at $700$, $1150$ and $1600\degF$:}
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$P$ ($\mathrm{lb\,in^{-2}}$) & $v$ at $700\degF$ & at $1150\degF$ & at $1600\degF$ \\
+\midrule
+$500$  & $1.304$  & $1.888$ & $2.442$ \\
+$1000$ & $0.608$  & $0.918$ & $1.215$ \\
+$2000$ & $0.249$  & $0.449$ & $0.601$ \\
+$3000$ & $0.0984$ & $0.289$ & $0.397$ \\
+$4000$ & $0.0287$ & $0.209$ & $0.294$ \\
+$5000$ & $0.0268$ & $0.161$ & $0.233$ \\
+\bottomrule
+\end{tabular}\\[2pt]
+{\small ($v$ in $\mathrm{ft^3\,lb^{-1}}$)}
+\end{center}
+\khaste{$Pv/T$ at each point (without converting units) and its plot against $P$; extrapolation to $P\to0$; $R$ in $\mathrm{J\,kilomole^{-1}\,K^{-1}}$.}
+\end{statement}
+
+\begin{keyidea}
+The limit of $Pv/T$ as $P\to0$ does not depend on temperature. Because $v$ is volume per unit
+\textbf{mass}, this limit equals $R/M$; to get $R$ we multiply by $M = 18.02$. The temperature must be
+absolute: $T(\degR) = t(\degF) + 459.67$.
+\end{keyidea}
+
+\band{1} Absolute temperatures: $1159.67$, $1609.67$ and $2059.67\degR$. For example:
+\[ \frac{Pv}{T} = \frac{500\times1.304}{1159.67} = 0.5622\quad
+   \mathrm{lb\,in^{-2}\,ft^3\,lb^{-1}\,{}^\circ R^{-1}} \]
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$P$ ($\mathrm{lb\,in^{-2}}$) & $700\degF$ & $1150\degF$ & $1600\degF$ \\
+\midrule
+$500$  & $0.5622$ & $0.5865$ & $0.5928$ \\
+$1000$ & $0.5243$ & $0.5703$ & $0.5899$ \\
+$2000$ & $0.4294$ & $0.5579$ & $0.5836$ \\
+$3000$ & $0.2546$ & $0.5386$ & $0.5782$ \\
+$4000$ & $0.0990$ & $0.5194$ & $0.5710$ \\
+$5000$ & $0.1156$ & $0.5001$ & $0.5656$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\band{2} \textbf{Plot and extrapolation}
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[
+    width=11cm, height=7.5cm,
+    xlabel={$P$ (lb\,in$^{-2}$)},
+    ylabel={$Pv/T$ (lb\,in$^{-2}$\,ft$^3$\,lb$^{-1}$\,$^\circ$R$^{-1}$)},
+    xmin=0, xmax=5200, ymin=0, ymax=0.65,
+    grid=major, grid style={cG!18},
+    legend pos=south west, legend style={font=\footnotesize},
+    scaled x ticks=false]
+  \addplot[very thick, cC, mark=*] coordinates
+    {(500,0.5928) (1000,0.5899) (2000,0.5836) (3000,0.5782) (4000,0.5710) (5000,0.5656)};
+  \addlegendentry{$1600^\circ$F}
+  \addplot[very thick, cA, mark=square*] coordinates
+    {(500,0.5865) (1000,0.5703) (2000,0.5579) (3000,0.5386) (4000,0.5194) (5000,0.5001)};
+  \addlegendentry{$1150^\circ$F}
+  \addplot[very thick, cB, mark=triangle*] coordinates
+    {(500,0.5622) (1000,0.5243) (2000,0.4294) (3000,0.2546) (4000,0.0990) (5000,0.1156)};
+  \addlegendentry{$700^\circ$F}
+  \addplot[dashed, cC, forget plot] coordinates {(0,0.5957) (500,0.5928)};
+  \addplot[dashed, cA, forget plot] coordinates {(0,0.6027) (500,0.5865)};
+  \addplot[dashed, cB,  forget plot] coordinates {(0,0.6001) (500,0.5622)};
+  \node[right, font=\footnotesize] at (axis cs:60,0.625) {$\approx 0.596$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{$Pv/T$ of steam against pressure; the dashed lines extrapolate to $P=0$.}
+
+The $1600\degF$ curve is nearly linear with a small slope and gives the most reliable extrapolation:
+\[ 0.5928 + (0.5928 - 0.5899) = 0.5957
+   \quad\Longrightarrow\quad
+   \boxed{\lim_{P\to0}\frac{Pv}{T}\approx0.596\ \mathrm{lb\,in^{-2}\,ft^3\,lb^{-1}\,{}^\circ R^{-1}}} \]
+
+\begin{tip}
+At $700\degF$, near the critical temperature of water ($705\degF$), the vapor at high pressure behaves
+almost like a liquid and $Pv/T$ drops sharply. Only the $P\to0$ limit gives the gas constant.
+\end{tip}
+
+\band{3} With $1\unit{lb\,in^{-2}} = 6894.8\unit{N\,m^{-2}}$, $1\unit{ft^3} = 0.028317\unit{m^3}$,
+$1\unit{lb} = 0.45359\unit{kg}$ and $1\degR = \tfrac59\unit{K}$:
+\[ \frac{R}{M} = 0.596\times\frac{6894.8\times0.028317}{0.45359\times(5/9)} \approx 461.8\unit{J\,kg^{-1}\,K^{-1}} \]
+\[ R = 18.02\times461.8\approx\boxed{8.32\times10^{3}\unit{J\,kilomole^{-1}\,K^{-1}}} \]
+(Accepted value: $8314$; the difference is about $0.1$\%.)
+
+% ---------------------------------------------------------------------
+\problem{2-2}{Molar specific volume of $\mathrm{CO_2}$ at high pressure}
+\begin{statement}
+\dade{$\mathrm{CO_2}$,\quad $P = 3\times10^7\unit{N\,m^{-2}}$,\quad $T_1 = 340\unit{K}$ (Fig.~2-1 of the book);\quad $V = 0.5\unit{m^3}$}
+\khaste{(a) $v$ from the graph; (b) number of kilomoles in the tank; (c) the same number assuming an ideal gas.}
+\end{statement}
+
+\begin{keyidea}
+The $T_1$ curve in Fig.~2-1 of the book gives $Pv/T$ at each pressure. Knowing $P$ and $T$:
+\[ v = \left(\frac{Pv}{T}\right)_{\text{graph}}\times\frac{T}{P}. \]
+\end{keyidea}
+
+\band{a} On the $T_1$ curve at $P = 3\times10^7\unit{N\,m^{-2}}$ one reads
+$Pv/T\approx5.0\times10^3\unit{J\,kilomole^{-1}\,K^{-1}}$, that is, about $0.6R$:
+\[ v = (5.0\times10^{3})\times\frac{340}{3\times10^{7}}\approx\boxed{5.7\times10^{-2}\unit{m^3\,kilomole^{-1}}} \]
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis,
+    width=11cm, height=7.2cm,
+    xlabel={$P$ ($10^7$ N\,m$^{-2}$)},
+    ylabel={$Pv/T$ ($10^3$ J\,kilomole$^{-1}$\,K$^{-1}$)},
+    xmin=0, xmax=8, ymin=0, ymax=10, xtick={0,1,...,8}, ytick={0,2,...,10}]
+  \addplot[solcurve, smooth] coordinates
+    {(0,8.31) (0.5,6.6) (1.0,4.4) (1.5,3.0) (2.0,3.3) (3.0,5.0) (4.0,6.4) (5.5,8.31) (6.6,9.7)};
+  \addplot[line width=1.1pt, cB, smooth] coordinates
+    {(0,8.31) (1,6.6) (2,5.5) (3,5.9) (4,6.8) (5,7.6) (6.5,8.31) (8,9.2)};
+  \addplot[line width=1.1pt, cC, smooth] coordinates
+    {(0,8.31) (1,7.9) (2.5,7.5) (4,7.7) (5.5,8.0) (7.5,8.31) (8,8.4)};
+  \addplot[solaux, domain=0:8] {8.31};
+  \node[above, font=\footnotesize] at (axis cs:1.3,8.31) {$R = 8.3143\times10^3$};
+  \node[below, font=\footnotesize, cG] at (axis cs:7.3,8.25) {ideal gas};
+  \draw[densely dotted, cB] (axis cs:3,0) -- (axis cs:3,5.0) -- (axis cs:0,5.0);
+  \node[soldot] at (axis cs:3,5.0) {};
+  \node[right, font=\footnotesize] at (axis cs:3.05,4.7) {$\approx 5.0$};
+  \node[font=\footnotesize, cA] at (axis cs:1.55,2.5) {$T_1 = 340$ K};
+  \node[font=\footnotesize, cB] at (axis cs:2.4,4.9) {$T_2$};
+  \node[font=\footnotesize, cC] at (axis cs:3.2,7.1) {$T_3$};
+  \node[font=\footnotesize] at (axis cs:6.6,1.2) {$T_3 > T_2 > T_1$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{Qualitative sketch of $Pv/T$ for $\mathrm{CO_2}$. The lower the temperature, the deeper the dip in the
+curve (the effect of molecular attraction). The point read on $T_1$ agrees with the book's answer key.}
+
+\band{b} \[ n = \frac{V}{v} = \frac{0.5}{5.7\times10^{-2}}\approx\boxed{8.8\unit{kilomole}}\quad(\approx390\unit{kg}) \]
+\band{c} \[ n = \frac{PV}{RT} = \frac{(3\times10^7)(0.5)}{(8314)(340)}\approx\boxed{5.3\unit{kilomole}} \]
+In reality the tank holds about $8.8/5.3\approx1.7$ times as much as an ideal gas would. In this region
+intermolecular attraction dominates and makes the gas ``more compressible'' than an ideal gas:
+$Pv/RT\approx0.6<1$.
+
+\begin{finalanswer}
+(a) $v\approx5.7\times10^{-2}\unit{m^3\,kilomole^{-1}}$ \quad (b) $8.8\unit{kilomole}$ \quad (c) $5.3\unit{kilomole}$
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{2-3}{An ideal gas in the process $P = Av$}
+\begin{statement}
+\dade{Ideal gas, initial state $(P_1, v_1, T_1)$; process $P = Av$ with $A$ constant;\quad $T_1 = 200\unit{K}$}
+\khaste{(a) $A$ in terms of $P_1$, $T_1$, $R$; (b) sketch in the $P$--$v$ plane; (c) $T$ when $v$ doubles.}
+\end{statement}
+
+\begin{keyidea}
+Two relations hold at the same time: $Pv = RT$ and $P = Av$. Eliminating $P$ gives the temperature as a function of $v$.
+\end{keyidea}
+
+\band{a} $A = P_1/v_1$ and $v_1 = RT_1/P_1$:\qquad $\boxed{A = \dfrac{P_1^2}{RT_1}}$
+
+\band{b} $P = Av$ is a \textbf{straight line through the origin} that crosses successively hotter isotherms.
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[
+    width=9cm, height=7cm, axis lines=left,
+    xlabel={$v/v_1$}, ylabel={$P/P_1$},
+    xmin=0, xmax=2.6, ymin=0, ymax=3.2, xtick={1,2}, ytick={1,2,3}]
+  \addplot[very thick, cA, domain=0:2.5] {x};
+  \addplot[thick, dashed, cG, domain=0.32:2.6, samples=80] {1/x};
+  \addplot[thick, dashed, cG, domain=1.26:2.6, samples=80] {4/x};
+  \node[font=\footnotesize, above left] at (axis cs:2.6,0.38) {$T_1$};
+  \node[font=\footnotesize, above left] at (axis cs:2.6,1.54) {$4T_1$};
+  \addplot[only marks, mark=*, cB] coordinates {(1,1) (2,2)};
+  \node[right, font=\footnotesize] at (axis cs:1,1) {1 $(v_1,P_1,T_1)$};
+  \node[left,  font=\footnotesize] at (axis cs:2,2) {2 $(2v_1,2P_1,4T_1)$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{The process $P = Av$ and two isotherms.}
+
+\band{c}
+\[ T = \frac{Pv}{R} = \frac{A}{R}v^2\;\Longrightarrow\;\frac{T}{T_1} = \left(\frac{v}{v_1}\right)^2
+   \;\Longrightarrow\;\boxed{T = 4\times200 = 800\unit{K}} \]
+
+% ---------------------------------------------------------------------
+\problem{2-4}{U-tube: evacuating the right arm}
+\begin{statement}
+\dade{U-tube of Fig.~2-18 of the book, cross-section $1\unit{cm^2}$;\quad $P_{\text{atm}} = 750\unit{Torr}$; left arm sealed, right arm to vacuum; $T$ constant}
+\khaste{(a) how far the mercury falls in the left arm; (b) the pressure of the trapped air.}
+\end{statement}
+
+\begin{shakl}
+\begin{tikzpicture}[x=0.5mm, y=0.5mm, >={Stealth[length=1.8mm]}, font=\small]
+  \begin{scope}
+    \utube{50}{50}
+    \draw[<->] (-6,0)  -- (-6,50)  node[midway, left] {50 cm};
+    \draw[<->] (-6,50) -- (-6,100) node[midway, left] {50 cm air};
+    \node[above] at (48.5,132) {open: 750 Torr};
+    \node at (26,-20) {initial};
+  \end{scope}
+  \begin{scope}[xshift=55mm]
+    \utube{25}{75}
+    \draw[cB, dashed] (0,50) -- (52,50);
+    \draw[<->] (-6,25) -- (-6,100) node[midway, left] {75 cm air};
+    \draw[<->] (58,25) -- (58,75)  node[midway, right] {$2x = 50$ cm};
+    \node[above] at (48.5,132) {to pump: vacuum};
+    \node at (26,-20) {final};
+  \end{scope}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{The U-tube in its initial state (left) and the final state of Problem 2-4 (right).}
+
+\begin{keyidea}
+$750\unit{Torr} = 75\unit{cmHg}$. If the left level falls by $x$, the right level rises by $x$ and the
+level difference is $2x$. Because there is vacuum above the right arm, the pressure of the trapped air
+equals a $2x$ column of mercury.
+\end{keyidea}
+
+\band{a}
+\[ \text{Boyle: } P = \frac{75\times50}{50+x},\qquad \text{hydrostatics: } P = 2x \]
+\[ x^2 + 50x - 1875 = 0\;\Longrightarrow\; x = \frac{-50+\sqrt{10000}}{2} = \boxed{25\unit{cm}} \]
+\band{b} \[ P = 2x = 50\unit{cmHg} = \boxed{500\unit{Torr}} \]
+
+% ---------------------------------------------------------------------
+\problem{2-5}{U-tube: heating the trapped air}
+\begin{statement}
+\dade{U-tube of Fig.~2-18 of the book, left arm sealed;\quad $T_0 = 300\unit{K}$;\quad $P_{\text{atm}} = 750\unit{Torr}$; final length of the air column $60\unit{cm}$}
+\khaste{(a) the temperature $T$; (b) the $300\unit{K}$ and $T$ isotherms and the process path in the $P$--$v$ plane.}
+\end{statement}
+
+\begin{keyidea}
+The right arm is open. The air column grows by $10\unit{cm}$, so the mercury level difference is
+$20\unit{cm}$ and the pressure of the trapped air is atmospheric pressure plus this column.
+\end{keyidea}
+
+\band{a}
+\[ P_1 = 75\unit{cmHg},\; L_1 = 50\unit{cm}\;\longrightarrow\; P_2 = 95\unit{cmHg},\; L_2 = 60\unit{cm} \]
+\[ T = 300\times\frac{95\times60}{75\times50} = \boxed{456\unit{K}} \]
+
+\band{b} At every instant $P = 75 + 2(L - 50)$; since $v\propto L$, the path in the $P$--$v$ plane is a
+straight line joining the $300\unit{K}$ isotherm to the $456\unit{K}$ isotherm.
+
+\begin{shakl}
+\begin{tikzpicture}[>={Stealth[length=1.8mm]}, font=\small]
+  \begin{scope}[x=0.5mm, y=0.5mm]
+    \utube{40}{60}
+    \draw[cB, dashed] (0,50) -- (52,50);
+    \draw[<->] (-6,40) -- (-6,100) node[midway, left] {60 cm air};
+    \draw[<->] (58,40) -- (58,60)  node[midway, right] {20 cm};
+    \node[above] at (48.5,132) {open: 750 Torr};
+  \end{scope}
+  \begin{axis}[at={(5cm,0)}, width=8cm, height=7cm,
+      xlabel={$V$ (cm$^3$)}, ylabel={$P$ (cmHg)},
+      xmin=40, xmax=70, ymin=60, ymax=110, grid=major, grid style={cG!18}]
+    \addplot[thick, dashed, cG, domain=40:62.5, samples=60] {3750/x};
+    \addplot[thick, dashed, cG, domain=51.8:70,  samples=60] {5700/x};
+    \node[font=\footnotesize] at (axis cs:44,90) {300 K};
+    \node[font=\footnotesize] at (axis cs:66,90) {456 K};
+    \addplot[very thick, cB, -{Stealth[length=2.4mm]}]
+      coordinates {(50,75) (60,95)};
+    \addplot[only marks, mark=*, cB] coordinates {(50,75) (60,95)};
+    \node[below right, font=\footnotesize] at (axis cs:50,75) {1};
+    \node[above left,  font=\footnotesize] at (axis cs:60,95) {2};
+  \end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{The tube in the final state and the process path in the $P$--$V$ plane.}
+
+% ---------------------------------------------------------------------
+\problem{2-6}{J-tube: height of mercury in the closed arm}
+\begin{statement}
+\dade{J-tube of Fig.~2-19 of the book, uniform cross-section, air initially at atmospheric pressure; mercury poured in until the open arm is full; $T$ constant, air an ideal gas;\quad
+$h_0 = 0.75\unit{m}$,\quad $h_1 = 0.25\unit{m}$,\quad $h_2 = 2.25\unit{m}$}
+\khaste{Height of mercury in the closed arm.}
+\end{statement}
+
+\begin{shakl}
+\begin{tikzpicture}[x=0.5cm, y=0.5cm, >={Stealth[length=1.8mm]}, font=\small]
+  \begin{scope}
+    \fill[cA!8] (0,0) rectangle (0.35,2);
+    \jtube
+    \draw[<->] (-0.4,0) -- (-0.4,2) node[midway, left] {$h_1$};
+    \draw[<->] (2.5,0)  -- (2.5,6)  node[midway, right] {$h_2$};
+    \node at (1,-1.2) {before};
+  \end{scope}
+  \begin{scope}[xshift=4.5cm]
+    \fill[cA!8]  (0,1.45) rectangle (0.35,2);
+    \fill[cG!60] (0,-0.35) rectangle (0.35,1.45);
+    \fill[cG!60] (1.75,-0.35) rectangle (2.1,6);
+    \fill[cG!60] (0,-0.35) rectangle (2.1,0);
+    \jtube
+    \draw[<->] (-0.4,0)    -- (-0.4,1.45) node[midway, left] {$y$};
+    \draw[<->] (-0.4,1.45) -- (-0.4,2)    node[midway, left] {$h_1-y$};
+    \draw[<->] (2.5,0)     -- (2.5,6)     node[midway, right] {$h_2$};
+    \node at (1,-1.2) {after};
+  \end{scope}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{The J-tube before and after mercury is poured in (not to scale).}
+
+\begin{keyidea}
+Write all pressures as ``heights of mercury''. The trapped air goes from length $h_1$ at pressure $h_0$
+to length $h_1 - y$. At the bottom of the tube the pressures on the two sides are equal.
+\end{keyidea}
+
+\[ P = \frac{h_0h_1}{h_1 - y},\qquad P + y = h_0 + h_2
+   \;\Longrightarrow\; y^2 - (h_0+h_1+h_2)\,y + h_1h_2 = 0 \]
+\[ \boxed{y = \tfrac12\Big[(h_0+h_1+h_2) - \sqrt{(h_0+h_1+h_2)^2 - 4h_1h_2}\Big]} \]
+(The other root is larger than $h_1$ and has no physical meaning.) Numerically:
+\[ y = \frac{3.25 - \sqrt{8.3125}}{2}\approx\boxed{0.183\unit{m}} \]
+
+% ---------------------------------------------------------------------
+\problem{2-7}{Diameter of a pumping line at two temperatures}
+\begin{statement}
+\dade{$n$ moles of ideal gas, pumping line of diameter $d$ at $4\unit{K}$}
+\khaste{The diameter needed for the same $n$ at $300\unit{K}$.}
+\end{statement}
+\begin{keyidea}[Key idea and assumptions]
+Assume that the pressure, the flow speed and the pumping time are the same in both cases. The volume
+that passes is proportional to the cross-section of the line, i.e.\ to $d^2$, and the volume of $n$ moles
+at constant pressure is proportional to $T$.
+\end{keyidea}
+\[ \left(\frac{d'}{d}\right)^2 = \frac{300}{4} = 75\;\Longrightarrow\;\boxed{d' = \sqrt{75}\,d\approx8.66\,d} \]
+This is the answer in the book's key.
+\begin{tip}
+If we also assume that the flow speed of the gas grows as $\sqrt T$ (like the thermal speed of the
+molecules), then $(d'/d)^2 = \sqrt{75}$ and $d'\approx2.9\,d$. The book's key uses the simpler assumption above.
+\end{tip}
+
+% ---------------------------------------------------------------------
+\problem{2-8}{Five processes in the $P$--$T$ and $T$--$v$ planes}
+\begin{statement}
+\dade{Five processes $ab$, $bc$, $cd$, $da$, $ac$ for an ideal gas in the $P$--$v$ plane (Fig.~2-20 of the book)}
+\khaste{(a) sketch in $P$--$T$; (b) sketch in $T$--$v$; (c) the points corresponding to $a, b, c, d$ on the $P$--$v$--$T$ surface (Fig.~2-2 of the book).}
+\end{statement}
+\begin{tip}
+Fig.~2-20 shows the four sides of the rectangle $abcd$ and the isotherm $T$ through $a$ and $c$; these are
+the five processes. The points are $a=(v_1,P_2)$, $b=(v_2,P_2)$, $c=(v_2,P_1)$ and $d=(v_1,P_1)$. The book's
+key for Problem 2-9 confirms this: $T_a = T_c = 300\unit{K}$, $T_b = 750\unit{K}$ and $T_d = 120\unit{K}$.
+Fig.~2-20 is a $P$--$v$ plane and the $P$--$v$--$T$ surface of an ideal gas is Fig.~2-2 of the book, so in
+part (c) the points of Fig.~2-20 are carried onto the surface of Fig.~2-2.
+\end{tip}
+
+\begin{keyidea}
+$a$ and $c$ lie on the isotherm $T$. $a\to b$ is isobaric ($P_2$), $b\to c$ isochoric ($v_2$), $c\to d$
+isobaric ($P_1$), $d\to a$ isochoric ($v_1$) and $a\to c$ isothermal. With $Pv = RT$: an isobar is
+horizontal in $P$--$T$ and a line through the origin in $T$--$v$; an isochore is a line through the origin
+in $P$--$T$ and vertical in $T$--$v$; an isotherm is vertical in $P$--$T$ and horizontal in $T$--$v$.
+\end{keyidea}
+
+\[ T_a = T_c = T,\qquad T_b = T\,\frac{P_2}{P_1} > T,\qquad T_d = T\,\frac{P_1}{P_2} < T \]
+
+\begin{shakl}
+\begin{tikzpicture}[scale=0.85, transform shape, font=\small,
+    pt/.style={circle, fill, inner sep=1.5pt},
+    mid/.style={postaction={decorate}, decoration={markings,
+                mark=at position 0.55 with {\arrow{Stealth[length=2.4mm]}}}},
+    isobar/.style={very thick, cA, mid},
+    isochore/.style={very thick, cC, mid},
+    isotherm/.style={very thick, cB, mid}]
+  \begin{scope}[x=0.55cm, y=0.3cm]
+    \draw[->] (0,0) -- (7.5,0) node[right] {$v$};
+    \draw[->] (0,0) -- (0,12)  node[above] {$P$};
+    \coordinate (a) at (2.5,10); \coordinate (b) at (6.25,10);
+    \coordinate (c) at (6.25,4); \coordinate (d) at (2.5,4);
+    \draw[isobar] (a) -- (b);  \draw[isochore] (b) -- (c);
+    \draw[isobar] (c) -- (d);  \draw[isochore] (d) -- (a);
+    \draw[isotherm, domain=2.5:6.25, samples=50] plot (\x, {25/\x});
+    \foreach \p/\pos in {a/above left, b/above right, c/below right, d/below left}
+      \node[pt, label={\pos:$\p$}] at (\p) {};
+    \node[below] at (2.5,0) {$v_1$}; \node[below] at (6.25,0) {$v_2$};
+    \node[left] at (0,4) {$P_1$};    \node[left] at (0,10) {$P_2$};
+  \end{scope}
+  \begin{scope}[xshift=5.5cm, x=0.005cm, y=0.3cm]
+    \draw[->] (0,0) -- (820,0) node[right] {$T$};
+    \draw[->] (0,0) -- (0,12)  node[above] {$P$};
+    \coordinate (a) at (300.7,10); \coordinate (b) at (751.7,10);
+    \coordinate (c) at (300.7,4);  \coordinate (d) at (120.3,4);
+    \draw[densely dotted, cG] (0,0) -- (d)  (0,0) -- (c);
+    \draw[isobar] (a) -- (b);  \draw[isochore] (b) -- (c);
+    \draw[isobar] (c) -- (d);  \draw[isochore] (d) -- (a);
+    \draw[isotherm] (a) -- (c);
+    \foreach \p/\pos in {a/above left, b/above right, c/below right, d/above left}
+      \node[pt, label={\pos:$\p$}] at (\p) {};
+    \node[below] at (120.3,0) {$T_d$}; \node[below] at (300.7,0) {$T$};
+    \node[below] at (751.7,0) {$T_b$};
+    \node[left] at (0,4) {$P_1$};      \node[left] at (0,10) {$P_2$};
+  \end{scope}
+  \begin{scope}[xshift=11cm, x=0.55cm, y=0.0045cm]
+    \draw[->] (0,0) -- (7.5,0) node[right] {$v$};
+    \draw[->] (0,0) -- (0,820) node[above] {$T$};
+    \coordinate (a) at (2.5,300.7);  \coordinate (b) at (6.25,751.7);
+    \coordinate (c) at (6.25,300.7); \coordinate (d) at (2.5,120.3);
+    \draw[densely dotted, cG] (0,0) -- (a)  (0,0) -- (d);
+    \draw[isobar] (a) -- (b);  \draw[isochore] (b) -- (c);
+    \draw[isobar] (c) -- (d);  \draw[isochore] (d) -- (a);
+    \draw[isotherm] (a) -- (c);
+    \foreach \p/\pos in {a/above left, b/above right, c/below right, d/below left}
+      \node[pt, label={\pos:$\p$}] at (\p) {};
+    \node[below] at (2.5,0) {$v_1$};  \node[below] at (6.25,0) {$v_2$};
+    \node[left] at (0,120.3) {$T_d$}; \node[left] at (0,300.7) {$T$};
+    \node[left] at (0,751.7) {$T_b$};
+  \end{scope}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{The five processes in the $P$--$v$, $P$--$T$ and $T$--$v$ planes (with the values of Problem 2-9).
+Blue: isobaric, green: isochoric, red: isothermal. The arrows show an arbitrary direction $a\to b\to c\to d\to a$.}
+
+\band{c}
+On the surface $P = RT/v$ (Fig.~2-2 of the book) three families of lines are drawn: \textbf{isotherms}
+(hyperbolas in planes of constant $T$), \textbf{isobars} and \textbf{isochores} (both straight lines on the
+ideal-gas surface). Every point of the surface is the intersection of one line from each family:
+\begin{itemize}
+\item $a$: intersection of the isobar $P_2$, the isochore $v_1$ and the isotherm $T$;
+\item $b$: intersection of the isobar $P_2$, the isochore $v_2$ and the isotherm $T_b$ (the hottest point);
+\item $c$: intersection of the isobar $P_1$, the isochore $v_2$ and the isotherm $T$;
+\item $d$: intersection of the isobar $P_1$, the isochore $v_1$ and the isotherm $T_d$ (the coldest point).
+\end{itemize}
+So $a$ and $c$ lie on the same isotherm, $b$ on a higher one and $d$ on a lower one.
+\begin{shakl}
+\begin{tikzpicture}[x={(0.62cm,-0.22cm)}, y={(0.055cm,0.05cm)}, z={(0cm,0.36cm)}, font=\small,
+    pt/.style={circle, fill, inner sep=1.5pt}]
+  \draw[->] (0,0,0) -- (8.3,0,0) node[below right] {$v$};
+  \draw[->] (0,0,0) -- (0,72,0) node[above right] {$T$};
+  \draw[->] (0,0,0) -- (0,0,12.5) node[above] {$P$};
+  % isotherms on the surface
+  \foreach \Tiso/\vmin in {10/0.85,25/2.1,40/3.4,62.5/5.2}
+    \draw[cG!70, thin, domain=\vmin:8, samples=40, smooth] plot (\x, \Tiso, {\Tiso/\x});
+  % auxiliary isochores and isobars
+  \draw[cG!70, thin] (2.5,0,0) -- (2.5,30,12);
+  \draw[cG!70, thin] (6.25,0,0) -- (6.25,70,11.2);
+  \draw[cG!70, thin] (1,10,10) -- (7,70,10);
+  \draw[cG!70, thin] (1,4,4) -- (8,32,4);
+  % the five processes
+  \draw[very thick, cA] (2.5,25,10) -- (6.25,62.5,10);
+  \draw[very thick, cC] (6.25,62.5,10) -- (6.25,25,4);
+  \draw[very thick, cA] (6.25,25,4) -- (2.5,10,4);
+  \draw[very thick, cC] (2.5,10,4) -- (2.5,25,10);
+  \draw[very thick, cB, domain=2.5:6.25, samples=40, smooth] plot (\x, 25, {25/\x});
+  \foreach \v/\T/\P/\n/\pos in {2.5/25/10/a/above left, 6.25/62.5/10/b/above right,
+                                6.25/25/4/c/below right, 2.5/10/4/d/below left}
+    \node[pt, label={\pos:$\n$}] at (\v,\T,\P) {};
+  \node[cG, font=\footnotesize, right] at (8,62.5,{62.5/8}) {$T_b$};
+  \node[cG, font=\footnotesize, right] at (8,25,{25/8}) {$T$};
+  \node[cG, font=\footnotesize, right] at (8,10,{10/8}) {$T_d$};
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{The points $a$ to $d$ on the $P$--$v$--$T$ surface of an ideal gas. The grey lines are grid lines of
+the surface (isotherms, isobars and isochores); the colours are as in the previous figure.}
+
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+Point & Isobar & Isochore & Isotherm \\
+\midrule
+$a$ & $P_2$ & $v_1$ & $T$ \\
+$b$ & $P_2$ & $v_2$ & $T_b$ (highest) \\
+$c$ & $P_1$ & $v_2$ & $T$ \\
+$d$ & $P_1$ & $v_1$ & $T_d$ (lowest) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ---------------------------------------------------------------------
+\problem{2-9}{Numerical values for Fig.~2-20 with 4 kilomoles of hydrogen}
+\begin{statement}
+\dade{Fig.~2-20 of the book;\quad $P_2 = 10\times10^5\unit{N\,m^{-2}}$,\quad $P_1 = 4\times10^5\unit{N\,m^{-2}}$,\quad
+$v_1 = 2.5\unit{m^3\,kilomole^{-1}}$;\quad $n = 4$ kilomoles of $\mathrm{H_2}$}
+\khaste{(a) $T$; (b) $v_2$; (c) $T_b$ and $T_d$; (d) $V_a$; (e) the mass of hydrogen.}
+\end{statement}
+\band{a} \[ T = \frac{P_2v_1}{R} = \frac{(10\times10^5)(2.5)}{8314}\approx\boxed{301\unit{K}} \]
+\band{b} \[ v_2 = \frac{P_2v_1}{P_1} = \boxed{6.25\unit{m^3\,kilomole^{-1}}} \]
+\band{c} \[ T_b = \frac{(10\times10^5)(6.25)}{8314}\approx\boxed{752\unit{K}},\qquad
+             T_d = \frac{(4\times10^5)(2.5)}{8314}\approx\boxed{120\unit{K}} \]
+(Check: $T_bT_d = T^2$.)
+\band{d} \[ V = nv_1 = 4\times2.5 = \boxed{10\unit{m^3}} \]
+\band{e} \[ m = 4\times2.016\approx\boxed{8.06\unit{kg}} \]
+\begin{finalanswer}
+(a) $T\approx300\unit{K}$ \quad (b) $v_2 = 6.25\unit{m^3\,kilomole^{-1}}$ \quad (c) $T_b\approx750\unit{K}$,
+$T_d\approx120\unit{K}$ \quad (d) $10\unit{m^3}$ \quad (e) $\approx8\unit{kg}$ (as in the book's key).
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{2-10}{An oxygen tank}
+\begin{statement}
+\dade{$\mathrm{O_2}$ (ideal gas),\quad $V = 0.5\unit{m^3}$,\quad $P = 1.5\times10^6\unit{N\,m^{-2}}$,\quad $t = 20\degC$}
+\khaste{(a) number of kilomoles; (b) mass; (c) $P$ at $500\degC$; (d) kilomoles that can be withdrawn at $20\degC$ before $P$ falls to 10\% of its initial value.}
+\end{statement}
+\begin{keyidea}
+All four parts need only $PV = nRT$, with the absolute temperature $T = 293.15\unit{K}$ and the molecular
+weight of $\mathrm{O_2}$ equal to $32$.
+\end{keyidea}
+\band{a} \[ n = \frac{PV}{RT} = \frac{(1.5\times10^6)(0.5)}{(8314)(293.15)}\approx\boxed{0.308\unit{kilomole}} \]
+\band{b} \[ m = nM = 0.308\times32\approx\boxed{9.86\unit{kg}} \]
+\band{c} Volume and number of moles are constant, so $P\propto T$:
+\[ P = 1.5\times10^6\times\frac{773.15}{293.15}\approx\boxed{3.96\times10^{6}\unit{N\,m^{-2}}} \]
+\band{d} At constant $V$ and $T$, $P\propto n$. When the pressure reaches 10\%, 90\% of the gas has been withdrawn:
+\[ \Delta n = 0.9\times0.308\approx\boxed{0.277\unit{kilomole}} \]
+\begin{finalanswer}
+(a) $0.308\unit{kilomole}$ \quad (b) $9.86\unit{kg}$ \quad (c) $3.96\times10^6\unit{N\,m^{-2}}$ \quad (d) $0.277\unit{kilomole}$
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{2-11}{Air in a cylinder: three paths}
+\begin{statement}
+\dade{Air (ideal gas) in a cylinder with a piston;\quad $P_0 = 2\times10^7\unit{N\,m^{-2}}$,\quad $V_0 = 0.5\unit{m^3}$,\quad $T_0 = 300\unit{K}$}
+\khaste{Final $V$ and $T$ for three paths to $P = 1\times10^7\unit{N\,m^{-2}}$:
+(a) isothermal; (b) isochoric; (d) isochoric to $1.5\times10^7\unit{N\,m^{-2}}$ and then isothermal; (e) sketch all of them in $T$--$V$.}
+\end{statement}
+
+\begin{keyidea}
+Air is an ideal gas of fixed mass, so $PV/T$ stays constant. In each step one of the three variables is
+constant and the other two change by a simple ratio.
+\end{keyidea}
+\band{a} \textbf{Isothermal:} $PV$ is constant:
+\[ V = 0.5\times\frac{2}{1} = \boxed{1.0\unit{m^3}},\quad T = 300\unit{K} \]
+\band{b} \textbf{Isochoric:} $P/T$ is constant:
+\[ T = 300\times\frac12 = \boxed{150\unit{K}},\quad V = 0.5\unit{m^3} \]
+\band{d} \textbf{Isochoric, then isothermal:}
+\[ T = 300\times\frac{1.5}{2} = \boxed{225\unit{K}}\;\longrightarrow\;
+   V = 0.5\times\frac{1.5}{1} = \boxed{0.75\unit{m^3}} \]
+\band{e} All three final states lie on the isobar $10^7\unit{N\,m^{-2}}$, i.e.\ on the line $T = 300\,V$
+($T$ in kelvins and $V$ in $\mathrm{m^3}$). Isothermal steps are horizontal and isochoric steps vertical.
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis,
+    width=10.5cm, height=7.5cm, axis lines=left,
+    xlabel={$V$ (m$^3$)}, ylabel={$T$ (K)},
+    xmin=0, xmax=1.2, ymin=0, ymax=360,
+    xtick={0.25,0.5,0.75,1.0}, ytick={150,225,300}]
+  \addplot[solaux, domain=0:1.15] {300*x};
+  \node[font=\footnotesize, cG, rotate=33, anchor=south] at (axis cs:0.35,105) {$P=10^7$ N\,m$^{-2}$};
+  \draw[->, very thick, cA] (axis cs:0.5,300) -- (axis cs:0.995,300);
+  \draw[->, very thick, cC] (axis cs:0.5,300) -- (axis cs:0.5,152);
+  \draw[->, very thick, cB] (axis cs:0.515,294) -- (axis cs:0.515,225) -- (axis cs:0.745,225);
+  \node[soldot, fill=black] at (axis cs:0.5,300) {};
+  \node[above left,  font=\footnotesize] at (axis cs:0.5,300)  {start};
+  \node[above,       font=\footnotesize, cA] at (axis cs:1.0,300)  {(a)};
+  \node[left,        font=\footnotesize, cC] at (axis cs:0.5,150)  {(b)};
+  \node[below right, font=\footnotesize, cB] at (axis cs:0.75,225) {(d)};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{The three paths in the $T$--$V$ plane; all end on the isobar $10^7\unit{N\,m^{-2}}$. The labels match the parts of the problem.}
+\begin{finalanswer}
+(a) $1\unit{m^3}$ and $300\unit{K}$ \quad (b) $150\unit{K}$ and $0.5\unit{m^3}$ \quad (d) $225\unit{K}$ and $0.75\unit{m^3}$
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{2-12}{Dalton's law and partial pressure}
+\begin{statement}
+\dade{Volume $V$, temperature $T$; $n_A$ and $n_B$ moles of two non-reacting ideal gases}
+\khaste{(a) $P = P_A + P_B$; (b) $P_A = x_A P$.}
+\end{statement}
+\begin{keyidea}
+The partial pressure $P_A$ is the pressure gas $A$ would have if it filled the same volume
+\textbf{alone} at the same temperature. For an ideal gas the equation of state depends only on the
+total number of moles.
+\end{keyidea}
+
+\begin{shakl}
+\begin{tikzpicture}[font=\small,
+    box/.style={draw, very thick, fill=cA!3, minimum width=2.6cm, minimum height=2.2cm},
+    A/.style={circle, fill=cB, inner sep=1.6pt},
+    B/.style={circle, fill=cA, inner sep=1.6pt}]
+  \node[box, label=above:{$A$ alone}, label=below:{$P_A = n_A RT/V$}] at (0,0) {};
+  \node at (1.75,0) {\Large $+$};
+  \node[box, label=above:{$B$ alone}, label=below:{$P_B = n_B RT/V$}] at (3.5,0) {};
+  \node at (5.25,0) {\Large $=$};
+  \node[box, label=above:{mixture}, label=below:{$P = P_A + P_B$}] at (7,0) {};
+  \foreach \x/\y in {-0.8/0.6, -0.2/-0.5, 0.5/0.3, 0.9/-0.7, -0.6/-0.2, 0.2/0.8} {
+    \node[A] at (\x,\y) {};  \node[A] at (7+\x,\y) {}; }
+  \foreach \x/\y in {-0.9/-0.8, -0.3/0.2, 0.4/-0.3, 0.8/0.7, 0.0/-0.8, -0.7/0.9, 0.6/0.0, -0.1/0.5} {
+    \node[B] at (3.5+\x,\y) {};  \node[B] at (7+\x,\y) {}; }
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{The pressure of the mixture is the sum of the partial pressures.}
+
+\band{a}
+\[ P_A = \frac{n_ART}{V},\quad P_B = \frac{n_BRT}{V},\quad
+   P = \frac{(n_A+n_B)RT}{V} = \frac{n_ART}{V} + \frac{n_BRT}{V}
+   \;\Longrightarrow\;\boxed{P = P_A + P_B} \]
+\band{b}
+\[ \frac{P_A}{P} = \frac{n_A}{n_A+n_B}\equiv x_A\;\Longrightarrow\;\boxed{P_A = x_AP,\quad P_B = x_BP,\quad x_A + x_B = 1} \]
+
+% ---------------------------------------------------------------------
+\problem{2-13}{Degree of dissociation of iodine vapor}
+\begin{statement}
+\dade{Degree of dissociation $\delta = m_1/m$ (mass fraction of the monatomic part); $M_2$ molecular weight of the diatomic part; data for iodine:}
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$t$ ($^\circ$C) & $800$ & $1000$ & $1200$ \\
+$PV/m$ ($\mathrm{J\,kg^{-1}}$) & $3.72\times10^4$ & $5.08\times10^4$ & $7.30\times10^4$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\khaste{(a) proof of $PV = (\delta+1)(m/M_2)RT$ using Dalton's law; (b) $\delta$ as a function of $t$ and its plot.}
+\end{statement}
+\begin{keyidea}
+Each dissociated molecule gives two particles; the total mass is fixed but the number of moles grows. $M_1 = M_2/2$.
+\end{keyidea}
+\band{a}
+\[ n_1 = \frac{\delta m}{M_2/2} = \frac{2\delta m}{M_2},\quad n_2 = \frac{(1-\delta)m}{M_2}
+   \;\Longrightarrow\; n = (1+\delta)\frac{m}{M_2}
+   \;\Longrightarrow\;\boxed{PV = (\delta+1)\frac{m}{M_2}RT} \]
+\band{b} $\delta = \dfrac{PV}{m}\cdot\dfrac{M_2}{RT} - 1$ with $M_2 = 253.8$:
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$t$ ($^\circ$C) & $T$ (K) & $PVM_2/mRT$ & $\delta$ \\
+\midrule
+$800$  & $1073.15$ & $1.058$ & $0.058$ \\
+$1000$ & $1273.15$ & $1.218$ & $0.218$ \\
+$1200$ & $1473.15$ & $1.513$ & $0.513$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[
+    width=9cm, height=6.5cm, xlabel={$t$ ($^\circ$C)}, ylabel={$\delta$},
+    xmin=700, xmax=1300, ymin=0, ymax=0.6, grid=major, grid style={cG!18},
+    nodes near coords, point meta=explicit symbolic,
+    every node near coord/.append style={font=\footnotesize, anchor=south east}]
+  \addplot[very thick, cA, mark=*, mark options={cB}, smooth]
+    coordinates {(800,0.058) [0.058] (1000,0.218) [0.218] (1200,0.513) [0.513]};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{Degree of dissociation of iodine vapor against temperature.}
+\begin{finalanswer}
+$\delta\approx0.06$ at $800\degC$, $0.22$ at $1000\degC$ and $0.51$ at $1200\degC$ (as in the book's key). Dissociation
+rises rapidly with temperature.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{2-14}{Pressure of $\mathrm{CO_2}$: ideal gas and van der Waals}
+\begin{statement}
+\dade{$\mathrm{CO_2}$,\quad $t = 137\degC$,\quad $v = 0.0700\unit{m^3\,kilomole^{-1}}$}
+\khaste{$P$ from (a) the ideal gas; (b) van der Waals; (c) $Pv/T$ for both and comparison with Fig.~2-1 of the book.}
+\end{statement}
+\begin{keyidea}
+\[ P = \frac{RT}{v-b} - \frac{a}{v^2} \]
+Constants for $\mathrm{CO_2}$ from Table 2-1 of the book: $a = 366\times10^3\unit{J\,m^3\,kilomole^{-2}}$ and
+$b = 0.0429\unit{m^3\,kilomole^{-1}}$. The absolute temperature is $T = 410.15\unit{K}$.
+\end{keyidea}
+\band{a} $RT = 8314\times410.15 = 3.410\times10^6\unit{J\,kilomole^{-1}}$:
+\[ P = \frac{RT}{v} = \frac{3.410\times10^6}{0.0700}\approx\boxed{4.87\times10^{7}\unit{N\,m^{-2}}} \]
+\band{b} Compute the two terms separately:
+\[ \frac{RT}{v-b} = \frac{3.410\times10^6}{0.0271} = 12.58\times10^7,\qquad
+   \frac{a}{v^2} = \frac{3.66\times10^5}{0.0049} = 7.47\times10^7 \]
+\[ P\approx\boxed{5.11\times10^{7}\unit{N\,m^{-2}}} \]
+The molecular-volume term ($b$) raises the pressure by a factor of about 2.6, and the attraction term
+($a/v^2$) cancels most of this increase. The result is only about 5\% above the ideal gas.
+\band{c} \textbf{Calculated values:}
+\[ \text{ideal: } \frac{Pv}{T} = R = 8.31\times10^3,\qquad
+   \text{van der Waals: } \frac{(5.11\times10^7)(0.0700)}{410.15}\approx8.72\times10^3\quad
+   \mathrm{J\,kilomole^{-1}\,K^{-1}} \]
+\textbf{Experimental values from Fig.~2-1.} On the curve $T_2 = 137\degC$ at the same two pressures we read
+\[ P = 4.87\times10^7:\;\; \frac{Pv}{T}\approx7.5\times10^3,\qquad
+   P = 5.11\times10^7:\;\; \frac{Pv}{T}\approx7.7\times10^3 . \]
+Both calculated values are higher than experiment: the ideal gas by about 11\% and van der Waals by about
+14\%. So at this high density (about $630\unit{kg\,m^{-3}}$, close to a liquid density) the van der Waals
+equation does even worse than the ideal gas.
+
+\textbf{A more precise comparison at the same specific volume.} The real gas at $v = 0.0700$ is the point on
+the $T_2$ curve where
+\[ \frac{Pv}{T} = \frac{0.0700}{410.15}\,P = 1.71\times10^{-4}\,P . \]
+This is a straight line through the origin. Its intersection with the $T_2$ curve gives the real pressure:
+\[ P_{\text{exp}}\approx4.0\times10^{7}\unit{N\,m^{-2}},\qquad \left(\frac{Pv}{T}\right)_{\text{exp}}\approx6.8\times10^{3}\approx0.82R . \]
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis,
+    width=10.5cm, height=7cm,
+    xlabel={$P$ ($10^7$ N\,m$^{-2}$)},
+    ylabel={$Pv/T$ ($10^3$ J\,kilomole$^{-1}$\,K$^{-1}$)},
+    xmin=0, xmax=6, ymin=4, ymax=10, xtick={0,1,...,6}, ytick={4,5,...,10},
+    legend pos=north west, legend cell align=left]
+  \addplot[line width=1.1pt, cB, smooth] coordinates
+    {(0,8.31) (1,6.6) (2,5.5) (3,5.9) (4,6.8) (5,7.6) (6,8.08)};
+  \addlegendentry{$T_2 = 410$ K (experiment)}
+  \addplot[line width=0.9pt, cC, domain=2.5:5.8] {1.707*x};
+  \addlegendentry{$v = 0.0700$: $Pv/T = 1.71\,P$}
+  \addplot[solaux, domain=0:6, forget plot] {8.31};
+  \addplot[only marks, mark=square*, mark size=2.2pt, cA] coordinates {(4.87,8.31) (5.11,8.72)};
+  \addlegendentry{calculated (ideal, vdW)}
+  \node[soldot] at (axis cs:4.0,6.83) {};
+  \node[below right, font=\footnotesize] at (axis cs:4.0,6.83) {real: $(4.0,\,6.8)$};
+  \node[above left, font=\footnotesize, cA] at (axis cs:4.87,8.31) {ideal};
+  \node[above, font=\footnotesize, cA] at (axis cs:5.11,8.72) {vdW};
+  \draw[densely dotted, cB] (axis cs:4.87,7.5) -- (axis cs:4.87,8.31);
+  \draw[densely dotted, cB] (axis cs:5.11,7.7) -- (axis cs:5.11,8.72);
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{Comparison with experiment. The squares are the calculated values and the dotted lines show their
+distance from the experimental curve at the same pressure. The real state at this specific volume is where
+the green line meets the curve.}
+\begin{tip}
+The book's key gives only the calculated values: $8.31\times10^3$ and $8.70\times10^3$. The difference from
+$8.72$ comes from rounding $R$ and $T$. The experimental numbers are read from a graph and are accurate to
+about $\pm0.2\times10^3$.
+\end{tip}
+\begin{finalanswer}
+(a) $4.87\times10^7\unit{N\,m^{-2}}$ \quad (b) $5.11\times10^7\unit{N\,m^{-2}}$ \quad
+(c) $Pv/T = 8.31\times10^3$ and $8.72\times10^3$, against an experimental value of about $7.5\times10^3$ to $7.7\times10^3$ at the same pressures.
+At the same specific volume the real pressure is about $4.0\times10^7\unit{N\,m^{-2}}$.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{2-15}{Isothermal compression of water vapor at $-10\degC$}
+\begin{statement}
+\dade{Water vapor in a cylinder with a piston,\quad $t = -10\degC$ (Fig.~2-10 of the book)}
+\khaste{Description of the changes during isothermal compression and a roughly-to-scale sketch in $P$--$v$.}
+\end{statement}
+\begin{keyidea}
+$-10\degC = 263.15\unit{K}$ is below the triple point of water ($273.16\unit{K}$). So on compression the vapor
+turns directly into \textbf{ice} without passing through the liquid. Water has two unusual properties that
+determine the rest of the path:
+\begin{itemize}
+\item Ordinary ice (ice I) is \textbf{less dense} than liquid water. So the melting curve has a negative slope
+      and enough pressure \textbf{melts} ice below zero.
+\item At high pressures there are several other crystal forms (ices III, V, VI and VII), each denser than the previous one.
+\end{itemize}
+At every phase transition the isotherm is a \textbf{horizontal line} in the $P$--$v$ plane: the pressure stays
+constant and the volume decreases until the previous phase is used up.
+\end{keyidea}
+
+\band{1} \textbf{Vapor.} $P$ rises roughly as $1/v$, as for an ideal gas:
+$Pv\approx RT = 8314\times263.15 = 2.19\times10^6\unit{J\,kilomole^{-1}}$.
+
+\band{2} \textbf{Direct condensation to ice I.} At the vapor pressure of ice at $-10\degC$,
+\[ P\approx260\unit{N\,m^{-2}}\ (\approx2\unit{Torr}),\qquad v_{\text{vapor}}\approx\frac{RT}{P}\approx8.4\times10^3\unit{m^3\,kilomole^{-1}}, \]
+ice crystals form on the walls. The pressure stays constant until all the vapor has become ice
+($v_{\text{ice}}\approx0.0196\unit{m^3\,kilomole^{-1}}$). In this step the volume falls by a factor of about $4\times10^5$.
+
+\band{3} \textbf{Ice I.} Ice is nearly incompressible; the pressure rises enormously for a small decrease in volume (an almost vertical curve).
+
+\band{4} \textbf{Pressure melting.} At about $1.1\times10^8\unit{N\,m^{-2}}$ ($\approx1100\unit{atm}$) ice I begins to melt at the same
+$-10\degC$. Because the liquid is denser, the volume falls at constant pressure from about $0.0194$ to $0.0172$.
+
+\band{5} \textbf{Liquid water.} The liquid is compressed and the pressure rises steeply.
+
+\band{6} \textbf{Freezing to ice V.} At about $4.5\times10^8\unit{N\,m^{-2}}$ the liquid freezes again, this time to ice V
+($v\approx0.0154\to0.0145$). At $-10\degC$ the isotherm does not pass the ice III region, since that region borders the
+liquid only between about $-22$ and $-17\degC$.
+
+\band{7} \textbf{Ice V $\to$ ice VI.} At about $6.2\times10^8\unit{N\,m^{-2}}$ a solid--solid transition occurs ($v\approx0.0144\to0.0138$).
+
+\band{8} \textbf{Ice VI $\to$ ice VII.} At about $2\times10^9\unit{N\,m^{-2}}$ ($\approx20000\unit{atm}$) the last transition shown in
+the book's figure occurs ($v\approx0.0124\to0.0113$). (In modern data, the stable form of this phase below about $5\degC$ is
+called ice VIII.)
+
+\begin{center}
+\small
+\begin{tabular}{cccc}
+\toprule
+Transition & $P$ ($\mathrm{N\,m^{-2}}$) & $v$ before and after ($\mathrm{m^3\,kilomole^{-1}}$) & Volume change \\
+\midrule
+vapor $\to$ ice I & $2.6\times10^{2}$ & $8.4\times10^3\to0.0196$ & very large decrease \\
+ice I $\to$ liquid & $1.1\times10^{8}$ & $0.0194\to0.0172$ & decrease ($\approx11\%$) \\
+liquid $\to$ ice V & $4.5\times10^{8}$ & $0.0154\to0.0145$ & decrease \\
+ice V $\to$ ice VI & $6.2\times10^{8}$ & $0.0144\to0.0138$ & decrease \\
+ice VI $\to$ ice VII & $\approx2\times10^{9}$ & $0.0124\to0.0113$ & decrease \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Drawing ``to scale''.} The pressure ranges from about $10^2$ to $10^{10}\unit{N\,m^{-2}}$ and the volume from about $10^4$ to
+$10^{-2}$, so it cannot be drawn on linear axes. The left figure uses logarithmic scales on both axes. The right figure magnifies
+the solid and liquid part with a linear $v$ axis, since all the transitions after step 2 occur in the narrow range $0.011$ to $0.020$.
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{loglogaxis}[solaxis,
+    width=8.2cm, height=7.4cm,
+    xlabel={$v$ (m$^3$\,kilomole$^{-1}$)}, ylabel={$P$ (N\,m$^{-2}$)},
+    xmin=0.005, xmax=3e4, ymin=50, ymax=1e10]
+  \addplot[line width=1.1pt, cA, domain=8.4e3:2.5e4, samples=10] {2.19e6/x};
+  \addplot[line width=1.1pt, cB] coordinates {(8.4e3,260) (0.0196,260)};
+  \addplot[line width=1.1pt, cC] coordinates
+    {(0.0196,260) (0.0194,1.1e8) (0.0172,1.1e8) (0.0154,4.5e8) (0.0145,4.5e8)
+     (0.0144,6.2e8) (0.0138,6.2e8) (0.0124,2e9) (0.0113,2e9) (0.0108,6e9)};
+  \draw[solaux] (axis cs:0.009,1e2) rectangle (axis cs:0.022,9e9);
+  \node[font=\footnotesize, cA, above] at (axis cs:9e3,400) {vapor};
+  \node[font=\footnotesize, cB, below] at (axis cs:10,260) {vapor $\to$ ice I};
+  \node[font=\footnotesize, cB, above] at (axis cs:10,260) {$P\approx 260$ N\,m$^{-2}$};
+  \node[font=\footnotesize, cG, right] at (axis cs:0.022,3e6) {see right};
+\end{loglogaxis}
+\end{tikzpicture}\quad
+\begin{tikzpicture}
+\begin{semilogyaxis}[solaxis,
+    width=7.4cm, height=7.4cm,
+    xlabel={$v$ (m$^3$\,kilomole$^{-1}$)},
+    xmin=0.0105, xmax=0.0205, ymin=50, ymax=1e10,
+    xtick={0.011,0.013,0.015,0.017,0.019},
+    xticklabel style={/pgf/number format/fixed, /pgf/number format/precision=3}]
+  \addplot[line width=1.1pt, cB] coordinates {(0.0205,260) (0.0196,260)};
+  \addplot[line width=1.1pt, cC] coordinates {(0.0196,260) (0.0194,1.1e8)};
+  \addplot[line width=1.1pt, cB] coordinates {(0.0194,1.1e8) (0.0172,1.1e8)};
+  \addplot[line width=1.1pt, cD] coordinates {(0.0172,1.1e8) (0.0154,4.5e8)};
+  \addplot[line width=1.1pt, cB] coordinates {(0.0154,4.5e8) (0.0145,4.5e8)};
+  \addplot[line width=1.1pt, cC] coordinates {(0.0145,4.5e8) (0.0144,6.2e8)};
+  \addplot[line width=1.1pt, cB] coordinates {(0.0144,6.2e8) (0.0138,6.2e8)};
+  \addplot[line width=1.1pt, cC] coordinates {(0.0138,6.2e8) (0.0124,2e9)};
+  \addplot[line width=1.1pt, cB] coordinates {(0.0124,2e9) (0.0113,2e9)};
+  \addplot[line width=1.1pt, cC] coordinates {(0.0113,2e9) (0.0108,6e9)};
+  \node[font=\footnotesize, cC, left]  at (axis cs:0.0194,3e5) {ice I};
+  \node[font=\footnotesize, cB, above] at (axis cs:0.0183,1.1e8) {melting};
+  \node[font=\footnotesize, cD, right] at (axis cs:0.0164,2.3e8) {liquid};
+  \node[font=\footnotesize, cB, below] at (axis cs:0.0150,4.5e8) {L$\to$V};
+  \node[font=\footnotesize, cC, right] at (axis cs:0.0145,5.3e8) {V};
+  \node[font=\footnotesize, cB, above] at (axis cs:0.0141,6.2e8) {V$\to$VI};
+  \node[font=\footnotesize, cC, right] at (axis cs:0.0131,1.1e9) {VI};
+  \node[font=\footnotesize, cB, above] at (axis cs:0.01185,2e9) {VI$\to$VII};
+  \node[font=\footnotesize, cC, right] at (axis cs:0.0110,4e9) {VII};
+\end{semilogyaxis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{The $-10\degC$ isotherm of water. Left: the whole path on logarithmic axes. Right: magnification of the dashed
+rectangle with a linear $v$ axis. Horizontal (red) segments are phase transitions; green, solid phases; amber, liquid water.}
+
+\begin{finalanswer}
+Vapor $\to$ direct condensation to ice I at $\approx260\unit{N\,m^{-2}}$ $\to$ ice I $\to$ pressure melting at $\approx1.1\times10^8$
+(with a decrease in volume) $\to$ liquid water $\to$ freezing to ice V at $\approx4.5\times10^8$ $\to$ ice VI from $\approx6.2\times10^8$ $\to$
+ice VII from $\approx2\times10^9\unit{N\,m^{-2}}$. At each transition the pressure is constant and the volume decreases.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{2-16}{The $P$--$v$ diagram of $\mathrm{CO_2}$ and heating solid $\mathrm{CO_2}$}
+\begin{statement}
+\dade{$\mathrm{CO_2}$:\quad $T_c = 304.2\unit{K}$,\quad $P_c = 73.0\times10^5\unit{N\,m^{-2}}$,\quad $v_c = 0.094\unit{m^3\,kilomole^{-1}}$;\\
+at $299\unit{K}$:\quad $P_{\text{vap}} = 66\times10^5\unit{N\,m^{-2}}$,\quad $v_\ell = 0.063$,\quad $v_g = 0.2\unit{m^3\,kilomole^{-1}}$;\\
+triple point:\quad $T = 216\unit{K}$,\quad $P = 5.1\times10^5\unit{N\,m^{-2}}$,\quad $v_s = 0.029$,\quad $v_\ell = 0.037\unit{m^3\,kilomole^{-1}}$;\\
+for part (b): one mole of solid in a container with $P = 7\times10^7\,V$, slowly heated to $310\unit{K}$}
+\khaste{(a) $P$--$v$ diagram (the counterpart of Fig.~2-5 of the book); (b) description of the changes in the contents of the container.}
+\end{statement}
+
+\begin{center}
+\small
+\textbf{\color{cA}Critical constants (Table 2-3 of the book)}, with a computed column $Z_c = P_cv_c/RT_c$\par\smallskip
+\begin{tabular}{lcccc}
+\toprule
+Substance & $T_c$ (K) & $P_c$ ($10^5$ N\,m$^{-2}$) & $v_c$ (m$^3$\,kilomole$^{-1}$) & $Z_c$ \\
+\midrule
+Helium 4 & $5.25$ & $2.26$\,$^{*}$ & $0.0578$ & $0.30$ \\
+Helium 3 & $3.34$ & $1.15$ & $0.0726$ & $0.30$ \\
+Hydrogen & $33.3$ & $12.8$ & $0.0650$ & $0.30$ \\
+Nitrogen & $126.2$ & $33.6$ & $0.0901$ & $0.29$ \\
+Oxygen & $154.8$ & $50.2$ & $0.078$ & $0.30$ \\
+Ammonia & $405.5$ & $111.0$ & $0.0725$ & $0.24$ \\
+Freon 12 & $384.7$ & $39.7$ & $0.218$ & $0.27$ \\
+\textbf{Carbon dioxide} & $\mathbf{304.2}$ & $\mathbf{73.0}$ & $\mathbf{0.094}$ & $\mathbf{0.27}$ \\
+Sulfur dioxide & $430.7$ & $77.8$ & $0.122$ & $0.27$ \\
+Water & $647.4$ & $209.0$ & $0.056$ & $0.22$ \\
+Carbon disulfide & $552$ & $78$ & $0.170$ & $0.29$ \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+{\footnotesize $^{*}$ The scanned copy reads $1.16$, but the standard value is $2.26\times10^5$, which gives $Z_c = 0.30$ (with $1.16$,
+$Z_c$ would be $0.15$, inconsistent with every other gas). Check against your printed copy.}
+\end{center}
+\begin{tip}
+The last column shows that $Z_c$ lies in the narrow range $0.22$ to $0.30$ for all gases, while the van der Waals equation
+predicts the constant value $3/8 = 0.375$ (Problems 2-28 and 2-29). Simple gases (helium, hydrogen, nitrogen, oxygen) are
+near $0.29$ to $0.30$ and polar molecules (water, ammonia) have the lowest values. For water the modern value is
+$P_c = 220.6\times10^5\unit{N\,m^{-2}}$, which gives $Z_c = 0.23$.
+\end{tip}
+
+\begin{keyidea}
+$v_s = 0.029 < v_l = 0.037$, so $\mathrm{CO_2}$ contracts on freezing and its diagram has the same shape as
+Fig.~2-5. For one kilomole $v = V$, so the path of part (b) is the straight line $P = 7\times10^7\,v$ through the origin.
+\end{keyidea}
+
+\begin{tip}
+The problem says ``one mole'', but the book's specific volumes are per kilomole and the solution uses
+\textbf{one kilomole}. With this assumption the path crosses the middle of the $299\unit{K}$ two-phase line and
+passes close to the critical point.
+\end{tip}
+
+\band{a} The vapor volume at the triple point is not given and is estimated with the ideal-gas approximation:
+$v\approx RT/P = (8314)(216)/(5.1\times10^5)\approx3.5\unit{m^3\,kilomole^{-1}}$.
+\begin{shakl}
+\begin{tikzpicture}
+\begin{loglogaxis}[
+    width=11cm, height=8cm,
+    xlabel={$v$ (m$^3$\,kilomole$^{-1}$)}, ylabel={$P$ (N\,m$^{-2}$)},
+    xmin=0.02, xmax=5, ymin=1e5, ymax=2e7,
+    grid=major, grid style={cG!18}]
+  \addplot[very thick, cA, smooth] coordinates
+    {(0.037,5.1e5) (0.0426,1.79e6) (0.0475,3.49e6) (0.055,5.2e6) (0.063,6.6e6) (0.094,7.3e6)};
+  \addplot[very thick, cA, smooth] coordinates
+    {(0.094,7.3e6) (0.2,6.6e6) (0.251,5.2e6) (0.451,3.49e6) (0.944,1.79e6) (3.5,5.1e5)};
+  \addplot[very thick, cC] coordinates {(0.029,5.1e5) (0.0288,2e7)};
+  \addplot[very thick, cC] coordinates {(0.037,5.1e5) (0.0362,2e7)};
+  \addplot[very thick, cC] coordinates {(0.029,5.1e5) (0.0289,1e5)};
+  \addplot[very thick, black] coordinates {(0.029,5.1e5) (3.5,5.1e5)};
+  \addplot[thick, dashed, cA] coordinates {(0.063,6.6e6) (0.2,6.6e6)};
+  \addplot[very thick, cB, domain=0.028:0.12, samples=2] {7e7*x};
+  \addplot[only marks, mark=*, mark size=1.8pt, cB] coordinates
+    {(0.029,2.03e6) (0.037,2.59e6) (0.046,3.22e6) (0.0943,6.6e6) (0.104,7.3e6) (0.115,8.05e6)};
+  \node[font=\scriptsize, cB, above left] at (axis cs:0.029,2.03e6) {1};
+  \node[font=\scriptsize, cB, above left] at (axis cs:0.037,2.59e6) {2};
+  \node[font=\scriptsize, cB, above left] at (axis cs:0.046,3.22e6) {3};
+  \node[font=\scriptsize, cB, above left] at (axis cs:0.0943,6.6e6) {4};
+  \node[font=\scriptsize, cB, above left] at (axis cs:0.104,7.3e6) {5};
+  \node[font=\scriptsize, cB, above left] at (axis cs:0.115,8.05e6) {6};
+  \fill (axis cs:0.094,7.3e6) circle (2pt);
+  \node[font=\footnotesize, above] at (axis cs:0.094,7.6e6) {C};
+  \node[font=\footnotesize] at (axis cs:0.0235,4e6) {S};
+  \node[font=\footnotesize, rotate=90] at (axis cs:0.0325,1.0e6) {S+L};
+  \node[font=\footnotesize] at (axis cs:0.05,1.3e7) {L};
+  \node[font=\footnotesize] at (axis cs:0.22,2.6e6) {L+V};
+  \node[font=\footnotesize] at (axis cs:2,2.5e6) {V};
+  \node[font=\footnotesize] at (axis cs:0.3,2.5e5) {S+V};
+  \node[font=\footnotesize, above] at (axis cs:1.2,5.1e5) {triple line, 216 K};
+  \node[font=\footnotesize, below] at (axis cs:0.112,6.6e6) {299 K};
+  \node[font=\footnotesize, cB, right] at (axis cs:0.12,9e6) {$P = 7\times10^7\,v$};
+\end{loglogaxis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{$P$--$v$ diagram of $\mathrm{CO_2}$ (logarithmic, approximate). The points at $250$, $273$ and
+$290\unit{K}$ on the saturation curve are from real data. The red line is the path of part (b).}
+
+The triple-point pressure ($\approx5\unit{atm}$) is above $1\unit{atm}$, so $\mathrm{CO_2}$ does not liquefy at
+atmospheric pressure and dry ice sublimes directly. Also
+$P_cv_c/RT_c = (73\times10^5)(0.094)/(8314\times304.2)\approx0.27$, far from the van der Waals value $3/8$.
+
+\band{b} The state moves along the line $P = 7\times10^7\,v$ towards larger $v$ (numbers as in the figure):
+\begin{enumerate}
+\item \textbf{Solid:} $P\approx7\times10^7\times0.029\approx2.0\times10^6\unit{N\,m^{-2}}$, above the triple-point
+pressure; the solid does not sublime.
+\item \textbf{Melting} at about $217\unit{K}$: $v$ from $0.029$ to $0.037$ and $P$ up to about $2.6\times10^6$.
+\item \textbf{Liquid only:} the container is full of liquid, which expands to about $v\approx0.046$ and $P\approx3.2\times10^6$.
+\item \textbf{Boiling} from about $270\unit{K}$ (estimate). At $299\unit{K}$,
+$v = 66\times10^5/7\times10^7 = 0.0943$:
+\[ x = \frac{0.0943-0.063}{0.2-0.063}\approx0.23,\qquad
+   \text{volume fraction of liquid} = \frac{(0.77)(0.063)}{0.0943}\approx0.51 \]
+\item \textbf{Near the critical point:} at $v_c$ the line's pressure is $6.6\times10^6$ (a little below $P_c$), and at
+$P = P_c$, $v = 0.104$. The path passes close to the critical point, slightly on the vapor side: critical opalescence and
+disappearance of the meniscus at about $304\unit{K}$.
+\item \textbf{Supercritical fluid} up to $310\unit{K}$. Van der Waals estimate: $v\approx0.115$,
+$P\approx8.1\times10^6\unit{N\,m^{-2}}$. An ideal gas would give $v\approx0.19$ and $P\approx1.3\times10^7$.
+\end{enumerate}
+
+\begin{finalanswer}
+Solid $\to$ melting ($\approx217\unit{K}$) $\to$ liquid $\to$ liquid + vapor; at $299\unit{K}$: $x\approx0.23$ with
+liquid filling half the container $\to$ the meniscus disappears near $304\unit{K}$ $\to$ supercritical fluid
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{2-17}{An isotropic solid: $\beta = 3\alpha$}
+\begin{statement}
+\khaste{Proof that $\beta = 3\alpha$ for an isotropic solid.}
+\end{statement}
+\begin{keyidea}
+$\beta = \frac1V\pd{V}{T}{P}$ and $\alpha = \frac1L\pd{L}{T}{P}$. In an isotropic body all linear dimensions
+expand with the same coefficient $\alpha$.
+\end{keyidea}
+For a cube $V = L^3$:
+\[ \pd{V}{T}{P} = 3L^2\pd{L}{T}{P}\;\Longrightarrow\;
+   \frac1V\pd{V}{T}{P} = 3\cdot\frac1L\pd{L}{T}{P}\;\Longrightarrow\;\boxed{\beta = 3\alpha} \]
+\begin{shakl}
+\begin{tikzpicture}[x={(1cm,0)}, y={(0,1cm)}, z={(0.5cm,0.35cm)}, font=\small]
+  \def\s{3.6}
+  \draw[cB, thick, dashed]
+    (0,0,0) -- (\s,0,0) -- (\s,\s,0) -- (0,\s,0) -- cycle
+    (\s,0,0) -- (\s,0,\s) -- (\s,\s,\s) -- (\s,\s,0)
+    (0,\s,0) -- (0,\s,\s) -- (\s,\s,\s);
+  \def\c{3}
+  \filldraw[fill=cA!8, draw=cA, very thick]
+    (0,0,0) -- (\c,0,0) -- (\c,\c,0) -- (0,\c,0) -- cycle;
+  \filldraw[fill=cA!14, draw=cA, very thick]
+    (\c,0,0) -- (\c,0,\c) -- (\c,\c,\c) -- (\c,\c,0) -- cycle;
+  \filldraw[fill=cA!4, draw=cA, very thick]
+    (0,\c,0) -- (0,\c,\c) -- (\c,\c,\c) -- (\c,\c,0) -- cycle;
+  \draw[<->] (0,-0.35,0) -- (\c,-0.35,0) node[midway, below] {$L$};
+  \draw[<->, cB] (-0.35,0,0) -- (-0.35,\s,0)
+    node[midway, left] {$L(1+\alpha\,\Delta T)$};
+  \node[align=left, right] at (4.6,1.6,0)
+    {$V = L^3$\\[2pt] $V' = L^3(1+\alpha\,\Delta T)^3$\\[2pt] $\phantom{V'}\approx V(1+3\alpha\,\Delta T)$};
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{A cube before and after heating.}
+For an arbitrary shape: build the body out of small cubes. All lengths are multiplied by $\lambda = 1+\alpha\Delta T$
+and the volume by $\lambda^3$:
+\[ \frac{\Delta V}{V} = (1+\alpha\Delta T)^3 - 1 = 3\alpha\Delta T + 3\alpha^2\Delta T^2 + \alpha^3\Delta T^3
+   \;\xrightarrow{\;\Delta T\to0\;}\; \beta = 3\alpha \]
+\begin{tip}
+In an anisotropic crystal: $\beta = \alpha_1 + \alpha_2 + \alpha_3$.
+\end{tip}
+
+% ---------------------------------------------------------------------
+\problem{2-18}{$\beta$ and $\kappa$ in terms of density}
+\begin{statement}
+\khaste{Proof of (a) $\beta = -\dfrac1\rho\pd{\rho}{T}{P}$; (b) $\kappa = \dfrac1\rho\pd{\rho}{P}{T}$.}
+\end{statement}
+\begin{keyidea}
+For a fixed mass, $\rho = m/V$ and therefore $d\rho/\rho = -dV/V$.
+\end{keyidea}
+\band{a}
+\[ \pd{\rho}{T}{P} = -\frac{m}{V^2}\pd{V}{T}{P} = -\frac{\rho}{V}\pd{V}{T}{P}
+   \;\Longrightarrow\;\boxed{-\frac1\rho\pd{\rho}{T}{P} = \frac1V\pd{V}{T}{P} = \beta} \]
+\band{b}
+\[ \pd{\rho}{P}{T} = -\frac{\rho}{V}\pd{V}{P}{T}
+   \;\Longrightarrow\;\boxed{\frac1\rho\pd{\rho}{P}{T} = -\frac1V\pd{V}{P}{T} = \kappa} \]
+(A well-known exception: water between $0$ and $4\degC$, where $\beta<0$.)
+
+% ---------------------------------------------------------------------
+\problem{2-19}{Heating copper at constant volume}
+\begin{statement}
+\dade{Copper, $T: 400\to410\unit{K}$, constant volume; $\beta$ and $\kappa$ from Fig.~2-16 of the book}
+\khaste{The required change in pressure.}
+\end{statement}
+\begin{keyidea}
+\[ dV = \beta V\,dT - \kappa V\,dP = 0\;\Longrightarrow\;\pd{P}{T}{V} = \frac{\beta}{\kappa} \]
+\end{keyidea}
+Over a $10\unit{K}$ interval we take $\beta$ and $\kappa$ as constant and read their values at $400\unit{K}$ from
+Fig.~2-16 of the book (figure below):
+\[ \beta(400\unit{K})\approx5.3\times10^{-5}\unit{K^{-1}},\qquad \kappa(400\unit{K})\approx8.0\times10^{-12}\unit{m^2\,N^{-1}} \]
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis,
+    width=10.5cm, height=6.8cm, axis y line*=left,
+    xlabel={$T$ (K)}, ylabel={\color{cA}$\kappa$ ($10^{-12}$ m$^2$\,N$^{-1}$)},
+    xmin=0, xmax=1200, ymin=0, ymax=10, xtick={0,200,...,1200}, ytick={0,2,...,10}]
+  \addplot[solcurve, domain=0:1200] {7 + 0.0025*x};
+  \node[above, font=\small, cA] at (axis cs:150,7.4) {$\kappa$};
+  \draw[densely dotted, cG] (axis cs:400,0) -- (axis cs:400,10);
+  \draw[densely dotted, cG] (axis cs:1000,0) -- (axis cs:1000,10);
+  \node[soldot, fill=cA] at (axis cs:400,8.0) {};
+  \node[soldot, fill=cA] at (axis cs:1000,9.5) {};
+\end{axis}
+\begin{axis}[solaxis, grid=none,
+    width=10.5cm, height=6.8cm, axis y line*=right, axis x line=none,
+    ylabel={\color{cB}$\beta$ ($10^{-5}$ K$^{-1}$)},
+    xmin=0, xmax=1200, ymin=0, ymax=8, ytick={0,2,...,8}]
+  \addplot[line width=1.1pt, cB, domain=0:1200, samples=120] {4.5*tanh(x/90) + 0.0021*x};
+  \node[below, font=\small, cB] at (axis cs:700,5.6) {$\beta$};
+  \node[soldot] at (axis cs:400,5.34) {};
+  \node[soldot] at (axis cs:1000,6.6) {};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{Approximate curves of $\kappa$ (left axis, blue) and $\beta$ (right axis, red) for copper at one atmosphere.
+The points are the values used in Problems 2-19 and 2-35.}
+\[ \Delta P = \frac{\beta}{\kappa}\,\Delta T = \frac{5.3\times10^{-5}}{8.0\times10^{-12}}\times10
+   \approx\boxed{6.6\times10^{7}\unit{N\,m^{-2}}}\quad(\approx650\unit{atm}) \]
+So preventing the expansion due to only 10 kelvins of heating needs a pressure of about 650 atmospheres.
+Solids are nearly incompressible, so $\kappa$ is very small and the ratio $\beta/\kappa$ very large.
+\begin{tip}
+The numbers are read from a graph and are accurate to about 5\%. The $\beta$ curve above is drawn with an
+approximate formula that reproduces the two ends of the book's curve: zero at $0\unit{K}$ and about
+$7\times10^{-5}$ at $1200\unit{K}$.
+\end{tip}
+
+% ---------------------------------------------------------------------
+\problem{2-20}{Designing a mercury thermometer}
+\begin{statement}
+\dade{Mercury thermometer near room temperature; $\Delta L = 1\unit{cm}$ per $1\degC$;\quad $\beta_{\mathrm{Hg}} = 2\times10^{-4}\unit{K^{-1}}$ (constant);\quad $\beta_{\text{glass}} = 0$}
+\khaste{Design of the thermometer (dimensions of the bulb and the tube).}
+\end{statement}
+\begin{keyidea}
+The extra volume of mercury goes into the capillary: $A\,\Delta L = \beta V_0\,\Delta T$.
+\end{keyidea}
+\[ \frac{V_0}{A} = \frac{\Delta L/\Delta T}{\beta} = \frac{0.01}{2\times10^{-4}} = \boxed{50\unit{m}} \]
+A concrete design:
+\begin{itemize}
+\item capillary with an inner diameter of $0.2\unit{mm}$: $A = \pi(0.1\times10^{-3})^2\approx3.14\times10^{-8}\unit{m^2}$
+\item volume of mercury: $V_0 = 50A\approx1.57\times10^{-6}\unit{m^3} = 1.57\unit{cm^3}$ (about $21\unit{g}$)
+\item spherical bulb: $r = (3V_0/4\pi)^{1/3}\approx0.72\unit{cm}$
+\item scale length for $10$ to $40\degC$: at least $30\unit{cm}$
+\end{itemize}
+\begin{shakl}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, font=\small]
+  \fill[cG!60] (0,0) circle (0.9);
+  \draw[very thick] (0,0) circle (0.9);
+  \fill[cG!60] (0.85,-0.08) rectangle (6,0.08);
+  \draw[very thick] (0.88,0.15) -- (11,0.15) (0.88,-0.15) -- (11,-0.15);
+  \draw[very thick] (11,-0.15) -- (11,0.15);
+  \foreach \i/\t in {0/20,1/21,2/22,3/23,4/24,5/25,6/26,7/27,8/28} {
+    \draw (3+\i,0.15) -- (3+\i,0.45);
+    \node[above, font=\scriptsize] at (3+\i,0.45) {\t};
+  }
+  \node[above, font=\scriptsize] at (12.2,0.45) {$^\circ$C};
+  \draw[<->] (5,-0.45) -- (6,-0.45) node[midway, below] {1 cm};
+  \node[below] at (0,-1.0) {$V_0 \approx 1.57$ cm$^3$};
+  \node[below, align=center] at (8.5,-0.9)
+    {capillary: $d = 0.2$ mm, $A \approx 3.14\times10^{-8}$ m$^2$\\[2pt]
+     $V_0/A = 1/\beta = 50$ m};
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{Design of the thermometer (not to scale).}
+\begin{tip}
+In reality $\beta_{\mathrm{Hg}}\approx1.8\times10^{-4}$ and $\beta_{\mathrm{glass}}\approx0.25\times10^{-4}\unit{K^{-1}}$, and the
+thermometer shows the apparent expansion (the difference of the two). So a real bulb must be about $30$\% larger:
+$V_0/A = 0.01/(1.55\times10^{-4})\approx65\unit{m}$.
+\end{tip}
+
+% ---------------------------------------------------------------------
+\problem{2-21}{Volume expansivity of a van der Waals gas}
+\begin{statement}
+\khaste{For a van der Waals gas: (a) proof that
+$\beta = \dfrac{Rv^2(v-b)}{RTv^3 - 2a(v-b)^2}$; (b) the limit $a = b = 0$.}
+\end{statement}
+\begin{keyidea}
+$P(T,v)$ is explicit. By the cyclic relation:
+$\pd{v}{T}{P} = -\pd{P}{T}{v}\Big/\pd{P}{v}{T}$.
+\end{keyidea}
+\band{a}
+\[ P = \frac{RT}{v-b} - \frac{a}{v^2}\;\Longrightarrow\;
+   \pd{P}{T}{v} = \frac{R}{v-b},\qquad \pd{P}{v}{T} = -\frac{RT}{(v-b)^2} + \frac{2a}{v^3} \]
+\[ \beta = \frac1v\cdot\frac{R/(v-b)}{RT/(v-b)^2 - 2a/v^3}
+   \;\xrightarrow{\;\times\,v^3(v-b)^2\;}\;
+   \boxed{\beta = \frac{Rv^2(v-b)}{RTv^3 - 2a(v-b)^2}} \]
+\band{b} \[ \beta = \frac{Rv^3}{RTv^3} = \boxed{\frac1T} \]
+(The denominator vanishes at the critical point, so there $\beta\to\infty$.)
+
+% ---------------------------------------------------------------------
+\problem{2-22}{Compressibility of a van der Waals gas}
+\begin{statement}
+\khaste{For a van der Waals gas: (a) proof that
+$\kappa = \dfrac{v^2(v-b)^2}{RTv^3 - 2a(v-b)^2}$; (b) the limit $a = b = 0$.}
+\end{statement}
+\begin{keyidea}
+$\kappa = -\dfrac1v\pd{v}{P}{T} = -\dfrac{1}{v\,(\partial P/\partial v)_T}$, with the derivative from Problem 2-21.
+\end{keyidea}
+\band{a}
+\[ \kappa = \frac1v\cdot\frac{1}{RT/(v-b)^2 - 2a/v^3}
+   = \frac1v\cdot\frac{v^3(v-b)^2}{RTv^3 - 2a(v-b)^2}
+   \;\Longrightarrow\;\boxed{\kappa = \frac{v^2(v-b)^2}{RTv^3 - 2a(v-b)^2}} \]
+(Check: $\beta/\kappa = R/(v-b) = \pd{P}{T}{v}$, as in Problem 2-19.)
+\band{b} \[ \kappa = \frac{v^4}{RTv^3} = \frac{v}{RT} = \boxed{\frac1P} \]
+
+% ---------------------------------------------------------------------
+\problem{2-23}{The equation of state $P(v-b) = RT$}
+\begin{statement}
+\dade{$P(v-b) = RT$}
+\khaste{(a) $\beta$ and $\kappa$; (b) recovering the same results from Problems 2-21 and 2-22 with $a = 0$.}
+\end{statement}
+\begin{keyidea}
+$v = RT/P + b$ is explicit; differentiate directly.
+\end{keyidea}
+\band{a}
+\[ \pd{v}{T}{P} = \frac{R}{P} = \frac{v-b}{T},\qquad \pd{v}{P}{T} = -\frac{RT}{P^2} = -\frac{(v-b)^2}{RT} \]
+\[ \boxed{\beta = \frac{v-b}{vT} = \frac{R}{Pv},\qquad \kappa = \frac{(v-b)^2}{RTv} = \frac{v-b}{Pv}} \]
+Both are smaller than the ideal-gas values ($1/T$ and $1/P$).
+\band{b}
+\[ \beta = \frac{Rv^2(v-b)}{RTv^3} = \frac{v-b}{vT}\;\checkmark,\qquad
+   \kappa = \frac{v^2(v-b)^2}{RTv^3} = \frac{(v-b)^2}{RTv}\;\checkmark \]
+
+% ---------------------------------------------------------------------
+\problem{2-24}{The equation of state from $\kappa$ and $\beta$}
+\begin{statement}
+\dade{$\kappa = a/v$,\quad $\beta = 2bT/v$ ($a, b$ constants); reference state $(P_0, T_0, v_0)$}
+\khaste{(a) proof of $v - bT^2 + aP = \text{const}$; (b) the value of the constant.}
+\end{statement}
+\begin{keyidea}
+$\beta$ and $\kappa$ give the two partial derivatives of $v(T,P)$; write $dv$ and integrate.
+\end{keyidea}
+\band{a}
+\[ dv = \beta v\,dT - \kappa v\,dP = 2bT\,dT - a\,dP \]
+Exactness: $\partial(2bT)/\partial P = 0 = \partial(-a)/\partial T$. Integrating:
+\[ v = bT^2 - aP + C\;\Longrightarrow\;\boxed{v - bT^2 + aP = C} \]
+\band{b}
+\[ \boxed{C = v_0 - bT_0^2 + aP_0}\;\Longrightarrow\; v = v_0 + b\,(T^2 - T_0^2) - a\,(P - P_0) \]
+
+%  (There is no problem numbered 2-25 in this set.)
+
+% ---------------------------------------------------------------------
+\problem{2-26}{Partial derivatives of the equation of state of a stretched rod}
+\begin{statement}
+\dade{$L = L_0\left[1 + \dfrac{\mathcal{F}}{YA} + \alpha(T - T_0)\right]$ (Eq.~2-12 of the book); $Y$ independent of $T$}
+\khaste{(a) $\pd{L}{T}{\mathcal{F}}$; (b) $\pd{L}{\mathcal{F}}{T}$; (c) the $dT$ needed to keep $L$ constant for a given $d\mathcal{F}$.}
+\end{statement}
+\begin{keyidea}
+The rod is a system with three variables $\mathcal{F}$, $L$ and $T$ (like $P$, $V$, $T$ for a gas). $L$ is explicit and
+$L_0$, $A$, $Y$ and $\alpha$ are constants.
+\end{keyidea}
+\band{a} \[ \boxed{\pd{L}{T}{\mathcal{F}} = L_0\alpha} \]
+\band{b} \[ \boxed{\pd{L}{\mathcal{F}}{T} = \frac{L_0}{YA}}\qquad(\text{Hooke's law}) \]
+\band{c}
+\[ dL = \frac{L_0}{YA}\,d\mathcal{F} + L_0\alpha\,dT = 0
+   \;\Longrightarrow\;\boxed{dT = -\frac{d\mathcal{F}}{\alpha YA}},\qquad \pd{\mathcal{F}}{T}{L} = -\alpha AY \]
+Increasing the tension lengthens the rod, so to keep the length constant it must be cooled.
+
+% ---------------------------------------------------------------------
+\problem{2-27}{A railroad rail without expansion joints}
+\begin{statement}
+\dade{Rail without joints,\quad $\Delta T = 50\unit{K}$,\quad $A = 3.6\times10^{-3}\unit{m^2}$,\quad $Y = 20\times10^{10}\unit{N\,m^{-2}}$,\quad
+$\alpha = 8\times10^{-6}\unit{K^{-1}}$,\quad $L = 15000\unit{m}$}
+\khaste{(a) $\Delta\mathcal{F}$ at constant length; (b) $\mathcal{F}_{\max}$ if $\mathcal{F}_{\min} = 0$; (c) $\Delta L$ of a free rail; (d) the partial derivatives needed.}
+\end{statement}
+\begin{keyidea}
+Constant length: $\pd{\mathcal{F}}{T}{L} = -\alpha AY$. Constant tension: $\pd{L}{T}{\mathcal{F}} = L_0\alpha$.
+Both are independent of temperature, so finite changes are linear.
+\end{keyidea}
+\band{a}
+\[ |\Delta\mathcal{F}| = \alpha AY\,\Delta T = (8\times10^{-6})(3.6\times10^{-3})(20\times10^{10})(50)
+   \approx\boxed{2.88\times10^{5}\unit{N}} \]
+(The corresponding stress is $\alpha Y\Delta T = 8\times10^7\unit{N\,m^{-2}}$.)
+\band{b} \[ \mathcal{F}_{\max T} = 0 - 2.88\times10^5 = \boxed{-2.88\times10^{5}\unit{N}} \]
+A negative tension means the rail is compressed during the day; this force can make the rail buckle.
+\band{c} \[ \Delta L = L_0\alpha\,\Delta T = (15000)(8\times10^{-6})(50) = \boxed{6\unit{m}} \]
+\band{d} For (a) and (b), $\pd{\mathcal{F}}{T}{L} = -\alpha AY$, and for (c), $\pd{L}{T}{\mathcal{F}} = L_0\alpha$.
+The first follows from the two derivatives of Problem 2-26 by the cyclic relation.
+
+% ---------------------------------------------------------------------
+\problem{2-28}{Critical constants of a van der Waals gas}
+\begin{statement}
+\khaste{$P_c$, $v_c$, $T_c$ of a van der Waals gas in terms of $a$, $b$, $R$.}
+\end{statement}
+\begin{keyidea}
+The critical point is a horizontal inflection point of the critical isotherm:
+$\pd{P}{v}{T} = 0$ and $\left(\partial^2P/\partial v^2\right)_T = 0$.
+\end{keyidea}
+\[ \pd{P}{v}{T} = -\frac{RT}{(v-b)^2} + \frac{2a}{v^3} = 0\;\Longrightarrow\; RT = \frac{2a(v-b)^2}{v^3} \]
+\[ \left(\frac{\partial^2P}{\partial v^2}\right)_T = \frac{2RT}{(v-b)^3} - \frac{6a}{v^4} = 0\;\Longrightarrow\; RT = \frac{3a(v-b)^3}{v^4} \]
+Dividing: $1 = 3(v-b)/2v$, so $v = 3b$. Substituting:
+\[ \boxed{v_c = 3b,\qquad T_c = \frac{8a}{27Rb},\qquad P_c = \frac{a}{27b^2}},\qquad
+   \frac{P_cv_c}{RT_c} = \frac38 = 0.375 \]
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[
+    width=10cm, height=7.5cm,
+    xlabel={$v_r = v/v_c$}, ylabel={$P_r = P/P_c$},
+    xmin=0.4, xmax=3.5, ymin=0, ymax=2, grid=major, grid style={cG!18},
+    legend pos=north east, legend style={font=\footnotesize}]
+  \addplot[very thick, cA, domain=0.45:3.5, samples=200] {8*1.1/(3*x-1) - 3/x^2};
+  \addlegendentry{$T_r = 1.1$}
+  \addplot[very thick, black, domain=0.45:3.5, samples=200] {8*1.0/(3*x-1) - 3/x^2};
+  \addlegendentry{$T_r = 1$}
+  \addplot[very thick, cB, domain=0.45:3.5, samples=200] {8*0.9/(3*x-1) - 3/x^2};
+  \addlegendentry{$T_r = 0.9$}
+  \fill (axis cs:1,1) circle (2.5pt);
+  \node[above right, font=\footnotesize] at (axis cs:1,1) {C};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{Reduced van der Waals isotherms, $P_r = 8T_r/(3v_r - 1) - 3/v_r^2$.}
+
+% ---------------------------------------------------------------------
+\problem{2-29}{The van der Waals constant $b$ for $\mathrm{CO_2}$ in two ways}
+\begin{statement}
+\dade{Critical constants of $\mathrm{CO_2}$ (Problem 2-16)}
+\khaste{Van der Waals $b$ from (a) $v_c$; (b) $T_c$ and $P_c$.}
+\end{statement}
+\begin{keyidea}
+From 2-28: $v_c = 3b$ and $RT_c/P_c = 8b$. Data: $T_c = 304.2\unit{K}$,
+$P_c = 73.0\times10^5\unit{N\,m^{-2}}$, $v_c = 0.094\unit{m^3\,kilomole^{-1}}$.
+\end{keyidea}
+\band{a} \[ b = \frac{v_c}{3} = \frac{0.094}{3}\approx\boxed{0.0313\unit{m^3\,kilomole^{-1}}} \]
+\band{b} \[ b = \frac{RT_c}{8P_c} = \frac{(8314)(304.2)}{8\times73.0\times10^5}\approx\boxed{0.0433\unit{m^3\,kilomole^{-1}}} \]
+The two values differ by about 38\%. The reason is that for real $\mathrm{CO_2}$, $P_cv_c/RT_c\approx0.27$, not $3/8 = 0.375$.
+The ratio of the two values is exactly $(8/3)(P_cv_c/RT_c) = 0.271/0.375 = 0.72$. Value (b) is very close to the Table 2-1
+value ($0.0429$), because the book computed the table's $a$ and $b$ from $T_c$ and $P_c$.
+
+% ---------------------------------------------------------------------
+\problem{2-30}{Critical constants of the Dieterici equation}
+\begin{statement}
+\dade{Dieterici equation $P(v-b)\exp(a/vRT) = RT$; experimental values:}
+\begin{center}
+\begin{tabular}{ccccccc}
+\toprule
+Substance & He & H$_2$ & O$_2$ & CO$_2$ & H$_2$O & Hg \\
+\midrule
+$P_cv_c/RT_c$ & $0.327$ & $0.306$ & $0.292$ & $0.277$ & $0.233$ & $0.909$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\khaste{(a) proof of $P_c = a/4e^2b^2$, $v_c = 2b$, $T_c = a/4Rb$; (b) comparison of $P_cv_c/RT_c$ with the table.}
+\end{statement}
+\begin{keyidea}
+Work with $\ln P$. When $P' = 0$ we have $P'' = P\,(\ln P)''$; so at the critical point the first and second
+derivatives of $\ln P$ with respect to $v$ vanish.
+\end{keyidea}
+\band{a}
+\[ \ln P = \ln RT - \ln(v-b) - \frac{a}{RTv} \]
+\[ -\frac{1}{v-b} + \frac{a}{RTv^2} = 0\;\Rightarrow\; RTv^2 = a(v-b),\qquad
+   \frac{1}{(v-b)^2} - \frac{2a}{RTv^3} = 0\;\Rightarrow\; RTv^3 = 2a(v-b)^2 \]
+Dividing: $v = 2(v-b)$, so $v_c = 2b$; then $RT_c(4b^2) = ab$, so $T_c = a/4Rb$, and
+\[ P_c = \frac{RT_c}{v_c-b}\exp\!\left(-\frac{a}{RT_cv_c}\right) = \frac{a}{4b^2}\,e^{-2}
+   \;\Longrightarrow\;\boxed{P_c = \frac{a}{4e^2b^2},\quad v_c = 2b,\quad T_c = \frac{a}{4Rb}} \]
+\band{b}
+\[ \frac{P_cv_c}{RT_c} = \frac{(a/4e^2b^2)(2b)}{a/4b} = \boxed{\frac{2}{e^2}\approx0.271} \]
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[
+    width=10cm, height=6.5cm, ybar, bar width=16pt,
+    symbolic x coords={He,H2,O2,CO2,H2O},
+    xticklabels={He, H$_2$, O$_2$, CO$_2$, H$_2$O}, xtick=data,
+    ymin=0, ymax=0.42, ylabel={$P_c v_c / R T_c$},
+    nodes near coords, every node near coord/.append style={font=\footnotesize},
+    enlarge x limits=0.15]
+  \addplot[fill=cA!25, draw=black] coordinates
+    {(He,0.327) (H2,0.306) (O2,0.292) (CO2,0.277) (H2O,0.233)};
+  \draw[cB, thick, dashed] (rel axis cs:0,0.893) -- (rel axis cs:1,0.893)
+    node[pos=0.02, above right, font=\footnotesize] {van der Waals: $3/8$};
+  \draw[cA, thick, dashed] (rel axis cs:0,0.645) -- (rel axis cs:1,0.645)
+    node[pos=0.98, above left, font=\footnotesize] {Dieterici: $2/e^2$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{Experimental values against van der Waals and Dieterici (mercury, $0.909$, is off the chart).}
+For most gases ($0.23$ to $0.33$), Dieterici is much better than van der Waals. For $\mathrm{CO_2}$ and
+$\mathrm{O_2}$ its error is a few percent, while the van der Waals error is 28 to 35 percent. Mercury is a complete
+exception and neither equation suits it.
+
+% ---------------------------------------------------------------------
+\problem{2-31}{The reduced van der Waals equation (2-38)}
+\begin{statement}
+\khaste{Derivation of the reduced van der Waals equation
+$\left(P_r + \dfrac{3}{v_r^2}\right)(3v_r - 1) = 8T_r$.}
+\end{statement}
+\begin{keyidea}
+$P_r = P/P_c$, $v_r = v/v_c$ and $T_r = T/T_c$, with $v_c = 3b$, $P_c = a/27b^2$ and $T_c = 8a/27Rb$
+(Problem 2-28).
+\end{keyidea}
+\[ \left(P + \frac{a}{v^2}\right)(v - b) = RT
+   \;\Longrightarrow\;
+   \left(\frac{a}{27b^2}P_r + \frac{a}{9b^2v_r^2}\right)(3bv_r - b) = \frac{8a}{27b}\,T_r \]
+\[ \frac{a}{27b}\left(P_r + \frac{3}{v_r^2}\right)(3v_r - 1) = \frac{8a}{27b}\,T_r
+   \;\Longrightarrow\;
+   \boxed{\left(P_r + \frac{3}{v_r^2}\right)(3v_r - 1) = 8T_r} \]
+The constants $a$, $b$ and $R$ have dropped out: this is the law of corresponding states.
+
+% ---------------------------------------------------------------------
+\problem{2-32}{Expansivity of a Dieterici gas}
+\begin{statement}
+\dade{Cyclic relation $\pd{V}{P}{T}\pd{P}{T}{V}\pd{T}{V}{P} = -1$; Dieterici equation (Problem 2-30)}
+\khaste{(a) $\beta$ of a Dieterici gas; (b) the ideal-gas limit for large $T$ and $v$.}
+\end{statement}
+\begin{keyidea}
+$\pd{v}{T}{P} = -\pd{P}{T}{v}\Big/\pd{P}{v}{T}$. $P$ cancels in this ratio, so the derivatives of $\ln P$ can be used.
+\end{keyidea}
+\band{a}
+\[ \ln P = \ln R + \ln T - \ln(v-b) - \frac{a}{RTv} \]
+\[ \pd{\ln P}{T}{v} = \frac1T + \frac{a}{RT^2v},\qquad \pd{\ln P}{v}{T} = -\frac{1}{v-b} + \frac{a}{RTv^2} \]
+\[ \beta = \frac1v\cdot\frac{1/T + a/RT^2v}{1/(v-b) - a/RTv^2}
+   \;\xrightarrow{\;\times\,RT^2v^2(v-b)\;}\;
+   \boxed{\beta = \frac{(RTv + a)(v-b)}{T\left[RTv^2 - a(v-b)\right]}} \]
+The denominator vanishes at the critical point (the first critical condition of Problem 2-30), so there $\beta\to\infty$.
+\band{b} With $v\gg b$ and $RTv\gg a$: $v - b\to v$ and $e^{a/vRT}\to1$, so
+\[ \boxed{Pv = RT},\qquad \beta\to\frac{(RTv)(v)}{T\cdot RTv^2} = \boxed{\frac1T} \]
+
+% ---------------------------------------------------------------------
+\problem{2-33}{$\pd{P}{T}{v}$ for three equations of state}
+\begin{statement}
+\khaste{$\pd{P}{T}{v}$ for (a) van der Waals; (b) $P(v-b) = RT$ (Problem 2-23); (c) Dieterici (Problem 2-30).}
+\end{statement}
+\band{a} $P = \dfrac{RT}{v-b} - \dfrac{a}{v^2}$:\qquad $\boxed{\pd{P}{T}{v} = \dfrac{R}{v-b}}$
+
+\band{b} $P = \dfrac{RT}{v-b}$:\qquad $\boxed{\pd{P}{T}{v} = \dfrac{R}{v-b}}$\quad
+(the same as (a), because $a/v^2$ does not depend on $T$.)
+
+\band{c}
+\[ \pd{P}{T}{v} = P\pd{\ln P}{T}{v} = P\left(\frac1T + \frac{a}{RT^2v}\right)
+   \;\Longrightarrow\;
+   \boxed{\pd{P}{T}{v} = \frac{R}{v-b}\left(1 + \frac{a}{RTv}\right)e^{-a/RTv}} \]
+In the limit $a/RTv\to0$ all three reduce to the ideal-gas value $R/v$.
+
+% ---------------------------------------------------------------------
+\problem{2-34}{The cyclic relation for a paramagnetic substance}
+\begin{statement}
+\dade{Equation of state of a paramagnetic substance (Curie's law)}
+\khaste{Check of the cyclic relation (Eq.~2-44 of the book) for $\pd{M}{\mathcal{H}}{T}$, $\pd{\mathcal{H}}{T}{M}$, $\pd{T}{M}{\mathcal{H}}$.}
+\end{statement}
+\begin{keyidea}
+The equation of state (2-13) of the book is Curie's law: $M = C_C\,\mathcal{H}/T$. Equation (2-44) says that for any three
+variables linked by one relation, the product of the three cyclic derivatives is $-1$:
+\[ \pd{x}{y}{z}\pd{y}{z}{x}\pd{z}{x}{y} = -1. \]
+Each derivative is found by solving Curie's law explicitly for that variable.
+\end{keyidea}
+\[ M = \frac{C_C\mathcal{H}}{T}\Rightarrow\pd{M}{\mathcal{H}}{T} = \frac{C_C}{T},\qquad
+   \mathcal{H} = \frac{MT}{C_C}\Rightarrow\pd{\mathcal{H}}{T}{M} = \frac{M}{C_C},\qquad
+   T = \frac{C_C\mathcal{H}}{M}\Rightarrow\pd{T}{M}{\mathcal{H}} = -\frac{C_C\mathcal{H}}{M^2} \]
+\[ \frac{C_C}{T}\cdot\frac{M}{C_C}\cdot\left(-\frac{C_C\mathcal{H}}{M^2}\right) = -\frac{C_C\mathcal{H}/T}{M}
+   = -\frac{M}{M} = \boxed{-1} \]
+In the last step we used Curie's law again ($C_C\mathcal{H}/T = M$).
+
+% ---------------------------------------------------------------------
+\problem{2-35}{The relation $\pd{\beta}{P}{T} = -\pd{\kappa}{T}{P}$ and its application to copper}
+\begin{statement}
+\dade{Copper at $1\unit{atm}$ and about $1000\unit{K}$ (Fig.~2-16 of the book); final pressure $1000\unit{atm}$; $\pd{\beta}{P}{T}$ independent of $P$}
+\khaste{(a) proof of $\pd{\beta}{P}{T} = -\pd{\kappa}{T}{P}$; (b) a linear fit of $\kappa(T)$; (c) $\pd{\beta}{P}{T}$;
+(d) $\beta$ at $1000\unit{K}$ and the fractional change in volume on isothermal compression to $1000\unit{atm}$.}
+\end{statement}
+\begin{tip}
+In the printed text the subscript of the derivative on the right appears as $M$; it should be $P$, since $\kappa$ and $\beta$
+vary with $T$ at constant pressure. The copper values are read from Fig.~2-16 of the book (an approximate version is drawn
+in Problem 2-19). Besides the change in volume, I have also computed the fractional change in $\beta$, since that is what the
+last assumption of the problem is for.
+\end{tip}
+\begin{keyidea}
+$dv = \beta v\,dT - \kappa v\,dP$ is exact:
+$\left[\partial(\beta v)/\partial P\right]_T = \left[\partial(-\kappa v)/\partial T\right]_P$.
+\end{keyidea}
+\band{a}
+\[ v\pd{\beta}{P}{T} + \beta\pd{v}{P}{T} = v\pd{\beta}{P}{T} - \beta\kappa v \]
+\[ -v\pd{\kappa}{T}{P} - \kappa\pd{v}{T}{P} = -v\pd{\kappa}{T}{P} - \kappa\beta v \]
+\[ \Longrightarrow\;\boxed{\pd{\beta}{P}{T} = -\pd{\kappa}{T}{P}} \]
+\band{b} In Fig.~2-16 the $\kappa$ curve is almost a straight line from about $7\times10^{-12}$ at $0\unit{K}$ to about
+$10\times10^{-12}\unit{m^2\,N^{-1}}$ at $1200\unit{K}$:
+\[ \pd{\kappa}{T}{P}\approx\frac{(10-7)\times10^{-12}}{1200}\approx2.5\times10^{-15}\unit{m^2\,N^{-1}\,K^{-1}},\qquad
+   \kappa(1000\unit{K})\approx9.5\times10^{-12}\unit{m^2\,N^{-1}} \]
+\[ \boxed{\kappa(T)\approx9.5\times10^{-12} + 2.5\times10^{-15}\,(T - 1000)\quad(\mathrm{m^2\,N^{-1}})} \]
+\band{c} \[ \pd{\beta}{P}{T} = -\pd{\kappa}{T}{P}\approx\boxed{-2.5\times10^{-15}\unit{m^2\,N^{-1}\,K^{-1}}} \]
+So pressure reduces the expansivity of copper. Because $\kappa(T)$ was taken as linear, this slope is constant over the whole range.
+\band{d} From Fig.~2-16 at $1000\unit{K}$ (beyond $200\unit{K}$ the $\beta$ curve rises almost linearly to about $7\times10^{-5}$ at $1200\unit{K}$):
+\[ \beta(1000\unit{K},\,1\unit{atm})\approx\boxed{6.6\times10^{-5}\unit{K^{-1}}} \]
+Raising the pressure to $1000\unit{atm}$ means $\Delta P = 999\unit{atm}\approx1.01\times10^{8}\unit{N\,m^{-2}}$.
+
+\textbf{Fractional change in volume.} At constant temperature $dV/V = -\kappa\,dP$. With $\kappa(1000\unit{K})\approx9.5\times10^{-12}\unit{m^2\,N^{-1}}$:
+\[ \frac{\Delta V}{V}\approx-\kappa\,\Delta P\approx-(9.5\times10^{-12})(1.01\times10^{8})\approx\boxed{-9.6\times10^{-4}} \]
+So a thousand atmospheres reduce the volume of copper by less than one part in a thousand. (The change of $\kappa$ itself with
+pressure is negligible in this range.)
+
+\textbf{Change in expansivity.} Since $\pd{\beta}{P}{T}$ is taken as independent of pressure:
+\[ \Delta\beta = \pd{\beta}{P}{T}\Delta P\approx(-2.5\times10^{-15})(1.01\times10^{8})\approx-2.5\times10^{-7}\unit{K^{-1}},\qquad
+   \boxed{\frac{\Delta\beta}{\beta}\approx-0.38\%} \]
+\begin{finalanswer}
+(b) $\kappa\approx9.5\times10^{-12}+2.5\times10^{-15}(T-1000)\unit{m^2\,N^{-1}}$ \quad (c) $(\partial\beta/\partial P)_T\approx-2.5\times10^{-15}\unit{m^2\,N^{-1}\,K^{-1}}$ \quad
+(d) $\beta(1000\unit{K})\approx6.6\times10^{-5}\unit{K^{-1}}$; at $1000\unit{atm}$: $\Delta V/V\approx-9.6\times10^{-4}$ and $\Delta\beta/\beta\approx-0.4\%$.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{2-36}{Consistency of the data of Problems 2-23 and 2-24}
+\begin{statement}
+\khaste{Consistency of the data of Problems 2-24 and 2-25 with the relation of Problem 2-35.}
+\end{statement}
+\begin{tip}
+There is no problem numbered 2-25 in this set; the numbering jumps from 2-24 to 2-26. The two problems in this group
+that give $\beta$ and $\kappa$ are 2-23 and 2-24, so the relation is checked for both.
+\end{tip}
+\begin{keyidea}
+In both problems $\beta$ and $\kappa$ are given in terms of $P$, $T$ and $v$. When differentiating, the dependence of $v$
+must also be taken into account:
+$\pd{v}{P}{T} = -\kappa v$ and $\pd{v}{T}{P} = \beta v$.
+\end{keyidea}
+\band{1} \textbf{Problem 2-23: $P(v-b) = RT$.}
+From that problem, $\beta = \dfrac{R}{Pv}$ and $\kappa = \dfrac{RT}{P^2v}$ (and $\pd{v}{T}{P} = R/P$, $\pd{v}{P}{T} = -RT/P^2$):
+\[ \pd{\beta}{P}{T} = -\frac{R}{P^2v} - \frac{R}{Pv^2}\pd{v}{P}{T}
+   = -\frac{R}{P^2v} + \frac{R^2T}{P^3v^2}, \]
+\[ \pd{\kappa}{T}{P} = \frac{R}{P^2v} - \frac{RT}{P^2v^2}\pd{v}{T}{P}
+   = \frac{R}{P^2v} - \frac{R^2T}{P^3v^2}. \]
+The two expressions are negatives of each other:
+\[ \boxed{\pd{\beta}{P}{T} = -\pd{\kappa}{T}{P}}\;\checkmark \]
+\band{2} \textbf{Problem 2-24: $\kappa = a/v$ and $\beta = 2bT/v$.}
+At constant $T$, $\beta$ varies with $P$ only through $v$, and $\pd{v}{P}{T} = -\kappa v = -a$ and $\pd{v}{T}{P} = \beta v = 2bT$:
+\[ \pd{\beta}{P}{T} = -\frac{2bT}{v^2}\pd{v}{P}{T} = -\frac{2bT}{v^2}(-a) = \frac{2abT}{v^2},\qquad
+   \pd{\kappa}{T}{P} = -\frac{a}{v^2}\pd{v}{T}{P} = -\frac{a}{v^2}(2bT) = -\frac{2abT}{v^2} \]
+\[ \boxed{\pd{\beta}{P}{T} = \frac{2abT}{v^2} = -\pd{\kappa}{T}{P}}\;\checkmark \]
+\begin{finalanswer}
+In both problems the relation $(\partial\beta/\partial P)_T = -(\partial\kappa/\partial T)_P$ holds, so the given $\beta$ and $\kappa$
+are consistent with an equation of state.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{2-37}{The magnetic moment is a state function}
+\begin{statement}
+\khaste{Proof that $dM$ is exact and that $M$ is a state function for a paramagnetic substance.}
+\end{statement}
+\begin{keyidea}
+With $M = C_C\mathcal{H}/T$, the differential $dM = X\,d\mathcal{H} + Y\,dT$ is exact when, by Eq.~(2-49),
+$\left(\partial X/\partial T\right)_{\mathcal{H}} = \left(\partial Y/\partial\mathcal{H}\right)_T$.
+\end{keyidea}
+\[ dM = \pd{M}{\mathcal{H}}{T}d\mathcal{H} + \pd{M}{T}{\mathcal{H}}dT
+      = \frac{C_C}{T}\,d\mathcal{H} - \frac{C_C\mathcal{H}}{T^2}\,dT \]
+\[ \left[\frac{\partial(C_C/T)}{\partial T}\right]_{\mathcal{H}} = -\frac{C_C}{T^2},\qquad
+   \left[\frac{\partial(-C_C\mathcal{H}/T^2)}{\partial\mathcal{H}}\right]_T = -\frac{C_C}{T^2} \]
+The two cross derivatives are equal, so $dM$ is exact and $M(\mathcal{H},T)$ is a state function. That is, the change
+in $M$ between two states does not depend on the path:
+\[ \Delta M = \int_1^2 dM = C_C\left(\frac{\mathcal{H}_2}{T_2} - \frac{\mathcal{H}_1}{T_1}\right),\qquad \oint dM = 0. \]

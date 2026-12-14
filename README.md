@@ -1,26 +1,32 @@
-# Thermodynamics Solution Manual — Persian Edition (پاسخنامه‌ی ترمودینامیک)
+<p align="center">
+  <strong>English</strong> · <a href="README.fa.md">فارسی</a>
+</p>
+
+# Thermodynamics Solution Manual — Sears & Salinger
 
 <div align="center">
   <img src="main-page.png" alt="Thermodynamics Solution Manual" width="900"/>
 </div>
 
 <p align="center">
-  <strong>پاسخنامه‌ی تشریحی مسائل کتاب <em>Thermodynamics, Kinetic Theory, and Statistical Thermodynamics</em> — Sears &amp; Salinger</strong><br/>
-  <sub>پاسخ‌های گام‌به‌گام LaTeX · شکل‌های TikZ · انیمیشن‌های Manim (برنامه‌ریزی‌شده) · فعلاً فارسی، انگلیسی در راه</sub>
+  <strong>Worked solutions to the problems in <em>Thermodynamics, Kinetic Theory, and Statistical Thermodynamics</em> — Sears &amp; Salinger</strong><br/>
+  <sub>Step-by-step LaTeX solutions · TikZ figures · English and Persian editions · Manim animations (planned)</sub>
 </p>
 
 <p align="center">
-  <a href="#دربارهی-پروژه"><img src="https://img.shields.io/badge/docs-فارسی-blue" alt="docs"></a>
+  <a href="https://github.com/XDMustafa/Thermodynamics-Salinger-Solution/releases/latest/download/Thermodynamics-Solutions-EN.pdf"><img src="https://img.shields.io/badge/Download%20PDF-English-1F4E79?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Download English PDF"></a>
+  <a href="https://github.com/XDMustafa/Thermodynamics-Salinger-Solution/releases/latest/download/Thermodynamics-Solutions-FA.pdf"><img src="https://img.shields.io/badge/Download%20PDF-Persian-B03A2E?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Download Persian PDF"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/XDMustafa/Thermodynamics-Salinger-Solution/releases/latest"><img src="https://img.shields.io/github/v/release/XDMustafa/Thermodynamics-Salinger-Solution?label=latest%20release" alt="latest release"></a>
   <a href="#roadmap"><img src="https://img.shields.io/badge/status-in%20progress-yellow" alt="status"></a>
   <a href="#license"><img src="https://img.shields.io/badge/license-CC%20BY--SA%204.0-lightgrey" alt="license"></a>
 </p>
 
 ---
 
-> **English summary:** A community-maintained solution manual for the problems in Sears & Salinger's *Thermodynamics, Kinetic Theory, and Statistical Thermodynamics*. Answers are typeset in LaTeX (XeLaTeX for Persian), illustrated with TikZ diagrams, and (in the future) explained with Manim animations. A full English translation is planned. If you spot an error, please open an Issue or send a PR — contributions are very welcome.
-
----
-## 📊 پیشرفت
+## 📊 Progress
 
 <!-- PROGRESS:START -->
 <p><img src="assets/progress.svg" alt="Progress: 133 of 134 problems solved"></p>
@@ -28,53 +34,78 @@
 **133 / 134 problems solved · 64 with figures**
 <!-- PROGRESS:END -->
 
----
-
-## 📖 درباره‌ی پروژه
-
-این مخزن، پاسخنامه‌ی مسائل کتاب **Thermodynamics, Kinetic Theory, and Statistical Thermodynamics** (Sears و Salinger) را به‌صورت گام‌به‌گام و تشریحی ارائه می‌دهد. هدف، فراتر از «جواب نهایی» است: هر مسئله طوری نوشته شده که خواننده **راه‌حل** را یاد بگیرد، نه فقط نتیجه را.
-
-هر مسئله شامل بخش‌های زیر است:
-
-| بخش | نقش |
-|-----|-----|
-| **داده‌ها و خواسته** (`statement` با `\dade` و `\khaste`) | فهرست کوتاه داده‌ها و خواسته‌ها؛ صورت کامل مسئله را در کتاب ببینید |
-| **ایده‌ی حل** (`keyidea`) | نقشه‌ی راه مفهومی، پیش از ورود به محاسبات |
-| **حل گام‌به‌گام** | معادلات LaTeX با توضیح هر مرحله |
-| **شکل** (`shakl`) | نمودار TikZ/PGFPlots برای درک شهودی |
-| **نکته** (`tip`) | خطاهای رایج، مقایسه با کلید کتاب، تفسیر فیزیکی |
-| **پاسخ نهایی** (`finalanswer`) | جمع‌بندی پاسخ در یک نگاه |
-
-پاسخ‌ها با کمک مدل‌های زبانی (AI) تهیه شده‌اند و به‌صورت دستی بازبینی می‌شوند. **لطفاً این پاسخ‌ها را به‌عنوان مرجع قطعی در نظر نگیرید**؛ در صورت مشاهده‌ی خطا، با ما همکاری کنید.
+Run `python3 update-readme.py` after adding solutions to refresh this section (it updates both READMEs).
 
 ---
 
-## 📂 ساختار پروژه
+## 📖 About
 
-### وضعیت فعلی
+This repository provides step-by-step worked solutions to the problems in **Thermodynamics, Kinetic Theory, and Statistical Thermodynamics** by Sears and Salinger. The aim goes beyond the final answer: each problem is written so that the reader learns **how** to solve it, not just the result.
+
+Every problem has the following parts:
+
+| Part | Role |
+|------|------|
+| **Given / Find** (`statement` with `\dade` and `\khaste`) | A short list of the data and what is asked; see the book for the full problem statement |
+| **Key idea** (`keyidea`) | The conceptual plan before the calculation |
+| **Step-by-step solution** | LaTeX equations with an explanation of each step |
+| **Figure** (`shakl`) | A TikZ/PGFPlots diagram for intuition |
+| **Note** (`tip`) | Common mistakes, comparison with the book's key, physical interpretation |
+| **Answer summary** (`finalanswer`) | The result at a glance |
+
+The solutions were prepared with the help of AI language models and are reviewed by hand. **Please do not treat them as authoritative.** If you find an error, please help fix it.
+
+---
+
+## 📥 Download
+
+Ready-made PDFs of both editions are attached to every [release](https://github.com/XDMustafa/Thermodynamics-Salinger-Solution/releases):
+
+| Edition | Direct link |
+|---------|-------------|
+| English | [Thermodynamics-Solutions-EN.pdf](https://github.com/XDMustafa/Thermodynamics-Salinger-Solution/releases/latest/download/Thermodynamics-Solutions-EN.pdf) |
+| Persian (فارسی) | [Thermodynamics-Solutions-FA.pdf](https://github.com/XDMustafa/Thermodynamics-Salinger-Solution/releases/latest/download/Thermodynamics-Solutions-FA.pdf) |
+
+The links always point to the latest release.
+
+---
+
+## 📂 Project structure
+
+### Current
 
 ```
 .
-├── banner.png          # تصویر بالای README و صفحه‌ی عنوان
-├── main.tex            # فایل اصلی LaTeX
-├── main.pdf            # خروجی کامپایل‌شده
-├── ch1.tex             # فصل ۱ — مسائل ۱-۱ تا ۱-۲۲ ✅
-├── ch2.tex             # فصل ۲ — مسائل ۲-۱ تا ۲-۳۷ (در حال تکمیل)
-├── ch3.tex             # فصل ۳ — ...
-└── ch4.tex             # فصل ۴ — ...
+├── README.md           # English README (this file)
+├── README.fa.md        # Persian README
+├── main-page.png       # README banner
+├── banner.png          # title-page image
+├── main.tex            # Persian edition — main LaTeX file (XeLaTeX)
+├── ch1.tex             # Chapter 1 — Problems 1-1 to 1-22
+├── ch2.tex             # Chapter 2 — Problems 2-1 to 2-37
+├── ch3.tex             # Chapter 3 — Problems 3-1 to 3-36
+├── ch4.tex             # Chapter 4 — Problems 4-1 to 4-39
+├── en/                 # English edition (pdfLaTeX)
+│   ├── main.tex
+│   ├── ch1.tex
+│   ├── ch2.tex
+│   ├── ch3.tex
+│   └── ch4.tex
+├── assets/
+│   └── progress.svg    # progress bar, generated by update-readme.py
+├── update-readme.py    # refreshes the progress section of both READMEs
+├── LICENSE
+└── .gitignore
 ```
 
-### ساختار پیش‌بینی‌شده (آینده)
+### Planned
 
 ```
 .
-├── answers/            # فایل‌های Markdown پاسخ‌ها
+├── answers/            # Markdown versions of the solutions
 │   ├── ch1.md
 │   └── ...
-├── en/                 # نسخه‌ی انگلیسی پاسخ‌ها (بدون متن مسائل)
-│   ├── ch1.tex
-│   └── ...
-└── manim/              # انیمیشن‌های Manim
+└── manim/              # Manim animations
     ├── ch1/
     │   ├── prob_1_4_feet_pressure.py
     │   ├── prob_1_22_piston_friction.py
@@ -85,36 +116,40 @@
 
 ---
 
-## ⚙️ کامپایل و ساخت
+## ⚙️ Building
 
-### پیش‌نیازها
+### Requirements
 
-- **XeLaTeX** (برای پشتیبانی از راست‌به‌چپ و فونت فارسی)
-- **TikZ / PGFPlots** (به‌طور پیش‌فرض در TeX Live یا MiKTeX موجود است)
-- **latexmk** (اختیاری، پیشنهادی)
+- **XeLaTeX** for the Persian edition (right-to-left text and Persian fonts)
+- **pdfLaTeX** for the English edition
+- **TikZ / PGFPlots** (included in TeX Live and MiKTeX)
+- **latexmk** (optional, recommended)
 
-### دستورها
+### Commands
 
 ```bash
-# ساخت PDF
+# Persian edition (repository root)
 latexmk -xelatex main.tex
 
-# پاک‌سازی فایل‌های موقت
+# English edition
+cd en && latexmk -pdf main.tex
+
+# Remove temporary files
 latexmk -c
 
-# ساخت مجدد کامل
+# Force a full rebuild
 latexmk -xelatex -g main.tex
 ```
 
-خروجی نهایی: **`main.pdf`** در ریشه‌ی مخزن.
+Output: **`main.pdf`** in the repository root and **`en/main.pdf`**.
 
-### پیش‌نیازهای Manim (برای آینده)
+### Manim requirements (planned)
 
 ```bash
 # Manim Community Edition
 pip install manim
 
-# ffmpeg (اگر نصب نیست)
+# ffmpeg (if not installed)
 # Ubuntu/Debian:
 sudo apt install ffmpeg
 # macOS:
@@ -123,135 +158,130 @@ brew install ffmpeg
 
 ---
 
-## 🧭 نقشه‌ی راه (Roadmap)
+## 🧭 Roadmap
 
-### ✅ انجام‌شده
+### ✅ Done
 
-- [x] پیاده‌سازی ساختار LaTeX با ماکروهای `\problem`, `\statement`, `\keyidea`, `\shakl`, `\tip`, `\finalanswer`
-- [x] پاسخ کامل **فصل ۱** (۲۲ مسئله)
-- [x] پاسخ **فصل ۲** (معادلات حالت — ۳۷ مسئله)
-- [x] پاسخ **فصل ۳** (قانون اول ترمودینامیک)
-- [x] پاسخ **فصل ۴** (نتایج قانون اول)
-- [x] شکل‌های TikZ برای نمودارها، دستگاه‌ها و منحنی‌ها
+- [x] LaTeX structure with the macros `\problem`, `\statement`, `\keyidea`, `\shakl`, `\tip`, `\finalanswer`
+- [x] **Chapter 1** — Fundamental Concepts (22 problems)
+- [x] **Chapter 2** — Equations of State
+- [x] **Chapter 3** — The First Law of Thermodynamics (36 problems)
+- [x] **Chapter 4** — Some Consequences of the First Law (39 problems)
+- [x] TikZ figures for diagrams, apparatus and curves
+- [x] **English edition** of Chapters 1–4 in `en/`
+- [x] PDFs of both editions published as GitHub Releases
 
-### 🚧 در حال انجام
+### 🚧 In progress
 
-- [ ] بازبینی و ویرایش نهایی پاسخ‌های فصل‌های ۱ تا ۴
-- [ ] شروع **فصل ۵** (آنتروپی و قانون دوم ترمودینامیک)
+- [ ] Final review and editing of Chapters 1–4
+- [ ] **Chapter 5** — Entropy and the Second Law of Thermodynamics
 
-### 📅 برنامه‌ی آینده
+### 📅 Planned
 
-- [ ] **فایل‌های Markdown پاسخ‌ها** (هم‌ارز Markdown پاسخ‌های LaTeX)
-- [ ] **نسخه‌ی انگلیسی** — ترجمه‌ی کامل پاسخ‌ها در پوشه‌ی `en/`
-- [ ] **انیمیشن‌های Manim** — برای مسائلی که شهود مکانیکی یا هندسی دارند
-- [ ] **پوشش کامل کتاب** — فصل‌های ۵ به بعد
-- [ ] 
----
-
-## 🎬 برنامه‌ی Manim
-
-هدف از افزودن Manim، ساخت **ویدیوهای کوتاه (۱۰–۳۰ ثانیه)** است که شهود فیزیکی مسئله را نشان دهند — مثلاً:
-
-| مسئله | ایده‌ی انیمیشن |
-|-------|-----------------|
-| **۱-۴** فشار ایستادن | مقایسه‌ی سطح کف پا در حالت ایستاده و یک‌پا، نمایش عدد فشار |
-| **۱-۲۲** پیستون با اصطکاک | حرکت پیستون در تراکم/انبساط و نمایش دو منحنی موازی |
-| **۲-۴** لوله‌ی U | پایین آمدن سطح چپ و بالا آمدن سطح راست با تخلیه‌ی شاخه |
-| **۱-۷** چگالی آب | حرکت روی سهمی چگالی و نمایش دو دما برای یک چگالی |
-
-خروجی‌های رندرشده (`media/`) در `.gitignore` قرار گرفته‌اند و در مخزن نگه داشته نمی‌شوند؛ فقط **کد پایتون** نگهداری می‌شود.
+- [ ] **Markdown versions** of the solutions
+- [ ] **Manim animations** for problems with mechanical or geometric intuition
+- [ ] **Full coverage** of the book — Chapters 5 onward
 
 ---
 
-## ✍️ مشارکت
+## 🎬 Manim plan
 
-هر نوع کمک خوش‌آمد است: اصلاح یک خطای فیزیکی، بهبود یک شکل، ترجمه‌ی انگلیسی، یا افزودن یک انیمیشن.
+The goal is to add **short videos (10–30 s)** that show the physical intuition behind a problem, for example:
 
-### روند کلی
+| Problem | Animation idea |
+|---------|----------------|
+| **1-4** Standing pressure | Compare the contact area of the feet when standing on two feet and on one, with the pressure shown |
+| **1-22** Piston with friction | The piston moving in compression and expansion, with the two parallel curves |
+| **2-4** U-tube | The left level falling and the right level rising as one arm is evacuated |
+| **1-7** Density of water | Moving along the density parabola, showing two temperatures with the same density |
 
-1. مسئله‌ی مورد نظر را در **Issue** مطرح کنید (با ارجاع به شماره‌ی مسئله، مثلاً `ch1/1-22`).
-2. برای تغییرات بزرگ‌تر (فصل جدید، ساختار جدید)، ابتدا در Issue هماهنگ کنید.
-3. **Pull Request** با توضیح مختصر تغییرات بفرستید.
+Rendered output (`media/`) is listed in `.gitignore` and is not kept in the repository; only the **Python code** is.
 
-### سبک نگارش پاسخ‌ها
+---
 
-هر مسئله باید از الگوی زیر پیروی کند:
+## ✍️ Contributing
+
+Any kind of help is welcome: fixing a physics error, improving a figure, polishing a translation, or adding an animation.
+
+### Workflow
+
+1. Open an **Issue** for the problem (refer to it by number, e.g. `ch1/1-22`).
+2. For larger changes (a new chapter, a new structure), discuss them in an Issue first.
+3. Send a **Pull Request** with a short description of the changes. If you change a solution, please update both `chN.tex` and `en/chN.tex`.
+
+### Solution template
+
+Every problem should follow this template:
 
 ```latex
 % ---------------------------------------------------------------------
-\problem{1-23}{عنوان کوتاه مسئله}
+\problem{1-23}{Short title of the problem}
 \begin{statement}
-\dade{فقط اعداد و شرایط مسئله؛ برای شکل و جدول به کتاب ارجاع دهید...}
-\khaste{خلاصه‌ی تلگرافی خواسته‌ها با جمله‌بندی خودتان...}
+\dade{Only the numbers and conditions of the problem; refer to the book for figures and tables...}
+\khaste{A terse summary of what is asked, in your own words...}
 \end{statement}
 
 \begin{keyidea}
-نقشه‌ی راه مفهومی، پیش از ورود به محاسبات...
+The conceptual plan before the calculation...
 \end{keyidea}
 
-\band{۱} توضیح گام اول...
-\[ معادله \]
+\band{a} Explanation of the first step...
+\[ equation \]
 
-\band{۲} توضیح گام دوم...
+\band{b} Explanation of the second step...
 
 \begin{shakl}
-  % نمودار TikZ در صورت نیاز
+  % TikZ diagram if needed
 \end{shakl}
-\shaklcap{توضیح شکل.}
+\shaklcap{Figure caption.}
 
 \begin{tip}
-تذکر خطاهای رایج، مقایسه با کلید کتاب، تفسیر فیزیکی...
+Common mistakes, comparison with the book's key, physical interpretation...
 \end{tip}
 
 \begin{finalanswer}
-جمع‌بندی پاسخ...
+Summary of the answer...
 \end{finalanswer}
 ```
 
-**قواعد نگارش:**
+**Writing rules:**
 
-- **متن مسائل، شکل‌ها یا جدول‌های کتاب را کپی نکنید.** فقط داده‌ها و خواسته‌ها را با جمله‌بندی خودتان بنویسید و شکل‌ها را از نو طراحی کنید
-- معادلات با حداقل ۳ رقم معنادار
-- مقادیر کلید کتاب در بخش `tip` ذکر شوند (برای مقایسه)
-- شکل‌ها با `\shakl` و `\shaklcap` (نه با `figure` خام)
-- از ماکروهای موجود (`\band`, `\verdict`, `\pd`, `\dbar`) استفاده کنید
-
----
-
-## 🛠️ ابزارهای استفاده‌شده
-
-| ابزار | کاربرد |
-|-------|--------|
-| [LaTeX / XeLaTeX](https://tug.org/) | حروف‌چینی سند و پشتیبانی راست‌به‌چپ |
-| [TikZ](https://github.com/pgf-tikz/pgf) و [PGFPlots](https://pgfplots.sourceforge.net/) | شکل‌ها، نمودارها، دستگاه‌ها |
-| [Manim Community](https://www.manim.community/) *(برنامه‌ریزی‌شده)* | انیمیشن‌های توضیحی |
-| مدل‌های زبانی (Claude, ChatGPT) | کمک در نوشتن پاسخ‌ها (با بازبینی دستی) |
+- **Do not copy problem statements, figures or tables from the book.** Write only the data and what is asked, in your own words, and redraw figures from scratch
+- Give results to at least 3 significant figures
+- Quote the book's key values in the `tip` box (for comparison)
+- Use `\shakl` and `\shaklcap` for figures (not a raw `figure`)
+- Use the existing macros (`\band`, `\verdict`, `\pd`, `\dbar`)
 
 ---
 
-## ⚠️ سلب مسئولیت
+## 🛠️ Tools
 
-- این پاسخنامه **غیررسمی** است و هیچ وابستگی به ناشر یا نویسندگان کتاب ندارد.
-- پاسخ‌ها با کمک AI تهیه شده‌اند و **ممکن است خطا داشته باشند**. پیش از استناد، حتماً با محاسبه‌ی مستقل یا کلید رسمی مقایسه کنید.
-- این مخزن متن مسائل کتاب را بازتولید نمی‌کند و فقط داده‌های عددی و خواسته‌ی هر مسئله را به‌صورت خلاصه می‌آورد. برای صورت کامل مسائل، شکل‌ها و جدول‌ها به کتاب مراجعه کنید. **حق نشر کتاب اصلی و ترجمه‌ی فارسی آن نزد ناشران محفوظ است.**
-- اگر صاحب حق نشر هستید و نگرانی دارید، با ما تماس بگیرید تا محتوای مربوطه حذف شود.
-
----
-
-## 📜 مجوز
-
-محتوای اصلی این مخزن (پاسخ‌های تولیدی) تحت مجوز [**CC BY-SA 4.0**](https://creativecommons.org/licenses/by-sa/4.0/) منتشر می‌شود.
-
-این مجوز شامل کتاب اصلی، ترجمه‌ی فارسی آن و شکل‌ها و جدول‌های کتاب نمی‌شود.
+| Tool | Use |
+|------|-----|
+| [LaTeX / XeLaTeX](https://tug.org/) | Typesetting and right-to-left support |
+| [TikZ](https://github.com/pgf-tikz/pgf) and [PGFPlots](https://pgfplots.sourceforge.net/) | Figures, plots and apparatus |
+| [Manim Community](https://www.manim.community/) *(planned)* | Explanatory animations |
+| AI language models (Claude, ChatGPT) | Help with writing the solutions (reviewed by hand) |
 
 ---
 
-## 🌐 English Edition
+## ⚠️ Disclaimer
 
-An English translation of this solution manual is planned. If you'd like to help, open an Issue titled `[translation] English edition` or start a PR against the `en/` directory.
+- This solution manual is **unofficial** and is not affiliated with the publisher or the authors of the book.
+- The solutions were prepared with the help of AI and **may contain errors**. Check them against an independent calculation or the official key before relying on them.
+- This repository does not reproduce the problem statements of the book; it gives only a short summary of the numerical data and what each problem asks. See the book for the full statements, figures and tables. **The copyright of the original book and of its Persian translation belongs to their publishers.**
+- If you are a copyright holder and have concerns, please get in touch and the relevant content will be removed.
+
+---
+
+## 📜 License
+
+The original content of this repository (the solutions written here) is released under [**CC BY-SA 4.0**](https://creativecommons.org/licenses/by-sa/4.0/).
+
+This license does not cover the original book, its Persian translation, or the figures and tables of the book.
 
 ---
 
 <div align="center">
-  <sub>ساخته‌شده با ❤️ برای یادگیری ترمودینامیک</sub>
+  <sub>Made with ❤️ for learning thermodynamics</sub>
 </div>

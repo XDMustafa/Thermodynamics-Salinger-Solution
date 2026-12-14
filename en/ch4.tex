@@ -1,0 +1,1508 @@
+% =====================================================================
+%  Chapter 4 — Some Consequences of the First Law (Problems 4-1 to 4-39)
+%  Sign convention of the book: W is the work done BY the system, \dbar W = P\,dV
+%  Amounts in kilomoles, R = 8.314\times10^3 J kilomole^{-1} K^{-1}
+% =====================================================================
+
+% ---------------------------------------------------------------------
+\problem{4-1}{Van der Waals gas: the $u$--$T$--$v$ surface and $c_P-c_v$}
+\begin{statement}
+\dade{Van der Waals gas: $u = c_vT - a/v + \text{const}$ with $c_v$ constant}
+\khaste{(a) the $u$--$T$--$v$ surface; (b) proof of
+$c_P - c_v = \dfrac{R}{1 - 2a(v-b)^2/RTv^3}$.}
+\end{statement}
+
+\begin{keyidea}
+Along isochores $u$ is linear in $T$ with slope $c_v$, and along isotherms $u$ rises like $-a/v$ as $v$ increases. For (b)
+we use Eq.~(4-6) of the book:
+$c_P - c_v = \left[\pd{u}{v}{T} + P\right]\pd{v}{T}{P}$.
+\end{keyidea}
+
+\band{a} $\pd{u}{T}{v} = c_v$ is constant, so every isochoric section is a straight line with the same slope. Also
+$\pd{u}{v}{T} = a/v^2 > 0$, so every isothermal section is a rising curve that approaches the asymptote
+$u = c_vT + \text{const}$ as $v$ grows. The surface is built by putting these two families together.
+
+\begin{shakl}
+\begin{tikzpicture}[x={(1.25cm,0cm)}, y={(0.62cm,0.5cm)}, z={(0cm,0.75cm)}]
+  \draw[->, cG] (0,0,0) -- (3.4,0,0) node[right] {$v$};
+  \draw[->, cG] (0,0,0) -- (0,3.6,0) node[above right] {$T$};
+  \draw[->, cG] (0,0,-2.2) -- (0,0,3.4) node[above] {$u$};
+  \foreach \Tq in {0.5,1.0,1.5,2.0,2.5,3.0}{
+    \draw[solcurve, domain=0.45:3.2, samples=40, variable=\vx] plot ({\vx},{\Tq},{\Tq-1/\vx});
+  }
+  \foreach \vq in {0.5,1.0,2.0,3.2}{
+    \draw[cB, line width=0.7pt] ({\vq},0.5,{0.5-1/\vq}) -- ({\vq},3.0,{3.0-1/\vq});
+  }
+  \node[cA, font=\footnotesize] at (3.5,3.0,3.0) {$T=\text{const}$};
+  \node[cB, font=\footnotesize] at (0.5,3.3,0.6) {$v=\text{const}$};
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{The surface $u = c_vT - a/v$ with $c_v = a = 1$. Blue: isotherms. Red: isochores, all straight lines of slope $c_v$.}
+
+\band{b} From the energy equation $\pd{u}{v}{T} = a/v^2$, and from the equation of state
+$P + a/v^2 = RT/(v-b)$. So
+\[ \pd{u}{v}{T} + P = \frac{RT}{v-b}. \]
+For $\pd{v}{T}{P}$, differentiate the equation of state $(P + a/v^2)(v-b) = RT$ at constant pressure:
+\[ \left[-\frac{2a}{v^3}(v-b) + \left(P + \frac{a}{v^2}\right)\right]dv = R\,dT
+   \;\Longrightarrow\;
+   \pd{v}{T}{P} = \frac{R}{\dfrac{RT}{v-b} - \dfrac{2a(v-b)}{v^3}}. \]
+Multiplying the two:
+\[ c_P - c_v = \frac{RT}{v-b}\cdot\frac{R}{\dfrac{RT}{v-b} - \dfrac{2a(v-b)}{v^3}}
+   = \boxed{\frac{R}{1 - \dfrac{2a(v-b)^2}{RTv^3}}} \]
+When $a\to0$ or $v\to\infty$ the denominator tends to $1$ and the ideal-gas result $c_P - c_v = R$ is recovered.
+
+\begin{finalanswer}
+(a) The isochores are parallel lines of slope $c_v$ and the isotherms are $-a/v$ curves.
+(b) The required relation is proved. The key has no answer for this problem.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-2}{Gas with equation of state $(P+b)v = RT$}
+\begin{statement}
+\dade{$(P + b)v = RT$,\quad $u = aT + bv + u_0$}
+\khaste{(a) $c_v$; (b) $c_P - c_v = R$; (c) $Tv^{R/c_v} = \text{const}$ using Eq.~(4-8) of the book.}
+\end{statement}
+
+\begin{keyidea}
+Everything follows directly from the two equations: $\pd{u}{T}{v} = a$ and $\pd{u}{v}{T} = b$.
+\end{keyidea}
+
+\band{a} $c_v = \pd{u}{T}{v} = \boxed{a}$
+
+\band{b} From the equation of state, $\pd{v}{T}{P} = R/(P+b)$. So by Eq.~(4-6):
+\[ c_P - c_v = \left[\pd{u}{v}{T} + P\right]\pd{v}{T}{P} = (b + P)\frac{R}{P+b} = \boxed{R} \]
+
+\band{c} Eq.~(4-8): $c_v\pd{T}{v}{s} = -\left[\pd{u}{v}{T} + P\right] = -(P+b) = -RT/v$. So
+\[ \frac{dT}{T} = -\frac{R}{c_v}\frac{dv}{v}\;\Longrightarrow\; \boxed{Tv^{R/c_v} = \text{const}} \]
+
+\begin{finalanswer}
+(a) $c_v = a$, in agreement with the key. (b) $c_P - c_v = R$. (c) $Tv^{R/c_v} = \text{const}$.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-3}{A substance with $u - u_0 = 3T^2 + 2v$}
+\begin{statement}
+\dade{$u - u_0 = 3T^2 + 2v$ (arbitrary units); heat supplied at constant $v$: 5 units}
+\khaste{(a) the $u$--$T$--$v$ surface; (b) $\Delta T$ and the process shown on the surface;
+(c) can $\Delta T$ be found for an adiabatic 20\% reduction in volume? If not, what data are missing?}
+\end{statement}
+
+\begin{keyidea}
+At constant volume $\dbar q = du$. For an adiabatic process Eq.~(4-8) also needs $P$, and $P$ comes only from the equation
+of state, not from the energy equation.
+\end{keyidea}
+
+\band{a} $\pd{u}{T}{v} = c_v = 6T$ and $\pd{u}{v}{T} = 2$. The isochores are identical parabolas shifted up by $2v$, and
+the isotherms are parallel lines of slope $2$.
+
+\begin{shakl}
+\begin{tikzpicture}[x={(1.25cm,0cm)}, y={(0.7cm,0.55cm)}, z={(0cm,0.32cm)}]
+  \draw[->, cG] (0,0,0) -- (3.4,0,0) node[right] {$v$};
+  \draw[->, cG] (0,0,0) -- (0,2.3,0) node[above right] {$T$};
+  \draw[->, cG] (0,0,0) -- (0,0,15) node[above] {$u-u_0$};
+  \foreach \vq in {0,1,2,3}{
+    \draw[solcurve, domain=0:2, samples=30, variable=\tq] plot ({\vq},{\tq},{3*\tq*\tq+2*\vq});
+  }
+  \foreach \tq in {0.5,1.0,1.5,2.0}{
+    \draw[cG, line width=0.6pt] (0,{\tq},{3*\tq*\tq}) -- (3,{\tq},{3*\tq*\tq+6});
+  }
+  \draw[cB, line width=1.8pt, domain=0.8:1.5, samples=20, variable=\tq] plot (2,{\tq},{3*\tq*\tq+4});
+  \node[soldot] at (2,0.8,5.92) {};
+  \node[soldot] at (2,1.5,10.75) {};
+  \node[cB, font=\footnotesize, right] at (2.1,1.5,10.75) {$T_f$};
+  \node[cB, font=\footnotesize, right] at (2.1,0.8,5.4) {$T_i$};
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{The surface $u - u_0 = 3T^2 + 2v$. Blue: isochores (parabolas). Gray: isotherms. Red: the heating of part (b)
+at constant volume, which climbs along one isochore.}
+
+\band{b} At constant volume no work is done and $q = \Delta u = 3(T_f^2 - T_i^2) = 3(T_f - T_i)(T_f + T_i)$. With $q = 5$:
+\[ \boxed{\Delta T = T_f - T_i = \frac{5}{3(T_f + T_i)}} \]
+If only $T_i$ is known, $T_f = \sqrt{T_i^2 + 5/3}$.
+
+\band{c} \textbf{It cannot.} From Eq.~(4-8):
+\[ c_v\pd{T}{v}{s} = -\left[\pd{u}{v}{T} + P\right]\;\Longrightarrow\; 6T\,dT = -(2 + P)\,dv. \]
+To integrate, $P$ must be known as a function of $T$ and $v$. \textbf{Missing data: the equation of state of the substance},
+$P = P(T,v)$. The energy equation alone is not enough.
+
+\begin{finalanswer}
+(b) $\Delta T = 5/[3(T_f + T_i)]$, in agreement with the key (where the subscript $i$ is misread as $r$).
+(c) It cannot; the equation of state is needed.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-4}{Linear fit to $c_P$ of copper and the change in enthalpy}
+\begin{statement}
+\dade{Copper above $500\unit{K}$:\quad $c_P \approx a + bT$ (from the book's Fig.~3-10);\quad $P = 1\unit{atm}$,\quad $T: 500\to1200\unit{K}$}
+\khaste{(a) $a$ and $b$; (b) $\Delta h$.}
+\end{statement}
+
+\begin{tip}
+The $c_P$ readings are taken from the sketch of Fig.~3-10 (the same one as in Chapter 3). The reading precision is about
+$\pm0.2\times10^3$, so the third digit of $a$ and $b$ is not certain. The key gives $a = 24.0$ and $b = 6.9\times10^{-3}$.
+These are per mole and must be multiplied by $10^3$ for kilomoles. With these coefficients $c_P(1200) = 32.3\times10^3$,
+well above the curve ($29\times10^3$). The key's $\Delta h$ ($2.03\times10^4\unit{J\,mole^{-1}}$) does not match the key's
+own $a$ and $b$ either, which give $2.09\times10^4$.
+\end{tip}
+
+\begin{keyidea}
+At constant pressure $dh = c_P\,dT$. So $\Delta h$ is the area under the $c_P(T)$ curve, and for linear $c_P$ the area of a
+trapezoid. The line is fitted by least squares to all the points read in the range $500$ to $1200\unit{K}$.
+\end{keyidea}
+
+\band{a} Points read from the $c_P$ curve of the book's Fig.~3-10:
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+$T$ (K) & $500$ & $600$ & $800$ & $1000$ & $1200$ \\
+$c_P$ ($10^3$ J kilomole$^{-1}$K$^{-1}$) & $26.6$ & $27.2$ & $27.9$ & $28.5$ & $29.0$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+With $\bar T = 820\unit{K}$ and $\bar c_P = 27.84\times10^3$:
+\[ b = \frac{\sum(T - \bar T)(c_P - \bar c_P)}{\sum(T - \bar T)^2} = \frac{1096\times10^3}{3.28\times10^5} = 3.34,
+   \qquad a = \bar c_P - b\bar T = 25.1\times10^3 \]
+\[ \boxed{a \approx 25.1\times10^3\unit{J\,kilomole^{-1}K^{-1}},\qquad b \approx 3.3\unit{J\,kilomole^{-1}K^{-2}}} \]
+The largest deviation of the line from the points is about $0.1\times10^3$, so the linear relation is a good approximation in this range.
+
+\band{b}
+\[ \Delta h = \int_{T_1}^{T_2}(a + bT)\,dT = a(T_2 - T_1) + \frac{b}{2}(T_2^2 - T_1^2) \]
+\[ = (25.1\times10^3)(700) + 1.67\,(1.44\times10^6 - 0.25\times10^6) = (1.757 + 0.199)\times10^7
+   \approx \boxed{1.96\times10^{7}\unit{J\,kilomole^{-1}}} \]
+Direct trapezoidal integration over the table points also gives $1.96\times10^7$.
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=9cm, height=6.2cm, axis lines=left,
+    xlabel={$T$ (K)}, ylabel={$c_P$ ($10^3$ J kilomole$^{-1}$K$^{-1}$)},
+    xmin=400, xmax=1300, ymin=0, ymax=36]
+  \fill[cA!12] (axis cs:500,0) -- (axis cs:500,26.77) -- (axis cs:1200,29.11) -- (axis cs:1200,0) -- cycle;
+  \addplot[solcurve, domain=450:1250] {25.10 + 0.003341*x};
+  \addplot[cD, dashed, line width=0.9pt, domain=450:1250] {24.0 + 0.0069*x};
+  \addplot[only marks, mark=*, mark size=1.6pt, cB] coordinates
+    {(500,26.6) (600,27.2) (800,27.9) (1000,28.5) (1200,29.0)};
+  \node[font=\footnotesize, cA] at (axis cs:850,14) {$\Delta h$};
+  \node[font=\footnotesize, cA, below] at (axis cs:1050,28.4) {fit};
+  \node[font=\footnotesize, cD, above left] at (axis cs:1200,32.3) {key};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{Red points: readings from Fig.~3-10. Blue: least-squares fit. Dashed amber: the key's line ($a$ and $b$ times
+$10^3$), which overshoots the curve. The shaded area equals $\Delta h$.}
+
+\begin{finalanswer}
+(a) $a\approx25.1\times10^3\unit{J\,kilomole^{-1}K^{-1}}$ and $b\approx3.3\unit{J\,kilomole^{-1}K^{-2}}$.
+(b) $\Delta h\approx1.96\times10^7\unit{J\,kilomole^{-1}}$.
+\textbf{Difference from the key:} the key gives $a = 24.0$, $b = 6.9\times10^{-3}$ and $\Delta h = 2.03\times10^4$ per mole (a factor of $10^3$).
+After correcting the units, the key's $\Delta h$ differs from this answer by about 4\%. The key's $b$ is about twice the
+slope of the curve, and with the key's own $a$ it gives a different $\Delta h$ ($2.09\times10^7$).
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-5}{Relation between $\pd{h}{P}{T}$ and $\pd{T}{P}{h}$}
+\begin{statement}
+\khaste{Proof of $\pd{h}{P}{T} = -c_P\pd{T}{P}{h}$.}
+\end{statement}
+
+\begin{keyidea}
+The cyclic relation for the three variables $h$, $P$ and $T$.
+\end{keyidea}
+
+\[ \pd{h}{P}{T}\pd{P}{T}{h}\pd{T}{h}{P} = -1
+   \;\Longrightarrow\;
+   \pd{h}{P}{T} = -\pd{h}{T}{P}\pd{T}{P}{h} = \boxed{-c_P\pd{T}{P}{h}} \]
+This is Eq.~(4-27) of the book.
+
+\begin{finalanswer}
+Proved with the cyclic relation and $\pd{h}{T}{P} = c_P$.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-6}{The relation for $\pd{u}{T}{P}$}
+\begin{statement}
+\khaste{Proof of $\pd{u}{T}{P} = c_P - P\beta v$.}
+\end{statement}
+
+\begin{keyidea}
+$u = h - Pv$, and at constant pressure $P$ comes out of the derivative.
+\end{keyidea}
+
+\[ \pd{u}{T}{P} = \pd{h}{T}{P} - P\pd{v}{T}{P} = \boxed{c_P - P\beta v},
+   \qquad \beta \equiv \frac1v\pd{v}{T}{P}. \]
+
+\begin{finalanswer}
+Proved. $P\beta v$ is the share of the isobaric heat that goes into the work of expansion.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-7}{Share of the isobaric heat that goes into internal energy}
+\begin{statement}
+\dade{The relation of Problem 4-6; copper at $600\unit{K}$ and $1\unit{atm}$; ideal gas with $c_P = 5R/2$}
+\khaste{Compare $c_P$ and $P\beta v$ for (a) copper and (b) an ideal gas; the fraction of the isobaric heat used to increase $U$ for (c) the ideal gas and (d) copper.}
+\end{statement}
+
+\begin{keyidea}
+From Problem 4-6, the fraction of the isobaric heat that goes into internal energy is $(c_P - P\beta v)/c_P$. $\beta$ is
+read from the book's Fig.~2-16 and $c_P$ from the book's Fig.~3-10 at $600\unit{K}$.
+\end{keyidea}
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=9cm, height=5.8cm, axis lines=left,
+    xlabel={$T$ (K)}, ylabel={$\beta$ ($10^{-5}$ K$^{-1}$)},
+    xmin=0, xmax=1200, ymin=0, ymax=8, xtick={0,200,...,1200}, ytick={0,2,...,8}]
+  \addplot[cB, line width=1.1pt, domain=0:1200, samples=120] {4.5*tanh(x/90) + 0.0021*x};
+  \draw[densely dotted, cG] (axis cs:600,0) -- (axis cs:600,5.76) -- (axis cs:0,5.76);
+  \node[soldot] at (axis cs:600,5.76) {};
+  \node[font=\footnotesize, cB, above left] at (axis cs:600,5.76) {$5.8$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{Qualitative sketch of $\beta$ for copper. At $600\unit{K}$, $\beta\approx5.8\times10^{-5}\unit{K^{-1}}$.}
+
+\band{a} For copper $v = M/\rho = 63.5/8.93\times10^3 = 7.1\times10^{-3}\unit{m^3\,kilomole^{-1}}$. With $\beta\approx5.8\times10^{-5}\unit{K^{-1}}$:
+\[ P\beta v = (1.013\times10^5)(5.8\times10^{-5})(7.1\times10^{-3}) \approx \boxed{4.1\times10^{-2}\unit{J\,kilomole^{-1}K^{-1}}} \]
+compared with $c_P\approx\boxed{27.2\times10^3\unit{J\,kilomole^{-1}K^{-1}}}$, i.e.\ $P\beta v/c_P\approx1.5\times10^{-6}$.
+
+\band{b} For an ideal gas $\beta = 1/T$ and $Pv = RT$, so $P\beta v = \boxed{R}$ compared with $c_P = \boxed{5R/2}$.
+
+\band{c} $\dfrac{c_P - R}{c_P} = \dfrac{c_v}{c_P} = \dfrac35 = \boxed{0.60}$
+
+\band{d} $1 - 1.5\times10^{-6}$: \textbf{practically all} of the heat goes into internal energy, because the expansion of the solid is extremely small.
+
+\begin{finalanswer}
+(a) $c_P\approx27.2\times10^3$ and $P\beta v\approx4.1\times10^{-2}$ \quad (b) $5R/2$ and $R$ \quad (c) $0.60$ \quad
+(d) practically all. Agrees with the key. The key gives $4.02\times10^{-2}$; the difference is within the precision of reading $\beta$ from the figure.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-8}{Enthalpy of the gas $(P+b)v = RT$}
+\begin{statement}
+\dade{The gas of Problem 4-2}
+\khaste{(a) $h = (a + R)T + \text{const}$; (b) $c_P$; (c) $T(P + b)^{-R/c_P} = \text{const}$ using Eq.~(4-16) of the book; (d) $\pd{h}{v}{P} = c_PT/v$.}
+\end{statement}
+
+\begin{tip}
+The printed text says ``the gas of Problem 4-7'', but a gas with $(P+b)v = RT$ and $u = aT + bv + u_0$ appears only in
+Problem 4-2; Problem 4-7 is about copper. The statement above therefore refers to 4-2.
+\end{tip}
+
+\begin{keyidea}
+$h = u + Pv$, and for this gas $(P + b)v = RT$, so the $bv$ term of the internal energy combines exactly with $Pv$.
+\end{keyidea}
+
+\band{a} $h = aT + bv + u_0 + Pv = aT + (P + b)v + u_0 = \boxed{(a + R)T + u_0}$
+
+\band{b} $c_P = \pd{h}{T}{P} = \boxed{a + R}$, consistent with Problem 4-2 ($c_v = a$ and $c_P - c_v = R$).
+
+\band{c} Since $h$ is a function of $T$ only, $\pd{h}{P}{T} = 0$. Eq.~(4-16):
+\[ c_P\pd{T}{P}{s} = -\left[\pd{h}{P}{T} - v\right] = v = \frac{RT}{P + b}
+   \;\Longrightarrow\; \frac{dT}{T} = \frac{R}{c_P}\frac{dP}{P + b} \]
+\[ \Longrightarrow\;\boxed{T(P + b)^{-R/c_P} = \text{const}} \]
+
+\band{d} $\pd{h}{v}{P} = c_P\pd{T}{v}{P} = c_P\dfrac{P + b}{R} = \boxed{\dfrac{c_PT}{v}}$
+
+\begin{finalanswer}
+(a) $h = (a+R)T + \text{const}$ \quad (b) $c_P = a + R$, in agreement with the key \quad
+(c) $T(P+b)^{-R/c_P} = \text{const}$ \quad (d) $c_PT/v$.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-9}{Derivatives of $h$ with respect to $P$ and $v$}
+\begin{statement}
+\khaste{The counterparts of Eqs.~(4-18) and (4-19) of the book for $h(P, v)$.}
+\end{statement}
+
+\begin{keyidea}
+Eqs.~(4-18) and (4-19) were obtained by writing $u(T,v)$ and changing variables to $(P,v)$. For $h$ it is natural to start
+from $h(T,P)$, whose derivatives are $c_P$ and $\pd{h}{P}{T}$.
+\end{keyidea}
+
+From $dh = c_P\,dT + \pd{h}{P}{T}dP$ and $dT = \pd{T}{P}{v}dP + \pd{T}{v}{P}dv$:
+\[ dh = \left[c_P\pd{T}{P}{v} + \pd{h}{P}{T}\right]dP + c_P\pd{T}{v}{P}dv. \]
+So
+\[ \boxed{\pd{h}{v}{P} = c_P\pd{T}{v}{P}},\qquad
+   \boxed{\pd{h}{P}{v} = c_P\pd{T}{P}{v} + \pd{h}{P}{T}} \]
+The first is the analogue of (4-18) (it is Eq.~(4-23) of the book) and the second the analogue of (4-19).
+
+\begin{finalanswer}
+$\pd{h}{v}{P} = c_P\pd{T}{v}{P}$ and $\pd{h}{P}{v} = c_P\pd{T}{P}{v} + \pd{h}{P}{T}$.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-10}{Proof of Eqs.~(4-22) to (4-25)}
+\begin{statement}
+\khaste{Derivation of Eqs.~(4-22) to (4-25) of the book.}
+\end{statement}
+
+The equations of the book:
+\[ \text{(4-22)}\ \pd{u}{P}{v} = c_v\pd{T}{P}{v},\qquad \text{(4-23)}\ \pd{h}{v}{P} = c_P\pd{T}{v}{P}, \]
+\[ \text{(4-24)}\ \dbar q = c_P\pd{T}{v}{P}dv + c_v\pd{T}{P}{v}dP,\qquad
+   \text{(4-25)}\ c_v\pd{P}{v}{s} = c_P\pd{P}{v}{T}. \]
+
+\begin{keyidea}
+(4-22) and (4-23) are the chain rule. For (4-24), write $\dbar q$ as $A\,dv + B\,dP$ and find $A$ and $B$ from two simple
+processes (isobaric and isochoric). (4-25) is the case $\dbar q = 0$.
+\end{keyidea}
+
+\band{4-22} With $u(T,v)$ at constant $v$: $\pd{u}{P}{v} = \pd{u}{T}{v}\pd{T}{P}{v} = c_v\pd{T}{P}{v}$.
+
+\band{4-23} With $h(T,P)$ at constant $P$: $\pd{h}{v}{P} = \pd{h}{T}{P}\pd{T}{v}{P} = c_P\pd{T}{v}{P}$.
+
+\band{4-24} $\dbar q = du + P\,dv$ and $u = u(P,v)$, so
+\[ \dbar q = \pd{u}{P}{v}dP + \left[\pd{u}{v}{P} + P\right]dv. \]
+By (4-22) the coefficient of $dP$ is $c_v\pd{T}{P}{v}$. At constant pressure $dh = du + P\,dv$, so
+$\pd{u}{v}{P} + P = \pd{h}{v}{P}$, which by (4-23) equals $c_P\pd{T}{v}{P}$. Therefore
+\[ \dbar q = c_P\pd{T}{v}{P}dv + c_v\pd{T}{P}{v}dP. \]
+
+\band{4-25} In a reversible adiabatic process $\dbar q = 0$:
+\[ \pd{P}{v}{s} = -\frac{c_P}{c_v}\,\frac{\pd{T}{v}{P}}{\pd{T}{P}{v}} = \frac{c_P}{c_v}\pd{P}{v}{T}, \]
+since by the cyclic relation $\pd{P}{v}{T} = -\pd{T}{v}{P}\big/\pd{T}{P}{v}$. So $c_v\pd{P}{v}{s} = c_P\pd{P}{v}{T}$.
+
+\begin{finalanswer}
+All four equations are proved. Important consequence: on the $P$--$v$ plane the slope of an adiabat is $\gamma = c_P/c_v$ times the slope of an isotherm.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-11}{Heat along three paths between two states of an ideal gas}
+\begin{statement}
+\dade{Ideal gas with $c_v = 5R/2$; three paths $acb$, $adb$, $ab$ from $a$ to $b$ (the book's Fig.~4-8);\quad $P_2 = 2P_1$,\quad $v_2 = 2v_1$; one kilomole}
+\khaste{(a) $Q$ along each path in terms of $R$ and $T_1$; (b) the molar specific heat along path $ab$.}
+\end{statement}
+
+\begin{keyidea}
+The temperature at each corner follows from $T = Pv/R$. On each isochoric leg $q = c_v\Delta T$ and on each isobaric leg
+$q = c_P\Delta T$, with $c_P = 7R/2$. Along the path $a$-$b$, $q = \Delta u + w$, where $w$ is the area of the trapezoid under the line.
+\end{keyidea}
+
+\[ T_a = T_1,\qquad T_c = \frac{P_2v_1}{R} = 2T_1,\qquad T_d = \frac{P_1v_2}{R} = 2T_1,\qquad T_b = T_2 = 4T_1 \]
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=8.5cm, height=7cm, axis lines=left,
+    xlabel={$v$}, ylabel={$P$}, xmin=0, xmax=2.9, ymin=0, ymax=2.8,
+    xtick={1,2}, xticklabels={$v_1$,$v_2$}, ytick={1,2}, yticklabels={$P_1$,$P_2$}]
+  \addplot[cG, dashed, domain=0.38:2.8, samples=60] {1/x};
+  \addplot[cG, dashed, domain=1.45:2.8, samples=60] {4/x};
+  \node[font=\footnotesize, cG] at (axis cs:2.7,0.5) {$T_1$};
+  \node[font=\footnotesize, cG] at (axis cs:2.7,1.65) {$T_2$};
+  \addplot[solaux] coordinates {(0,0) (1,1)};
+  \addplot[cA, line width=1.1pt, -{Stealth[length=2.4mm]}] coordinates {(1,1) (1,2) (2,2)};
+  \addplot[cB, line width=1.1pt, -{Stealth[length=2.4mm]}] coordinates {(1,1) (2,1) (2,2)};
+  \addplot[cC, line width=1.1pt, -{Stealth[length=2.4mm]}] coordinates {(1,1) (2,2)};
+  \node[soldot] at (axis cs:1,1) {}; \node[below right, font=\footnotesize] at (axis cs:1,1) {$a$};
+  \node[soldot] at (axis cs:2,2) {}; \node[above right, font=\footnotesize] at (axis cs:2,2) {$b$};
+  \node[soldot] at (axis cs:1,2) {}; \node[above left, font=\footnotesize] at (axis cs:1,2) {$c$};
+  \node[soldot] at (axis cs:2,1) {}; \node[below right, font=\footnotesize] at (axis cs:2,1) {$d$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{The three paths of Problem 4-11 with $P_2 = 2P_1$ and $v_2 = 2v_1$. Blue: $acb$, red: $adb$, green: $ab$.}
+
+\band{a}
+\[ q_{acb} = c_v(T_c - T_a) + c_P(T_b - T_c) = \tfrac52R(T_1) + \tfrac72R(2T_1) = \boxed{\tfrac{19}{2}RT_1} \]
+\[ q_{adb} = c_P(T_d - T_a) + c_v(T_b - T_d) = \tfrac72R(T_1) + \tfrac52R(2T_1) = \boxed{\tfrac{17}{2}RT_1} \]
+Along the path $a$-$b$: $\Delta u = c_v(3T_1) = \tfrac{15}{2}RT_1$ and
+$w = \tfrac12(P_1 + P_2)(v_2 - v_1) = \tfrac32P_1v_1 = \tfrac32RT_1$, so
+\[ q_{ab} = \tfrac{15}{2}RT_1 + \tfrac32RT_1 = \boxed{9RT_1} \]
+
+\band{b} Along $a$-$b$, $P = Av$. So $Pv = Av^2 = RT$ and $P\,dv = \tfrac12R\,dT$. Therefore
+$\dbar q = c_v\,dT + \tfrac12R\,dT$ and
+\[ c_{ab} = c_v + \frac R2 = \boxed{3R}, \]
+which also equals $q_{ab}/\Delta T = 9RT_1/3T_1$.
+
+\begin{finalanswer}
+$q_{acb} = 19RT_1/2$, $q_{adb} = 17RT_1/2$, $q_{ab} = 9RT_1$ and $c_{ab} = 3R$. Agrees with the key (after correcting a swap of labels).
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-12}{Adiabatic slopes for a van der Waals gas}
+\begin{statement}
+\dade{Van der Waals gas with the energy equation of Problem 4-1}
+\khaste{Proof of $\pd{T}{v}{s} = \dfrac{\gamma}{v\kappa}\pd{T}{P}{s}$.}
+\end{statement}
+
+\begin{tip}
+\textbf{Sign in the book's statement.} The printed statement has no minus sign, but the correct relation is
+$\pd{T}{v}{s} = -\dfrac{\gamma}{v\kappa}\pd{T}{P}{s}$. In any ordinary substance adiabatic compression raises the
+temperature, so $\pd{T}{v}{s}<0$ and $\pd{T}{P}{s}>0$. Since $\gamma$ and $v\kappa$ are positive, the two sides of the
+relation without the minus sign have opposite signs. An explicit check for the van der Waals gas is given at the end of the solution.
+\end{tip}
+
+\begin{keyidea}
+The chain rule at constant entropy, together with Eq.~(4-25):
+$\pd{P}{v}{s} = \gamma\pd{P}{v}{T} = -\gamma/(v\kappa)$. This relation holds for any substance; the van der Waals gas is
+just one example.
+\end{keyidea}
+
+\[ \pd{T}{v}{s} = \pd{T}{P}{s}\pd{P}{v}{s} = \pd{T}{P}{s}\cdot\gamma\pd{P}{v}{T}
+   = \boxed{-\frac{\gamma}{v\kappa}\pd{T}{P}{s}} \]
+since $\kappa = -\frac1v\pd{v}{P}{T}$.
+
+\textbf{Check for the van der Waals gas.} From (4-8) and Problem 4-1:
+$\pd{T}{v}{s} = -\dfrac{1}{c_v}\left(\dfrac{a}{v^2} + P\right) = -\dfrac{RT}{c_v(v-b)}$, which is negative.
+The right-hand side is also negative, since $\pd{T}{P}{s}>0$. Using $(\partial T/\partial P)_s = Tv\beta/c_P$ (proved in
+later chapters with the second law) and $\gamma = c_P/c_v$, the right-hand side equals $-T\beta/(c_v\kappa)$. For a van der
+Waals gas $\beta/\kappa = \pd{P}{T}{v} = R/(v-b)$, so the right-hand side becomes $-RT/[c_v(v-b)]$ and the two sides agree exactly.
+
+\begin{finalanswer}
+$\pd{T}{v}{s} = -(\gamma/v\kappa)\pd{T}{P}{s}$ for any substance, including the van der Waals gas. \textbf{The printed
+statement lacks the minus sign}, and without it the relation is wrong. The key has no answer.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-13}{Paramagnetic substance obeying Curie's law}
+\begin{statement}
+\dade{Paramagnetic substance obeying Curie's law; $U = U(T)$}
+\khaste{Proof of (a) $\dbar Q = C_M\,dT - \mathcal{H}\,dM$; (b) $\dbar Q = C_{\mathcal H}\,dT - M\,d\mathcal{H}$; (c) $C_{\mathcal H} - C_M = M\mathcal{H}/T$.}
+\end{statement}
+
+\begin{keyidea}
+The magnetic work is $\dbar W = -\mathcal{H}\,dM$, so $\dbar Q = dU - \mathcal{H}\,dM$. Curie's law is
+$M = C_C\mathcal{H}/T$.
+\end{keyidea}
+
+\band{a} Since $U = U(T)$, $dU = C_M\,dT$ and $\boxed{\dbar Q = C_M\,dT - \mathcal{H}\,dM}$.
+
+\band{b} From Curie's law
+$dM = \dfrac{C_C}{T}d\mathcal{H} - \dfrac{C_C\mathcal H}{T^2}dT = \dfrac{M}{\mathcal H}d\mathcal{H} - \dfrac MT dT$. So
+\[ \dbar Q = C_M\,dT - M\,d\mathcal{H} + \frac{M\mathcal H}{T}dT = \left(C_M + \frac{M\mathcal H}{T}\right)dT - M\,d\mathcal{H}. \]
+At constant $\mathcal H$, $\dbar Q = C_{\mathcal H}dT$, so the coefficient of $dT$ is $C_{\mathcal H}$ and
+$\boxed{\dbar Q = C_{\mathcal H}\,dT - M\,d\mathcal{H}}$.
+
+\band{c} Comparing the two expressions: $\boxed{C_{\mathcal H} - C_M = M\mathcal{H}/T}$. This is the analogue of
+$c_P - c_v = R$ for an ideal gas.
+
+\begin{finalanswer}
+All three relations are proved. The key has no answer.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-14}{Heat capacities of a one-dimensional system}
+\begin{statement}
+\dade{One-dimensional system (stretched wire);\quad $H = U - \mathcal{F}L$}
+\khaste{Proof of (a) $C_L = \pd{U}{T}{L}$; (b) $C_{\mathcal F} = \pd{H}{T}{\mathcal F}$; (c) $C_L\pd{\mathcal F}{L}{S} = C_{\mathcal F}\pd{\mathcal F}{L}{T}$.}
+\end{statement}
+
+\begin{keyidea}
+The work of a one-dimensional system is $\dbar W = -\mathcal{F}\,dL$, so $\dbar Q = dU - \mathcal{F}\,dL$. Part (c) is the
+counterpart of Eq.~(4-25), with $P\to-\mathcal F$ and $v\to L$.
+\end{keyidea}
+
+\band{a} At constant $L$, $\dbar Q = dU$, so $C_L = \pd{U}{T}{L}$.
+
+\band{b} $dH = dU - \mathcal{F}\,dL - L\,d\mathcal{F}$, so $\dbar Q = dH + L\,d\mathcal{F}$. At constant $\mathcal F$,
+$\dbar Q = dH$ and $C_{\mathcal F} = \pd{H}{T}{\mathcal F}$.
+
+\band{c} Write $\dbar Q$ in terms of $dL$ and $d\mathcal F$: $\dbar Q = A\,dL + B\,d\mathcal{F}$. At constant
+$\mathcal F$, $\dbar Q = C_{\mathcal F}dT = C_{\mathcal F}\pd{T}{L}{\mathcal F}dL$, so $A = C_{\mathcal F}\pd{T}{L}{\mathcal F}$.
+Likewise, at constant $L$, $B = C_L\pd{T}{\mathcal F}{L}$. In a reversible adiabatic process:
+\[ \pd{\mathcal F}{L}{S} = -\frac AB = -\frac{C_{\mathcal F}}{C_L}\,\frac{\pd{T}{L}{\mathcal F}}{\pd{T}{\mathcal F}{L}}
+   = \frac{C_{\mathcal F}}{C_L}\pd{\mathcal F}{L}{T} \]
+So $\boxed{C_L\pd{\mathcal F}{L}{S} = C_{\mathcal F}\pd{\mathcal F}{L}{T}}$.
+
+\begin{finalanswer}
+All three relations are proved. The key has no answer.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-15}{Two vanishing derivatives for an ideal gas}
+\begin{statement}
+\khaste{For an ideal gas: (a) $\pd{u}{P}{T} = 0$; (b) $\pd{T}{P}{u} = 0$.}
+\end{statement}
+
+\begin{keyidea}
+The internal energy of an ideal gas is a function of $T$ only (Eq.~(4-31) of the book).
+\end{keyidea}
+
+\band{a} $u = u(T)$, so at constant $T$, $u$ does not change with $P$: $\pd{u}{P}{T} = 0$.
+
+\band{b} From the cyclic relation $\pd{T}{P}{u} = -\pd{u}{P}{T}\big/\pd{u}{T}{P} = -0/c_v = 0$, since $c_v$ is finite.
+Put simply: constant $u$ means constant $T$.
+
+\begin{finalanswer}
+Both derivatives vanish, because $u = u(T)$.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-16}{Joule experiment with a van der Waals gas in two vessels}
+\begin{statement}
+\dade{Joule apparatus (the book's Fig.~4-1), two vessels of equal volume $V$ containing $n_A$ and $n_B$ kilomoles of a van der Waals gas, both at $T_1$}
+\khaste{$\Delta T$ after the valve is opened and equilibrium is reached.}
+\end{statement}
+
+\begin{keyidea}
+The gas exchanges no heat with the surroundings and the total volume is constant, so $Q = W = 0$ and $U$ stays constant.
+For $n$ kilomoles, $U = n c_vT - an^2/V + \text{const}$.
+\end{keyidea}
+
+\begin{shakl}
+\begin{tikzpicture}
+  \fill[pattern=north east lines, pattern color=cG] (-0.3,-0.3) rectangle (7.3,3.0);
+  \fill[cA!5] (0,0) rectangle (7,3.0);
+  \draw[cG, line width=0.8pt] (-0.3,3.0) -- (-0.3,-0.3) -- (7.3,-0.3) -- (7.3,3.0);
+  \draw[cG, line width=0.8pt] (0,3.0) -- (0,0) -- (7,0) -- (7,3.0);
+  \draw[cA, dashed, line width=0.6pt] (0,2.6) -- (7,2.6);
+  \draw[line width=1pt] (3.2,1.25) -- (4.3,1.25);
+  \draw[line width=1pt] (3.2,1.35) -- (4.3,1.35);
+  \draw[solcurve, fill=cA!35] (2.4,1.3) circle (0.8);
+  \draw[solcurve, fill=cA!12] (5.1,1.3) circle (0.8);
+  \draw[cB, line width=1pt, fill=white] (3.75,1.3) circle (0.13);
+  \draw[cB, line width=1pt] (3.75,1.43) -- (3.75,1.85);
+  \node[font=\footnotesize, align=center] at (2.4,1.3) {$A$\\ $n_A$};
+  \node[font=\footnotesize, align=center] at (5.1,1.3) {$B$\\ $n_B$};
+  \draw[line width=0.8pt, fill=cB!30] (0.75,0.45) circle (0.16);
+  \draw[line width=0.8pt] (0.67,0.6) -- (0.67,3.4) arc (180:0:0.08) -- (0.83,0.6);
+  \foreach \yq in {1.0,1.3,1.6,1.9,2.2,2.5,2.8,3.1}{\draw[line width=0.5pt] (0.83,\yq) -- (0.98,\yq);}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{Schematic of the Gay-Lussac--Joule experiment: two vessels joined by a tube with a valve, in a water bath with
+insulated walls, and a thermometer on the left. In this problem both vessels contain gas.}
+
+Initial state (vessels separate) and final state ($n = n_A + n_B$ in volume $2V$):
+\[ U_i = (n_A + n_B)c_vT_1 - \frac{a n_A^2}{V} - \frac{a n_B^2}{V},\qquad
+   U_f = (n_A + n_B)c_vT_2 - \frac{a(n_A + n_B)^2}{2V}. \]
+With $U_f = U_i$:
+\[ (n_A + n_B)c_v\Delta T = \frac{a}{2V}\left[(n_A + n_B)^2 - 2n_A^2 - 2n_B^2\right] = \frac{a}{2V}\left(2n_An_B - n_A^2 - n_B^2\right) \]
+\[ \boxed{\Delta T = \frac{a\,(2n_An_B - n_A^2 - n_B^2)}{2c_vV(n_A + n_B)} = -\frac{a\,(n_A - n_B)^2}{2c_vV(n_A + n_B)}} \]
+$\Delta T\le 0$. If $n_A = n_B$, the density is the same on both sides from the start and the temperature does not
+change. Otherwise the gas cools.
+
+\begin{finalanswer}
+$\Delta T = -a(n_A - n_B)^2/[2c_vV(n_A + n_B)]$, in agreement with the key.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-17}{Enthalpy of an ideal gas and the $h$--$P$--$T$ surface}
+\begin{statement}
+\khaste{For an ideal gas: (a) $h - h_0 = c_P(T - T_0)$; (b) the $h$--$P$--$T$ surface.}
+\end{statement}
+
+\begin{keyidea}
+For an ideal gas $h = u + Pv = u(T) + RT$, so $h$ too is a function of $T$ only.
+\end{keyidea}
+
+\band{a} $\pd{h}{P}{T} = 0$ and $dh = c_P\,dT$. With $c_P$ constant:
+$\boxed{h - h_0 = c_P(T - T_0)}$ (Eq.~(4-36) of the book).
+
+\band{b} The surface is a plane that is level in the $P$ direction. The isotherms are lines parallel to the $P$ axis and
+the isobars are identical lines of slope $c_P$.
+
+\begin{shakl}
+\begin{tikzpicture}[x={(1.2cm,0cm)}, y={(0.65cm,0.5cm)}, z={(0cm,0.8cm)}]
+  \draw[->, cG] (0,0,0) -- (3.5,0,0) node[right] {$T$};
+  \draw[->, cG] (0,0,0) -- (0,3.4,0) node[above right] {$P$};
+  \draw[->, cG] (0,0,0) -- (0,0,3.6) node[above] {$h$};
+  \fill[cA!10] (0.3,0.3,0.3) -- (3,0.3,3) -- (3,3,3) -- (0.3,3,0.3) -- cycle;
+  \foreach \pq in {0.3,1.2,2.1,3.0}{\draw[cB, line width=0.7pt] (0.3,{\pq},0.3) -- (3,{\pq},3);}
+  \foreach \tq in {0.3,1.2,2.1,3.0}{\draw[solcurve] ({\tq},0.3,{\tq}) -- ({\tq},3,{\tq});}
+  \node[cB, font=\footnotesize] at (3.5,1.2,3.1) {$P=\text{const}$};
+  \node[cA, font=\footnotesize] at (1.2,3.6,1.4) {$T=\text{const}$};
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{The $h$--$P$--$T$ surface of an ideal gas: a plane that does not change with $P$. Blue: isotherms. Red: isobars with slope $c_P$.}
+
+\begin{finalanswer}
+(a) $h - h_0 = c_P(T - T_0)$ \quad (b) a plane with horizontal isotherms.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-18}{Joule and Joule--Thomson coefficients of a van der Waals gas}
+\begin{statement}
+\dade{Van der Waals gas with the energy equation of Problem 4-1}
+\khaste{(a) the Joule coefficient $\eta$; (b) $h(v, T)$; (c) the Joule--Thomson coefficient $\mu$; (d) the limit $a = b = 0$ (hint: Problem 2-22).}
+\end{statement}
+
+\begin{tip}
+Signs are missing or reversed in the key. (a) The key gives $a/(c_vv^2)$, but $\eta = -a/(c_vv^2)$: a van der Waals gas
+cools in free expansion. (b) The key gives the last term as $-RTv/(v-b)$; it should be $+RTv/(v-b)$. (c) The key's
+fraction is garbled in the scanned copy, but its numerator and denominator agree with the answer below.
+\end{tip}
+
+\begin{keyidea}
+$\eta = \pd{T}{v}{u} = -\pd{u}{v}{T}/c_v$ and $\mu = \pd{T}{P}{h} = -\pd{h}{P}{T}/c_P$. For (c),
+$\pd{h}{P}{T} = \pd{h}{v}{T}\pd{v}{P}{T} = -v\kappa\pd{h}{v}{T}$, where $\kappa$ of the van der Waals gas is from Problem 2-22:
+$\kappa = \dfrac{v^2(v-b)^2}{RTv^3 - 2a(v-b)^2}$.
+\end{keyidea}
+
+\band{a} $\pd{u}{v}{T} = a/v^2$, so $\boxed{\eta = -\dfrac{a}{c_vv^2}}$.
+
+\band{b} With $Pv = \dfrac{RTv}{v-b} - \dfrac av$:
+\[ \boxed{h = u + Pv = c_vT + \frac{RTv}{v-b} - \frac{2a}{v} + \text{const}} \]
+
+\band{c} From (b):
+\[ \pd{h}{v}{T} = \frac{2a}{v^2} - \frac{RTb}{(v-b)^2} = \frac{2a(v-b)^2 - RTbv^2}{v^2(v-b)^2}. \]
+So
+\[ \mu = \frac{v\kappa}{c_P}\pd{h}{v}{T}
+   = \frac{1}{c_P}\cdot\frac{v^3(v-b)^2}{RTv^3 - 2a(v-b)^2}\cdot\frac{2a(v-b)^2 - RTbv^2}{v^2(v-b)^2} \]
+\[ \boxed{\mu = \frac{2av(v-b)^2 - RTbv^3}{c_P\left[RTv^3 - 2a(v-b)^2\right]}} \]
+At low density ($v\gg b$) this tends to $\mu\approx(2a/RT - b)/c_P$. So $\mu>0$ at low temperatures (cooling on
+throttling) and $\mu<0$ at high temperatures. $c_P$ is the expression of Problem 4-1.
+
+\band{d} With $a = b = 0$: $\eta = 0$, $h = c_vT + RT = c_PT + \text{const}$ and $\mu = 0$, i.e.\ ideal-gas behavior.
+
+\begin{finalanswer}
+(a) $\eta = -a/(c_vv^2)$ \quad (b) $h = c_vT + RTv/(v-b) - 2a/v + \text{const}$ \quad
+(c) $\mu = [2av(v-b)^2 - RTbv^3]/\{c_P[RTv^3 - 2a(v-b)^2]\}$ \quad (d) all three reduce to the ideal gas.
+The key's signs in (a) and (b) are wrong.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-19}{Relations of $h$ to $\mu$, $\beta$ and $\kappa$}
+\begin{statement}
+\khaste{Proof of (a) $\pd{h}{P}{T} = -\mu c_P$; (b) $\pd{h}{T}{v} = c_P\left[1 - \dfrac{\beta\mu}{\kappa}\right]$;
+(c) $\pd{T}{v}{h} = \dfrac{\mu}{v\kappa - \mu v\beta}$; (d) $\pd{h}{v}{T} = \dfrac{\mu c_P}{v\kappa}$.}
+\end{statement}
+
+\begin{tip}
+\textbf{Sign in the book's statement.} The printed statement of part (c) has no minus sign, but the calculation below gives
+one: $\pd{T}{v}{h} = -\mu/(v\kappa - \mu v\beta)$. Physical check: when a gas with $\mu>0$ and $\beta\mu\ll\kappa$ is
+throttled, the pressure falls, the volume increases and the temperature falls. So $\pd{T}{v}{h}<0$, whereas the
+expression without the minus sign is positive.
+\end{tip}
+
+\begin{keyidea}
+Everything follows from $dh = c_P\,dT + \pd{h}{P}{T}dP$, the definition $\mu = \pd{T}{P}{h}$,
+$\pd{P}{T}{v} = \beta/\kappa$ and $\pd{P}{v}{T} = -1/(v\kappa)$.
+\end{keyidea}
+
+\band{a} As in Problem 4-5 with $\mu\equiv\pd{T}{P}{h}$: $\pd{h}{P}{T} = -c_P\mu$.
+
+\band{b} $\pd{h}{T}{v} = c_P + \pd{h}{P}{T}\pd{P}{T}{v} = c_P - \mu c_P\dfrac{\beta}{\kappa} = c_P\left[1 - \dfrac{\beta\mu}{\kappa}\right]$.
+
+\band{d} (before c) $\pd{h}{v}{T} = \pd{h}{P}{T}\pd{P}{v}{T} = (-\mu c_P)\left(-\dfrac{1}{v\kappa}\right) = \dfrac{\mu c_P}{v\kappa}$.
+
+\band{c} At constant $h$, $dT = \mu\,dP$ and $dv = v\beta\,dT - v\kappa\,dP = v(\beta\mu - \kappa)\,dP$. So
+\[ \pd{T}{v}{h} = \frac{\mu}{v(\beta\mu - \kappa)} = \boxed{-\frac{\mu}{v\kappa - \mu v\beta}}, \]
+which also equals $-\pd{h}{v}{T}\big/\pd{h}{T}{v}$ from (b) and (d).
+
+\begin{finalanswer}
+(a), (b) and (d) are proved. In (c) the correct result is $-\mu/(v\kappa - \mu v\beta)$; the printed statement lacks the minus sign. The key has no answer.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-20}{Adiabatic relations for an ideal gas}
+\begin{statement}
+\khaste{For a reversible adiabatic process of an ideal gas: (a) $TP^{(1-\gamma)/\gamma} = \text{const}$; (b) $Tv^{\gamma-1} = \text{const}$.}
+\end{statement}
+
+\begin{keyidea}
+Use Eq.~(4-16) for (a) and (4-8) for (b), with $\pd{h}{P}{T} = \pd{u}{v}{T} = 0$ and
+$R/c_v = \gamma - 1$, $R/c_P = (\gamma-1)/\gamma$.
+\end{keyidea}
+
+\band{a} $c_P\pd{T}{P}{s} = v = RT/P$, so
+$\dfrac{dT}{T} = \dfrac{\gamma-1}{\gamma}\dfrac{dP}{P}$ and $\boxed{TP^{(1-\gamma)/\gamma} = \text{const}}$.
+
+\band{b} $c_v\pd{T}{v}{s} = -P = -RT/v$, so $\dfrac{dT}{T} = -(\gamma-1)\dfrac{dv}{v}$ and
+$\boxed{Tv^{\gamma-1} = \text{const}}$.
+
+\begin{finalanswer}
+(a) $TP^{(1-\gamma)/\gamma} = \text{const}$ \quad (b) $Tv^{\gamma-1} = \text{const}$. The key has no answer.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-21}{Insulated cylinder with a piston and a heater}
+\begin{statement}
+\dade{Insulated cylinder with a frictionless insulated piston (the book's Fig.~4-9); on each side $n$ kilomoles of an ideal gas at $(P_0, V_0, T_0)$;\quad
+$\gamma = 1.5$,\quad $c_v$ constant; the left side is heated slowly until $P_{\text{right}} = 27P_0/8$}
+\khaste{In terms of $n$, $c_v$, $T_0$: (a) work done on the right-hand gas; (b) final $T$ on the right; (c) final $T$ on the left; (d) heat supplied to the left.}
+\end{statement}
+
+\begin{keyidea}
+The right-hand gas undergoes a reversible adiabatic process: $PV^\gamma = \text{const}$. The pressures on the two sides are
+always equal and the total volume $2V_0$ stays constant. The work done on the right-hand gas equals the increase in its
+internal energy.
+\end{keyidea}
+
+\begin{shakl}
+\begin{tikzpicture}
+  \fill[pattern=north east lines, pattern color=cG] (0,0) rectangle (8,2.6);
+  \fill[white] (0.25,0.25) rectangle (7.75,2.35);
+  \fill[pattern=north east lines, pattern color=cG] (3.85,0.25) rectangle (4.15,2.35);
+  \draw[cG, line width=0.8pt] (0,0) rectangle (8,2.6);
+  \draw[cG, line width=0.8pt] (0.25,0.25) rectangle (7.75,2.35);
+  \draw[cG, line width=0.8pt] (3.85,0.25) rectangle (4.15,2.35);
+  \draw[cB, line width=0.9pt] (1.0,3.1) -- (1.0,0.7) -- (1.8,0.7) -- (1.8,0.8);
+  \draw[cB, line width=0.9pt, decorate, decoration={zigzag, segment length=4pt, amplitude=2.5pt}] (1.8,0.8) -- (1.8,1.6);
+  \draw[cB, line width=0.9pt] (1.8,1.6) -- (1.8,3.1);
+  \node[font=\footnotesize] at (2.85,1.55) {$P_0,\ V_0$};
+  \node[font=\footnotesize] at (2.85,1.05) {$T_0$};
+  \node[font=\footnotesize] at (5.95,1.55) {$P_0,\ V_0$};
+  \node[font=\footnotesize] at (5.95,1.05) {$T_0$};
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{Schematic of the setup: insulated walls and piston (hatched), and an electric heater on the left whose leads
+pass through the top wall. The initial state is the same on both sides.}
+
+\band{b} (part (b) first) From $TP^{(1-\gamma)/\gamma} = \text{const}$ and $(\gamma-1)/\gamma = 1/3$:
+\[ T_R = T_0\left(\frac{27}{8}\right)^{1/3} = \boxed{\tfrac32T_0},\qquad
+   V_R = V_0\left(\frac{8}{27}\right)^{1/\gamma} = V_0\left(\frac{8}{27}\right)^{2/3} = \tfrac49V_0. \]
+
+\band{a} $W_{\text{on right}} = \Delta U_R = nc_v(T_R - T_0) = \boxed{\tfrac12nc_vT_0}$.
+
+\band{c} $V_L = 2V_0 - \tfrac49V_0 = \tfrac{14}{9}V_0$ and $P_L = \tfrac{27}{8}P_0$, so
+\[ T_L = T_0\frac{P_LV_L}{P_0V_0} = T_0\cdot\frac{27}{8}\cdot\frac{14}{9} = \boxed{5.25\,T_0} \]
+
+\band{d} The left-hand gas does the same work on the right-hand gas:
+\[ Q_L = \Delta U_L + W_L = nc_v(5.25 - 1)T_0 + \tfrac12nc_vT_0 = \boxed{4.75\,nc_vT_0} \]
+
+\begin{finalanswer}
+(a) $nc_vT_0/2$ \quad (b) $3T_0/2$ \quad (c) $5.25T_0$ \quad (d) $4.75\,nc_vT_0$. All agree with the key.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-22}{Temperature at the end of compression in a diesel engine}
+\begin{statement}
+\dade{Air,\quad $P_0 = 1\unit{atm}$, room temperature;\quad $V_f = V_0/15$; reversible adiabatic;\quad $\gamma = 1.4$}
+\khaste{The final temperature.}
+\end{statement}
+
+\begin{keyidea}
+$Tv^{\gamma-1} = \text{const}$, Eq.~(4-40).
+\end{keyidea}
+
+\[ T_2 = T_1\left(\frac{v_1}{v_2}\right)^{\gamma-1} = 300\,(15)^{0.4} = 300\,(2.954)\approx\boxed{886\unit{K}} \]
+The final pressure is $P_2 = 15^{1.4}\unit{atm}\approx44\unit{atm}$. This temperature is above the autoignition
+temperature of the fuel, which is why a diesel engine needs no spark plug.
+
+\begin{finalanswer}
+$T_2\approx886\unit{K}$. The key gives $885\unit{K}$, in agreement.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-23}{Comparing the work of isothermal and adiabatic compression}
+\begin{statement}
+\dade{Ideal gas; for the numerical example: $P_0 = 10^5\unit{N\,m^{-2}}$,\quad $v_0 = 0.5\unit{m^3\,kilomole^{-1}}$,\quad $\gamma = 5/3$; the relevant variable is doubled (or halved)}
+\khaste{Compare the work of isothermal and adiabatic compression: (a) for the same $\Delta P$; (b) for the same $\Delta V$; (c) a $P$--$v$ diagram and a physical explanation.}
+\end{statement}
+
+\begin{tip}
+With the printed data $P_1v_1 = (10^5)(0.5) = 5\times10^4\unit{J\,kilomole^{-1}}$. All of the key's works ($-3.46$, $-2.5$
+and $-4.43\times10^5$) are larger by a factor of $10$, i.e.\ the key used $P_1v_1 = 5\times10^5$. These data give a
+temperature $P_1v_1/R\approx6\unit{K}$, which is unphysical for a real gas. But the comparison of the two works depends
+only on $P_1v_1$ and $\gamma$, so the conclusion is unchanged.
+\end{tip}
+
+\begin{keyidea}
+The isothermal work is $w_T = P_1v_1\ln(v_2/v_1)$ and the adiabatic work $w_S = (P_2v_2 - P_1v_1)/(1-\gamma)$. In part (a)
+the pressure is doubled and in part (b) the volume is halved.
+\end{keyidea}
+
+\band{a} $P_2 = 2P_1$. Isothermal: $v_2 = v_1/2$ and
+\[ w_T = -P_1v_1\ln2 = -(5\times10^4)(0.693) = \boxed{-3.47\times10^4\unit{J\,kilomole^{-1}}} \]
+Adiabatic: $v_2 = v_1\,2^{-1/\gamma} = 0.660\,v_1$ and
+\[ w_S = \frac{P_1v_1\left(2\cdot2^{-0.6} - 1\right)}{1 - \tfrac53} = -\tfrac32(5\times10^4)(0.3195) = \boxed{-2.40\times10^4\unit{J\,kilomole^{-1}}} \]
+$|w_T| > |w_S|$.
+
+\band{b} $v_2 = v_1/2$. Isothermal: again $w_T = \boxed{-3.47\times10^4\unit{J\,kilomole^{-1}}}$. Adiabatic: $P_2 = 2^{5/3}P_1 = 3.17P_1$ and
+\[ w_S = \frac{P_1v_1\left(2^{2/3} - 1\right)}{1 - \tfrac53} = -\tfrac32(5\times10^4)(0.5874) = \boxed{-4.41\times10^4\unit{J\,kilomole^{-1}}} \]
+$|w_T| < |w_S|$.
+
+\band{c}
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=9cm, height=7cm, axis lines=left,
+    xlabel={$v/v_1$}, ylabel={$P/P_1$}, xmin=0.4, xmax=1.1, ymin=0.8, ymax=3.4,
+    xtick={0.5,0.66,1}, xticklabels={$0.5$,$0.66$,$1$}, ytick={1,2,3.17}, yticklabels={$1$,$2$,$3.17$}]
+  \addplot[solcurve, domain=0.5:1, samples=60] {1/x};
+  \addplot[cB, line width=1.1pt, domain=0.5:1, samples=60] {x^(-5/3)};
+  \addplot[solaux] coordinates {(0.4,2) (1.1,2)};
+  \addplot[solaux] coordinates {(0.5,0.8) (0.5,3.4)};
+  \node[soldot] at (axis cs:1,1) {};
+  \node[soldot] at (axis cs:0.5,2) {};
+  \node[soldot] at (axis cs:0.66,2) {};
+  \node[soldot] at (axis cs:0.5,3.17) {};
+  \node[font=\footnotesize, cA] at (axis cs:0.8,1.12) {isothermal};
+  \node[font=\footnotesize, cB, above right] at (axis cs:0.7,1.95) {adiabatic};
+  \node[font=\footnotesize, cG, right] at (axis cs:0.5,2.8) {(b) $v_2 = v_1/2$};
+  \node[font=\footnotesize, cG, above] at (axis cs:0.9,2) {(a) $P_2 = 2P_1$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{Isothermal (blue) and adiabatic (red) compression from the state $(1,1)$. The work of compression is the area
+under each curve up to the corresponding dashed line.}
+
+In adiabatic compression the temperature of the gas rises, so the adiabat is steeper than the isotherm. (a) To reach a
+given pressure, the adiabatic gas sweeps out a smaller volume ($0.66v_1$ instead of $0.5v_1$), so the area under its curve
+is smaller. (b) For a given change in volume, the pressure of the adiabatic gas is higher along the whole path, so more
+work is needed.
+
+\begin{finalanswer}
+(a) $w_T = -3.47\times10^4$ and $w_S = -2.40\times10^4\unit{J\,kilomole^{-1}}$ \quad (b) $w_T = -3.47\times10^4$ and
+$w_S = -4.41\times10^4\unit{J\,kilomole^{-1}}$.
+\textbf{Difference from the key:} all of the key's numbers ($-3.46$, $-2.5$ and $-4.43\times10^5$) are a factor of $10$
+larger. Apart from this factor, the key's adiabatic value in (a) ($-2.5$) does not match $\gamma = 5/3$: $\gamma = 5/3$ gives
+$-2.40$ and $\gamma = 1.4$ gives $-2.74$. Probably ``$2.4$'' was misread in the key.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-24}{Three expansions from $8\unit{atm}$ to $1\unit{atm}$}
+\begin{statement}
+\dade{Ideal gas with $c_v = \tfrac32R$;\quad $P_0 = 8\unit{atm}$,\quad $T_0 = 400\unit{K}$,\quad $V_0 = 4\unit{m^3}$;\quad $P_f = 1\unit{atm}$}
+\khaste{$V_f$, $T_f$, $W$, $Q$, $\Delta U$ for (a) a reversible isothermal; (b) a reversible adiabatic; (c) a free expansion into vacuum.}
+\end{statement}
+
+\begin{keyidea}
+$P_iV_i = nRT_i = (8)(1.013\times10^5)(4) = 3.24\times10^6\unit{J}$. In the isothermal process $\Delta U = 0$, in the
+adiabatic one $Q = 0$, and in free expansion $W = Q = \Delta U = 0$.
+\end{keyidea}
+
+\band{a} $V_f = 8V_i = 32\unit{m^3}$ and $T_f = 400\unit{K}$.
+$W = Q = P_iV_i\ln8 = (3.24\times10^6)(2.079) = \boxed{6.74\times10^6\unit{J}}$ and $\Delta U = 0$.
+
+\band{b} $V_f = V_i\,8^{1/\gamma} = 4(8)^{0.6} = 13.9\unit{m^3}$ and $T_f = 400(8)^{-0.4} = 174\unit{K}$.
+\[ W = \frac{P_iV_i - P_fV_f}{\gamma - 1} = \tfrac32\left[3.24\times10^6 - (1.013\times10^5)(13.93)\right] = \boxed{2.75\times10^6\unit{J}} \]
+$Q = 0$ and $\Delta U = -W = -2.75\times10^6\unit{J}$.
+
+\band{c} Ideal gas in free expansion: $W = 0$, $Q = 0$, $\Delta U = 0$, so $T_f = 400\unit{K}$ and $V_f = 32\unit{m^3}$.
+
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+Process & $V_f$ (m$^3$) & $T_f$ (K) & $W$ (J) & $Q$ (J) & $\Delta U$ (J) \\
+\midrule
+(a) isothermal & $32$ & $400$ & $6.74\times10^6$ & $6.74\times10^6$ & $0$ \\
+(b) adiabatic & $13.9$ & $174$ & $2.75\times10^6$ & $0$ & $-2.75\times10^6$ \\
+(c) vacuum & $32$ & $400$ & $0$ & $0$ & $0$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=9cm, height=6.5cm, axis lines=left,
+    xlabel={$V$ (m$^3$)}, ylabel={$P$ (atm)}, xmin=0, xmax=35, ymin=0, ymax=9]
+  \addplot[solcurve, domain=4:32, samples=80] {32/x};
+  \addplot[cB, line width=1.1pt, domain=4:13.93, samples=60] {8*(4/x)^(5/3)};
+  \addplot[cC, densely dotted, line width=1pt] coordinates {(4,8) (32,1)};
+  \node[soldot] at (axis cs:4,8) {};
+  \node[soldot] at (axis cs:32,1) {};
+  \node[soldot] at (axis cs:13.93,1) {};
+  \node[font=\footnotesize, cA] at (axis cs:24,2.0) {(a)};
+  \node[font=\footnotesize, cB] at (axis cs:9.5,1.9) {(b)};
+  \node[font=\footnotesize, cC] at (axis cs:20,5.6) {(c) not a path};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{Blue: the $400\unit{K}$ isotherm. Red: the adiabat down to $174\unit{K}$. Dotted green: free expansion, which has no
+equilibrium path and only connects the initial and final states.}
+
+\begin{finalanswer}
+The table above, in agreement with the key. The key gives $6.73$ in (a) and $2.74\times10^6$ in (b). This difference in the
+third digit (here and in the next problem) comes only from rounding the constants: here $R = 8.314\times10^3$ and
+$1\unit{atm} = 1.013\times10^5\unit{N\,m^{-2}}$ are used. The key's column heading $V_e$ is $V_f$.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-25}{A four-process cycle of one kilomole of an ideal gas}
+\begin{statement}
+\dade{One kilomole of an ideal gas,\quad $c_v = \tfrac32R$; cycle: isothermal then isobaric from $(1\unit{atm}, 273\unit{K})$ to $(0.5\unit{atm}, 546\unit{K})$; return by isochoric then adiabatic (all reversible)}
+\khaste{(a) a $P$--$V$ diagram; (b) a table of $\Delta T$, $\Delta V$, $\Delta P$, $W$, $Q$, $\Delta U$, $\Delta H$ for each step and for the whole cycle; (c) $V$--$T$ and $U$--$V$ diagrams.}
+\end{statement}
+
+\begin{tip}
+The printed book gives the final pressure as ``$P = 0$''. This is impossible: an isothermal expansion to $P = 0$ needs an
+infinite volume, and an isobaric process at $P = 0$ cannot bring the temperature to $546\unit{K}$. Both of the key's tables
+have $\Delta P = -0.5\unit{atm}$ for the first process, so the final pressure is $0.5\unit{atm}$. Also, the scanned copy
+describes the first process as ``isobaric adiabatic'', but the key gives $\Delta T = 0$, i.e.\ isothermal. ``One mole''
+matches the key's $\Delta V = 22.4\unit{m^3}$ only for one \emph{kilomole}.
+\textbf{Part (b) is reconstructed.} The printed book jumps from (a) straight to (c); all that remains of part (b) is the
+sentence ``a tabular arrangement of the results will be useful''. That sentence and the key's two tables show that part
+(b) asks for a table of these seven quantities.
+\end{tip}
+
+\begin{keyidea}
+Find the four states from the equation of state. State 4 lies both on the isochore through 3 and on the adiabat through 1:
+$T_4 = T_1(V_1/V_4)^{\gamma-1}$. Then $\Delta U = c_v\Delta T$, $\Delta H = c_P\Delta T$, and $W$ for each leg from its own relation.
+\end{keyidea}
+
+\band{b} (Part (b) first, since the diagrams need the states.)
+\[ V_1 = \frac{RT_1}{P_1} = 22.4\unit{m^3},\quad V_2 = 44.8\unit{m^3},\quad V_3 = V_4 = 89.6\unit{m^3} \]
+\[ T_4 = 273\left(\tfrac14\right)^{2/3} = 108.3\unit{K},\qquad P_4 = 0.5\cdot\frac{108.3}{546} = 0.0992\unit{atm} \]
+With $RT_1 = (8.314\times10^3)(273) = 2.270\times10^6\unit{J}$:
+\begin{itemize}
+\item $1\to2$ (isothermal): $W = Q = RT_1\ln2 = 1.57\times10^6\unit{J}$.
+\item $2\to3$ (isobaric): $W = R\Delta T = 2.27\times10^6$, $\Delta U = \tfrac32R\Delta T = 3.40\times10^6$,
+$Q = \Delta H = \tfrac52R\Delta T = 5.67\times10^6\unit{J}$.
+\item $3\to4$ (isochoric): $\Delta T = -437.7\unit{K}$, $W = 0$, $Q = \Delta U = -5.46\times10^6$,
+$\Delta H = -9.10\times10^6\unit{J}$.
+\item $4\to1$ (adiabatic): $\Delta T = 164.7\unit{K}$, $Q = 0$, $\Delta U = 2.05\times10^6$, $W = -2.05\times10^6$,
+$\Delta H = 3.42\times10^6\unit{J}$.
+\end{itemize}
+
+\begin{center}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccccc}
+\toprule
+Process & $\Delta T$ (K) & $\Delta V$ (m$^3$) & $\Delta P$ (atm) & $W$ (J) & $Q$ (J) & $\Delta U$ (J) & $\Delta H$ (J) \\
+\midrule
+$T = \text{const}$ & $0$ & $22.4$ & $-0.5$ & $1.57\times10^6$ & $1.57\times10^6$ & $0$ & $0$ \\
+$P = \text{const}$ & $273$ & $44.8$ & $0$ & $2.27\times10^6$ & $5.67\times10^6$ & $3.40\times10^6$ & $5.67\times10^6$ \\
+$V = \text{const}$ & $-438$ & $0$ & $-0.401$ & $0$ & $-5.46\times10^6$ & $-5.46\times10^6$ & $-9.10\times10^6$ \\
+$Q = 0$ & $165$ & $-67.2$ & $0.901$ & $-2.05\times10^6$ & $0$ & $2.05\times10^6$ & $3.42\times10^6$ \\
+\midrule
+cycle & $0$ & $0$ & $0$ & $1.79\times10^6$ & $1.79\times10^6$ & $0$ & $0$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The net work of the cycle is positive, $W = Q = 1.79\times10^6\unit{J}$, and $\Delta U = \Delta H = 0$, as they must be for any cycle.
+
+\band{a}
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=8.6cm, height=6.4cm, axis lines=left,
+    xlabel={$V$ (m$^3$)}, ylabel={$P$ (atm)}, xmin=0, xmax=100, ymin=0, ymax=1.15]
+  \addplot[solcurve, domain=22.4:44.8, samples=50,
+    postaction={decorate, decoration={markings, mark=at position 0.5 with {\arrow{Stealth[length=2.4mm]}}}}] {22.4/x};
+  \addplot[solcurve, -{Stealth[length=2.4mm]}] coordinates {(44.8,0.5) (89.6,0.5)};
+  \addplot[solcurve, -{Stealth[length=2.4mm]}] coordinates {(89.6,0.5) (89.6,0.0992)};
+  \addplot[cB, line width=1.1pt, domain=22.4:89.6, samples=80,
+    postaction={decorate, decoration={markings, mark=at position 0.5 with {\arrowreversed{Stealth[length=2.4mm]}}}}] {(22.4/x)^(5/3)};
+  \node[soldot] at (axis cs:22.4,1) {};      \node[above right, font=\footnotesize] at (axis cs:22.4,1) {1};
+  \node[soldot] at (axis cs:44.8,0.5) {};    \node[above, font=\footnotesize] at (axis cs:44.8,0.5) {2};
+  \node[soldot] at (axis cs:89.6,0.5) {};    \node[above, font=\footnotesize] at (axis cs:89.6,0.5) {3};
+  \node[soldot] at (axis cs:89.6,0.0992) {}; \node[above right, font=\footnotesize] at (axis cs:89.6,0.0992) {4};
+  \node[font=\footnotesize, cB] at (axis cs:45,0.2) {$Q=0$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{The cycle on the $P$--$V$ plane. It runs clockwise, so the net work is positive.}
+
+\band{c}
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=7.4cm, height=6.2cm, axis lines=left,
+    xlabel={$T$ (K)}, ylabel={$V$ (m$^3$)}, xmin=0, xmax=600, ymin=0, ymax=100]
+  \addplot[solcurve, -{Stealth[length=2.4mm]}] coordinates {(273,22.4) (273,44.8)};
+  \addplot[solcurve, -{Stealth[length=2.4mm]}] coordinates {(273,44.8) (546,89.6)};
+  \addplot[solcurve, -{Stealth[length=2.4mm]}] coordinates {(546,89.6) (108.3,89.6)};
+  \addplot[cB, line width=1.1pt, domain=108.3:273, samples=60,
+    postaction={decorate, decoration={markings, mark=at position 0.5 with {\arrow{Stealth[length=2.4mm]}}}}] {22.4*(273/x)^1.5};
+  \node[soldot] at (axis cs:273,22.4) {};   \node[right, font=\footnotesize] at (axis cs:273,22.4) {1};
+  \node[soldot] at (axis cs:273,44.8) {};   \node[left, font=\footnotesize] at (axis cs:273,44.8) {2};
+  \node[soldot] at (axis cs:546,89.6) {};   \node[below right, font=\footnotesize] at (axis cs:546,89.6) {3};
+  \node[soldot] at (axis cs:108.3,89.6) {}; \node[below left, font=\footnotesize] at (axis cs:108.3,89.6) {4};
+\end{axis}
+\end{tikzpicture}\quad
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=7.4cm, height=6.2cm, axis lines=left,
+    xlabel={$V$ (m$^3$)}, ylabel={$U - U_0$ ($10^6$ J)}, xmin=0, xmax=100, ymin=0, ymax=7.6]
+  \addplot[solcurve, -{Stealth[length=2.4mm]}] coordinates {(22.4,3.405) (44.8,3.405)};
+  \addplot[solcurve, -{Stealth[length=2.4mm]}] coordinates {(44.8,3.405) (89.6,6.809)};
+  \addplot[solcurve, -{Stealth[length=2.4mm]}] coordinates {(89.6,6.809) (89.6,1.351)};
+  \addplot[cB, line width=1.1pt, domain=22.4:89.6, samples=60,
+    postaction={decorate, decoration={markings, mark=at position 0.5 with {\arrowreversed{Stealth[length=2.4mm]}}}}] {3.405*(22.4/x)^(2/3)};
+  \node[soldot] at (axis cs:22.4,3.405) {}; \node[above left, font=\footnotesize] at (axis cs:22.4,3.405) {1};
+  \node[soldot] at (axis cs:44.8,3.405) {}; \node[below right, font=\footnotesize] at (axis cs:44.8,3.405) {2};
+  \node[soldot] at (axis cs:89.6,6.809) {}; \node[above left, font=\footnotesize] at (axis cs:89.6,6.809) {3};
+  \node[soldot] at (axis cs:89.6,1.351) {}; \node[below left, font=\footnotesize] at (axis cs:89.6,1.351) {4};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{Left: the $V$--$T$ plane. The isobar is a line whose extension passes through the origin. Right: the $U$--$V$
+plane, with $U - U_0 = c_vT$. The isotherm is horizontal and the isochore vertical. Red: the adiabat.}
+
+\begin{finalanswer}
+The table of part (b). $W_{\text{cycle}} = Q_{\text{cycle}} = 1.79\times10^6\unit{J}$. Agrees with both of the key's
+tables, apart from rounding in the third digit. The final pressure $0.5\unit{atm}$ (instead of $0$ in the printed book) and
+part (b) are reconstructed.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-26}{Reversible adiabatic process of a van der Waals gas}
+\begin{statement}
+\dade{Van der Waals gas; Eq.~(4-8) of the book; the energy equation of Problem 4-1}
+\khaste{(a) the counterparts of Eqs.~(4-38) and (4-40) of the book; (b) the work of a reversible adiabatic expansion from $\int P\,dv$ and from the energy equation.}
+\end{statement}
+
+\begin{tip}
+The exponents in the key are inverted: the key gives $T(v-b)^{c_v/R}$ and $(P + a/v^2)(v-b)^{(c_v+R)/R}$, whereas the
+correct exponents are $R/c_v$ and $(c_v+R)/c_v$. With $a = b = 0$ the correct result reduces to the ideal-gas
+$Tv^{\gamma-1} = \text{const}$, but the key's exponent gives $Tv^{1/(\gamma-1)}$.
+\end{tip}
+
+\begin{keyidea}
+For a van der Waals gas $\pd{u}{v}{T} + P = a/v^2 + P = RT/(v-b)$, so (4-8) is separable.
+\end{keyidea}
+
+\band{a} $c_v\,dT = -\dfrac{RT}{v-b}dv$, so
+\[ \boxed{T(v-b)^{R/c_v} = \text{const}}\quad\text{(counterpart of 4-40)} \]
+Substituting $T = (P + a/v^2)(v-b)/R$:
+\[ \boxed{\left(P + \frac{a}{v^2}\right)(v-b)^{(c_v+R)/c_v} = \text{const}}\quad\text{(counterpart of 4-38)} \]
+For a van der Waals gas $c_P - c_v\ne R$ (Problem 4-1), so this exponent cannot be called $\gamma$.
+
+\band{b} \textbf{Directly.} With $\delta\equiv(c_v+R)/c_v$ and $K = (P + a/v^2)(v-b)^\delta$:
+\[ w = \int_{v_i}^{v_f}\left[\frac{K}{(v-b)^\delta} - \frac{a}{v^2}\right]dv
+     = -\frac{c_v}{R}\left[K(v-b)^{1-\delta}\right]_{v_i}^{v_f} + \left[\frac av\right]_{v_i}^{v_f}. \]
+Since $K(v-b)^{1-\delta} = (P + a/v^2)(v-b) = RT$:
+\[ \boxed{w = c_v(T_i - T_f) + \frac{a}{v_f} - \frac{a}{v_i}} \]
+\textbf{From the energy equation.} $q = 0$, so $w = -\Delta u = -\left[c_v(T_f - T_i) - \dfrac{a}{v_f} + \dfrac{a}{v_i}\right]$, which is the same.
+
+\begin{finalanswer}
+(a) $T(v-b)^{R/c_v} = \text{const}$ and $(P + a/v^2)(v-b)^{(c_v+R)/c_v} = \text{const}$. The key's exponents are inverted.
+(b) $w = c_v(T_i - T_f) + a/v_f - a/v_i$, in agreement with the key.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-27}{Cavity radiation}
+\begin{statement}
+\dade{Cavity radiation: $P = aT^4/3$,\quad $U = aT^4V$}
+\khaste{(a) the heat needed to double $V$ isothermally is $\tfrac43aT^4V$; (b) $VT^3$ is constant in an adiabatic process (Eq.~4-3 of the book).}
+\end{statement}
+
+\begin{keyidea}
+$\pd{U}{V}{T} = aT^4$ and $\pd{U}{T}{V} = 4aT^3V$. Eq.~(4-3) for the whole system:
+$\dbar Q = \pd{U}{T}{V}dT + \left[\pd{U}{V}{T} + P\right]dV$.
+\end{keyidea}
+
+\band{a} At constant $T$, from $V$ to $2V$:
+\[ Q = \Delta U + W = aT^4(2V - V) + \frac{aT^4}{3}(2V - V) = \boxed{\tfrac43aT^4V} \]
+
+\band{b} With $\dbar Q = 0$:
+\[ 4aT^3V\,dT + \left(aT^4 + \tfrac13aT^4\right)dV = 0\;\Longrightarrow\;\frac{3\,dT}{T} = -\frac{dV}{V}
+   \;\Longrightarrow\;\boxed{VT^3 = \text{const}} \]
+
+\begin{finalanswer}
+(a) $Q = \tfrac43aT^4V$ \quad (b) $VT^3 = \text{const}$.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-28}{Carnot cycle of an ideal gas on four planes}
+\begin{statement}
+\khaste{Sketch a Carnot cycle of an ideal gas on the (a) $u$--$v$; (b) $u$--$T$; (c) $u$--$h$; (d) $P$--$T$ planes.}
+\end{statement}
+
+\begin{keyidea}
+For an ideal gas $u = c_vT$ and $h = c_PT$ (with a suitable zero). So isotherms have a constant value on any plane that
+involves $u$ or $h$. Adiabats: $Tv^{\gamma-1} = \text{const}$ and $P\propto T^{\gamma/(\gamma-1)}$.
+\end{keyidea}
+
+\band{a} The isotherms are the horizontal lines $u = c_vT_2$ and $u = c_vT_1$, and the adiabats are the falling curves
+$u\propto v^{1-\gamma}$.
+
+\band{b, c} $u = c_vT$ and $h = \gamma u$, so on both planes all states of the gas fall on one straight line. The cycle
+collapses onto a segment between $T_1$ and $T_2$ that is traversed back and forth on the two adiabats, and each isotherm
+is a single point. These diagrams enclose no area and do not show the work.
+
+\band{d} The isotherms are the vertical lines $T = T_2$ and $T = T_1$, and the adiabats are the rising curves $P\propto T^{5/2}$
+(for $\gamma = 5/3$).
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=7.4cm, height=6cm, axis lines=left,
+    xlabel={$v$}, ylabel={$u$}, xmin=0, xmax=6.3, ymin=0, ymax=2.6, xtick=\empty, ytick={1,2},
+    yticklabels={$c_vT_1$,$c_vT_2$}]
+  \addplot[solcurve, -{Stealth[length=2.4mm]}] coordinates {(1,2) (2,2)};
+  \addplot[cB, line width=1.1pt, domain=2:5.657, samples=50,
+    postaction={decorate, decoration={markings, mark=at position 0.5 with {\arrow{Stealth[length=2.4mm]}}}}] {2*(2/x)^(2/3)};
+  \addplot[solcurve, -{Stealth[length=2.4mm]}] coordinates {(5.657,1) (2.828,1)};
+  \addplot[cB, line width=1.1pt, domain=1:2.828, samples=50,
+    postaction={decorate, decoration={markings, mark=at position 0.5 with {\arrowreversed{Stealth[length=2.4mm]}}}}] {2*(1/x)^(2/3)};
+  \node[soldot] at (axis cs:1,2) {};     \node[above, font=\footnotesize] at (axis cs:1,2) {$a$};
+  \node[soldot] at (axis cs:2,2) {};     \node[above, font=\footnotesize] at (axis cs:2,2) {$b$};
+  \node[soldot] at (axis cs:5.657,1) {}; \node[above, font=\footnotesize] at (axis cs:5.657,1) {$c$};
+  \node[soldot] at (axis cs:2.828,1) {}; \node[below, font=\footnotesize] at (axis cs:2.828,1) {$d$};
+\end{axis}
+\end{tikzpicture}\quad
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=7.4cm, height=6cm, axis lines=left,
+    xlabel={$T$}, ylabel={$P$}, xmin=0.6, xmax=2.3, ymin=0, ymax=2.3, xtick={1,2},
+    xticklabels={$T_1$,$T_2$}, ytick=\empty]
+  \addplot[solcurve, -{Stealth[length=2.4mm]}] coordinates {(2,2) (2,1)};
+  \addplot[cB, line width=1.1pt, domain=1:2, samples=50,
+    postaction={decorate, decoration={markings, mark=at position 0.5 with {\arrowreversed{Stealth[length=2.4mm]}}}}] {(x/2)^2.5};
+  \addplot[solcurve, -{Stealth[length=2.4mm]}] coordinates {(1,0.1768) (1,0.3536)};
+  \addplot[cB, line width=1.1pt, domain=1:2, samples=50,
+    postaction={decorate, decoration={markings, mark=at position 0.5 with {\arrow{Stealth[length=2.4mm]}}}}] {2*(x/2)^2.5};
+  \node[soldot] at (axis cs:2,2) {};      \node[right, font=\footnotesize] at (axis cs:2,2) {$a$};
+  \node[soldot] at (axis cs:2,1) {};      \node[right, font=\footnotesize] at (axis cs:2,1) {$b$};
+  \node[soldot] at (axis cs:1,0.1768) {}; \node[left, font=\footnotesize] at (axis cs:1,0.1768) {$c$};
+  \node[soldot] at (axis cs:1,0.3536) {}; \node[left, font=\footnotesize] at (axis cs:1,0.3536) {$d$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{Carnot cycle with $T_2 = 2T_1$ and $\gamma = 5/3$. Left: the $u$--$v$ plane. Right: the $P$--$T$ plane. Blue:
+isotherms, red: adiabats. On the $u$--$T$ and $u$--$h$ planes the cycle collapses to a line segment.}
+
+\begin{finalanswer}
+(a) two horizontal lines and two curves $u\propto v^{1-\gamma}$ \quad (b) and (c) a single line segment \quad
+(d) two vertical lines and two curves $P\propto T^{\gamma/(\gamma-1)}$.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-29}{Carnot cycle for three other systems}
+\begin{statement}
+\khaste{Qualitative sketch of a Carnot cycle: (a) on $V$--$T$ for an ideal gas; (b) on $P$--$V$ for a liquid in equilibrium with its vapor;
+(c) on $\mathcal{E}$--$Z$ for a reversible cell with $\mathcal{E} = \mathcal{E}(T)$ and adiabats of constant positive slope.}
+\end{statement}
+
+\begin{keyidea}
+In all three systems the isotherms are simple. (a) The vertical line $T = \text{const}$. (b) The vapor pressure depends
+only on $T$, so an isotherm is a horizontal line. (c) $\mathcal{E} = \mathcal{E}(T)$, so an isotherm is a horizontal line.
+\end{keyidea}
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=5.4cm, height=5cm, axis lines=left, title={(a)},
+    xlabel={$T$}, ylabel={$V$}, xmin=0.6, xmax=2.3, ymin=0, ymax=6.4, xtick={1,2},
+    xticklabels={$T_1$,$T_2$}, ytick=\empty]
+  \addplot[solcurve, -{Stealth[length=2mm]}] coordinates {(2,1) (2,2)};
+  \addplot[cB, line width=1pt, domain=1:2, samples=40] {2*(2/x)^1.5};
+  \addplot[solcurve, -{Stealth[length=2mm]}] coordinates {(1,5.657) (1,2.828)};
+  \addplot[cB, line width=1pt, domain=1:2, samples=40] {(2/x)^1.5};
+\end{axis}
+\end{tikzpicture}
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=5.4cm, height=5cm, axis lines=left, title={(b)},
+    xlabel={$V$}, ylabel={$P$}, xmin=0, xmax=4.4, ymin=0, ymax=2.5, xtick=\empty, ytick=\empty]
+  \addplot[solcurve, -{Stealth[length=2mm]}] coordinates {(1,2) (3,2)};
+  \addplot[cB, line width=1pt, -{Stealth[length=2mm]}] coordinates {(3,2) (3.8,1)};
+  \addplot[solcurve, -{Stealth[length=2mm]}] coordinates {(3.8,1) (1.4,1)};
+  \addplot[cB, line width=1pt, -{Stealth[length=2mm]}] coordinates {(1.4,1) (1,2)};
+  \node[font=\footnotesize, cA, above] at (axis cs:2,2) {$T_2$};
+  \node[font=\footnotesize, cA, below] at (axis cs:2.6,1) {$T_1$};
+\end{axis}
+\end{tikzpicture}
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=5.4cm, height=5cm, axis lines=left, title={(c)},
+    xlabel={$Z$}, ylabel={$\mathcal{E}$}, xmin=0, xmax=4.6, ymin=0, ymax=2.5, xtick=\empty, ytick=\empty]
+  \addplot[solcurve, -{Stealth[length=2mm]}] coordinates {(1,1) (3,1)};
+  \addplot[cB, line width=1pt, -{Stealth[length=2mm]}] coordinates {(3,1) (4,2)};
+  \addplot[solcurve, -{Stealth[length=2mm]}] coordinates {(4,2) (2,2)};
+  \addplot[cB, line width=1pt, -{Stealth[length=2mm]}] coordinates {(2,2) (1,1)};
+  \node[font=\footnotesize, cA, below] at (axis cs:2,1) {$T_2$};
+  \node[font=\footnotesize, cA, above] at (axis cs:3,2) {$T_1$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{Qualitative sketch. Blue: isotherms, red: adiabats. (a) Ideal gas, with $V\propto T^{-1/(\gamma-1)}$ on the
+adiabats. (b) Liquid and its vapor, with horizontal isotherms. (c) Cell, assuming $d\mathcal{E}/dT<0$ as in Problem 4-35
+(so the hotter isotherm is lower).}
+
+\begin{finalanswer}
+(a) two vertical lines and two falling curves \quad (b) two horizontal lines and two steep adiabats \quad (c) a parallelogram with
+horizontal sides and sloping sides of positive slope.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-30}{Carnot engine and refrigerator between $400$ and $300\unit{K}$}
+\begin{statement}
+\dade{Carnot cycle between $400\unit{K}$ and $300\unit{K}$;\quad $1200\unit{cal}$ per cycle}
+\khaste{(a) heat rejected to the cold reservoir when the engine takes $1200\unit{cal}$ from the hot reservoir; (b) heat delivered to the hot reservoir in refrigerator mode when $1200\unit{cal}$ is taken from the cold reservoir; (c) the work in each case.}
+\end{statement}
+
+\begin{keyidea}
+In a Carnot cycle $Q_2/Q_1 = T_2/T_1$ (Eq.~(4-47)) and $W = Q_2 - Q_1$.
+\end{keyidea}
+
+\band{a} $Q_1 = 1200\cdot\dfrac{300}{400} = \boxed{900\ \text{cal}}$
+
+\band{b} $Q_2 = 1200\cdot\dfrac{400}{300} = \boxed{1600\ \text{cal}}$
+
+\band{c} Engine: does $W = 1200 - 900 = \boxed{300\ \text{cal}}$ of work. Refrigerator: $W = 1600 - 1200 = \boxed{400\ \text{cal}}$
+of work is done on it.
+
+\begin{finalanswer}
+(a) $900$ cal \quad (b) $1600$ cal \quad (c) $300$ and $400$ cal. Agrees with the key.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-31}{Effect of the reservoir temperatures on efficiency and coefficient of performance}
+\begin{statement}
+\khaste{(a) greatest efficiency for the greatest temperature difference (hot reservoir fixed); (b) which has more effect: raising $T_H$ or lowering $T_C$; (c) the same two questions for the coefficient of performance of a Carnot refrigerator.}
+\end{statement}
+
+\begin{keyidea}
+$\eta = 1 - T_1/T_2$ and $c = T_1/(T_2 - T_1)$, where $T_2$ is the hot-reservoir and $T_1$ the cold-reservoir temperature.
+The effect of each temperature is measured by a partial derivative.
+\end{keyidea}
+
+\band{a} With $T_2$ fixed, $\eta = (T_2 - T_1)/T_2$ increases linearly with the difference $T_2 - T_1$. So the lowest
+$T_1$ (the greatest difference) gives the greatest efficiency.
+
+\band{b}
+\[ \pd{\eta}{T_2}{T_1} = \frac{T_1}{T_2^2},\qquad \pd{\eta}{T_1}{T_2} = -\frac{1}{T_2}. \]
+Since $T_1/T_2 < 1$, $\left|\partial\eta/\partial T_1\right| > \partial\eta/\partial T_2$. That is, \textbf{lowering $T_1$} by
+one kelvin increases the efficiency more than raising $T_2$ by the same amount.
+
+\band{c} With $T_2$ fixed, $c = T_1/(T_2 - T_1)$ increases as the temperature difference decreases: the refrigerator with
+the \emph{smallest} temperature difference is best.
+\[ \pd{c}{T_1}{T_2} = \frac{T_2}{(T_2 - T_1)^2},\qquad \pd{c}{T_2}{T_1} = -\frac{T_1}{(T_2 - T_1)^2}. \]
+Since $T_2 > T_1$, \textbf{raising $T_1$} (the temperature of the cold space) is more effective than lowering $T_2$.
+
+\begin{finalanswer}
+(a) the greatest temperature difference \quad (b) lowering $T_1$, in agreement with the key \quad (c) the smallest
+temperature difference, and raising $T_1$ is more effective.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-32}{Relation between efficiency and coefficient of performance}
+\begin{statement}
+\khaste{The relation between the efficiency of a Carnot engine and the coefficient of performance of the same cycle run as a refrigerator; is an efficient engine a good refrigerator?}
+\end{statement}
+
+\begin{tip}
+The key gives $\eta c = T_2/T_1$. With the book's convention ($T_2$ hot, $T_1$ cold) this is greater than 1, whereas
+$\eta c = 1 - \eta$ is always less than 1. The correct answer is $T_1/T_2$.
+\end{tip}
+
+\begin{keyidea}
+$\eta = W/Q_2$ and $c = Q_1/W$, so $\eta c = Q_1/Q_2$.
+\end{keyidea}
+
+\[ \eta c = \frac{Q_1}{Q_2} = \boxed{\frac{T_1}{T_2}},\qquad\text{or}\qquad c = \frac{1 - \eta}{\eta}. \]
+As $\eta$ approaches 1, $c$ goes to zero. \textbf{So a highly efficient engine is a poor refrigerator:} high efficiency
+means a large temperature difference, and a refrigerator needs a lot of work to move heat across a large temperature difference.
+
+\begin{finalanswer}
+$\eta c = T_1/T_2$, i.e.\ $c = (1-\eta)/\eta$. A highly efficient engine is not a good refrigerator. \textbf{Difference from the key:} the key gives $T_2/T_1$, which is inverted.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-33}{Reservoir temperatures of a Carnot engine using a monatomic gas}
+\begin{statement}
+\dade{Ideal gas with $c_v = \tfrac32R$; isothermal expansion: $V_2/V_1 = 2$; adiabatic expansion: $V_3/V_2 = 5.7$;\quad $W = 9\times10^5\unit{J}$ per cycle}
+\khaste{The temperatures of the two reservoirs.}
+\end{statement}
+
+\begin{tip}
+The statement does not give the amount of gas. One kilomole is assumed, because the key ($\Delta T = 230 - 73 = 157\unit{K}$) matches it.
+\end{tip}
+
+\begin{keyidea}
+The work of the cycle is $W = nR(T_2 - T_1)\ln(V_b/V_a)$, and the adiabat gives the ratio of temperatures:
+$T_2/T_1 = (V_c/V_b)^{\gamma-1}$.
+\end{keyidea}
+
+\[ T_2 - T_1 = \frac{W}{nR\ln2} = \frac{9\times10^5}{(1)(8.314\times10^3)(0.693)} = 156.2\unit{K} \]
+\[ \frac{T_2}{T_1} = (5.7)^{2/3} = 3.191 \]
+\[ T_1 = \frac{156.2}{2.191} = \boxed{71.3\unit{K}},\qquad T_2 = 3.191\,T_1 = \boxed{227\unit{K}} \]
+
+\begin{finalanswer}
+$T_2\approx227\unit{K}$ and $T_1\approx71\unit{K}$. The key gives $230$ and $73\unit{K}$. The difference is about 1\% and
+comes from rounding in the key (the key's $T_2/T_1$ is $3.15$, whereas $(5.7)^{2/3} = 3.19$).
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-34}{Efficiency and coefficient of performance of the cycles of two earlier problems}
+\begin{statement}
+\khaste{The efficiency and coefficient of performance of the cycles of (a) Problem 3-26 and (b) Problem 3-27.}
+\end{statement}
+
+\begin{tip}
+\textbf{The book's reference is wrong.} The printed book does refer to Problems 3-26 and 3-27, but neither is a Carnot
+cycle: 3-26 is about paths between two states in Fig.~3-18, and 3-27 is a cycle with one isochore, one isotherm and one
+adiabat (Fig.~3-19); neither gives any temperatures. The answer below is in terms of the reservoir temperatures. The key's
+numbers for (a), $\eta = 0.25$ and $c = 3$, are exactly those of the $400$/$300\unit{K}$ engine of Problem 4-30, so the
+reference in (a) was probably to 4-30. No corresponding problem in this chapter was found for the numbers in (b)
+($T_1/T_2 = 5/6$).
+\end{tip}
+
+\begin{keyidea}
+$\eta = 1 - T_1/T_2$ and $c = T_1/(T_2 - T_1) = (1-\eta)/\eta$.
+\end{keyidea}
+
+For any cycle with temperatures $T_2$ (hot) and $T_1$ (cold):
+\[ \boxed{\eta = 1 - \frac{T_1}{T_2},\qquad c = \frac{T_1}{T_2 - T_1}} \]
+Check of the key: (a) $\eta = 0.25$ and $c = 3$, and (b) $\eta = 0.167$ and $c = 5$. Both pairs satisfy
+$c = (1-\eta)/\eta$ and correspond to $T_1/T_2 = 3/4$ and $T_1/T_2 = 5/6$ respectively.
+
+\begin{finalanswer}
+The general formula above. The key's numbers ($0.25$ and $3$; $0.167$ and $5$) are mutually consistent, and (a) matches the
+engine of Problem 4-30. Since the cycles referred to in the book are not Carnot cycles, no definite numbers can be given.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-35}{An electrolytic cell as the working substance of a Carnot cycle}
+\begin{statement}
+\dade{Electrolytic cell: $\mathcal{E} = \mathcal{E}_0 - \alpha(T - T_0)$ with $\alpha > 0$;\quad
+$U - U_0 = \left(\mathcal{E} - T\,\dfrac{d\mathcal{E}}{dT}\right)Z + C_Z(T - T_0)$ with $C_Z$ constant}
+\khaste{(a) the Carnot cycle on $\mathcal{E}$--$Z$ and its direction as an engine; (b) equality of the magnitudes of the charge transferred on the two isotherms, from the Carnot efficiency.}
+\end{statement}
+
+\begin{keyidea}
+The work of the cell is $\dbar W = -\mathcal{E}\,dZ$. Since $d^2\mathcal{E}/dT^2 = 0$,
+$\pd{U}{Z}{T} = \mathcal{E} - T\,d\mathcal{E}/dT = \mathcal{E}_0 + \alpha T_0$ and $\pd{U}{T}{Z} = C_Z$. So
+\[ \dbar Q = dU + \dbar W = C_Z\,dT + \alpha T\,dZ. \]
+\end{keyidea}
+
+\band{a} The isotherms are horizontal lines, because $\mathcal{E}$ depends only on $T$. Since $\alpha > 0$, the hotter
+isotherm $T_2$ lies below the isotherm $T_1$. On an adiabat $C_Z\,dT = -\alpha T\,dZ$ and $d\mathcal{E} = -\alpha\,dT$, so
+\[ \left(\frac{d\mathcal{E}}{dZ}\right)_{\!S} = \frac{\alpha^2T}{C_Z} > 0. \]
+Heat is absorbed on the isotherm $T_2$ ($Q_2 = \alpha T_2\Delta Z > 0$) only if $\Delta Z > 0$, i.e.\ charge flows into the
+cell. The net work is $W = -\oint\mathcal{E}\,dZ$, and for it to be positive the cycle must be traversed
+\textbf{counterclockwise} on the $\mathcal{E}$--$Z$ plane.
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis, width=8.5cm, height=6.4cm, axis lines=left,
+    xlabel={$Z$}, ylabel={$\mathcal{E}$}, xmin=0, xmax=4.8, ymin=0, ymax=2.6, xtick=\empty,
+    ytick={1,2}, yticklabels={$\mathcal{E}(T_2)$,$\mathcal{E}(T_1)$}]
+  \fill[cA!8] (axis cs:1,1) -- (axis cs:3,1) -- (axis cs:4,2) -- (axis cs:2,2) -- cycle;
+  \addplot[solcurve, -{Stealth[length=2.4mm]}] coordinates {(1,1) (3,1)};
+  \addplot[cB, line width=1.1pt, -{Stealth[length=2.4mm]}] coordinates {(3,1) (4,2)};
+  \addplot[solcurve, -{Stealth[length=2.4mm]}] coordinates {(4,2) (2,2)};
+  \addplot[cB, line width=1.1pt, -{Stealth[length=2.4mm]}] coordinates {(2,2) (1,1)};
+  \node[soldot] at (axis cs:1,1) {}; \node[below left, font=\footnotesize] at (axis cs:1,1) {$a$};
+  \node[soldot] at (axis cs:3,1) {}; \node[below right, font=\footnotesize] at (axis cs:3,1) {$b$};
+  \node[soldot] at (axis cs:4,2) {}; \node[above right, font=\footnotesize] at (axis cs:4,2) {$c$};
+  \node[soldot] at (axis cs:2,2) {}; \node[above left, font=\footnotesize] at (axis cs:2,2) {$d$};
+  \node[font=\footnotesize, cA, below] at (axis cs:2,0.95) {$T_2$, $Q_2$ in};
+  \node[font=\footnotesize, cA, above] at (axis cs:3,2.05) {$T_1$, $Q_1$ out};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{Carnot cycle of the cell run as an engine (counterclockwise). The shaded area equals the net work. The adiabats
+are slightly curved (the slope $\alpha^2T/C_Z$ varies with $T$) and are drawn straight here.}
+
+\band{b} The heat absorbed at $T_2$ is $Q_2 = \alpha T_2\,\Delta Z_{ab}$ and the heat rejected at $T_1$ is
+$|Q_1| = \alpha T_1\,|\Delta Z_{cd}|$. The Carnot efficiency $\eta = 1 - T_1/T_2$ requires
+$|Q_1|/Q_2 = T_1/T_2$. So
+\[ \frac{\alpha T_1|\Delta Z_{cd}|}{\alpha T_2\Delta Z_{ab}} = \frac{T_1}{T_2}\;\Longrightarrow\;\boxed{|\Delta Z_{cd}| = \Delta Z_{ab}} \]
+The net work is $W = \alpha(T_2 - T_1)\Delta Z$, which equals $\mathcal{E}(T_1) - \mathcal{E}(T_2)$ times $\Delta Z$.
+
+\begin{finalanswer}
+(a) The isotherms are horizontal, with the hot isotherm lower, and the adiabats have positive slope $\alpha^2T/C_Z$. As an engine the cycle runs counterclockwise.
+(b) $|\Delta Z_{cd}| = \Delta Z_{ab}$.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-36}{Cooling a building with a Carnot refrigerator and a Carnot power plant}
+\begin{statement}
+\dade{Carnot refrigerator:\quad $t_{\text{outside}} = 35\degC$,\quad $t_{\text{inside}} = 20\degC$,\quad motor $12\times10^3\unit{W}$;\\
+Carnot power plant between $500\degC$ and $35\degC$; transmission line $5\,\Omega$, received voltage $220\unit{V}$; motor and generator efficiencies each 90\%}
+\khaste{(a) heat removed from the building per hour; (b) cooling per unit heat input to the plant;
+(c) heat input to the plant per hour; (d) heat rejected by the plant per hour.}
+\end{statement}
+
+\begin{tip}
+The key's numbers ($5.5$, $1.52\times10^8$ and $6.06\times10^7\unit{J}$) come out almost exactly if the line loss is taken
+as $V^2/R = 220^2/5 = 9.68\unit{kW}$, as if $220\unit{V}$ were the voltage drop along the line. But $220\unit{V}$ is the
+received voltage, and the correct loss is $I^2R$ with $I = \mathcal{P}/V$. In (a) the key also gives ``$2.34\times10^2$
+watts'', which should be $2.34\times10^5$.
+\end{tip}
+
+\begin{keyidea}
+Follow the chain from the end back to the start: refrigerator work, motor input, line loss, generator output, plant work,
+and finally the plant's heat input using the Carnot efficiency.
+\end{keyidea}
+
+\begin{shakl}
+\begin{tikzpicture}[box/.style={draw=cA, line width=0.8pt, fill=cA!6, align=center, font=\footnotesize,
+    minimum height=1.1cm, text width=1.7cm}]
+  \node[box] (P) at (0,0) {plant\\ $\eta = 0.601$};
+  \node[box] (G) at (2.6,0) {generator\\ $90\%$};
+  \node[box] (L) at (5.2,0) {line\\ $5\,\Omega$};
+  \node[box] (M) at (7.8,0) {motor\\ $90\%$};
+  \node[box] (F) at (10.4,0) {refrigerator\\ $c = 19.5$};
+  \draw[->, cA, line width=1pt] (P) -- (G);
+  \draw[->, cA, line width=1pt] (G) -- (L);
+  \draw[->, cA, line width=1pt] (L) -- (M);
+  \draw[->, cA, line width=1pt] (M) -- (F);
+  \draw[<-, cB, line width=1pt] (P.north) -- ++(0,0.7) node[above, font=\footnotesize] {$Q_{\rm in}$};
+  \draw[->, cG, line width=1pt] (P.south) -- ++(0,-0.7) node[below, font=\footnotesize] {$Q_{\rm out}$};
+  \draw[->, cG, line width=1pt] (L.south) -- ++(0,-0.7) node[below, font=\footnotesize] {$I^2R$};
+  \draw[<-, cC, line width=1pt] (F.south) -- ++(0,-0.7) node[below, font=\footnotesize] {from building};
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{The energy chain from the power plant to the building.}
+
+\band{a} $T_1 = 293\unit{K}$ and $T_2 = 308\unit{K}$, so $c = 293.15/15 = 19.5$ and
+\[ \dot Q_1 = cW = (19.5)(12\times10^3) = 2.35\times10^5\unit{W}\;\Longrightarrow\;\boxed{8.44\times10^8\unit{J}}\ \text{per hour} \]
+
+\band{b} Motor input $12/0.9 = 13.3\unit{kW}$ and current $I = 13.3\times10^3/220 = 60.6\unit{A}$. Line loss
+$I^2R = (60.6)^2(5) = 18.4\unit{kW}$, so the generator output is $31.7\unit{kW}$ and the plant work $31.7/0.9 = 35.2\unit{kW}$.
+The plant efficiency is $\eta = 1 - 308/773 = 0.601$, so $\dot Q_{\rm in} = 35.2/0.601 = 58.6\unit{kW}$ and
+\[ \frac{\dot Q_1}{\dot Q_{\rm in}} = \frac{234.5}{58.6} = \boxed{4.0} \]
+
+\band{c} $\dot Q_{\rm in} = 58.6\unit{kW}$, i.e.\ $\boxed{2.11\times10^8\unit{J}}$ per hour.
+
+\band{d} $\dot Q_{\rm out} = 58.6 - 35.2 = 23.4\unit{kW}$, i.e.\ $\boxed{8.41\times10^7\unit{J}}$ per hour.
+
+\begin{finalanswer}
+(a) $2.35\times10^5\unit{W}$, i.e.\ $8.44\times10^8\unit{J}$ per hour \quad (b) $4.0$ \quad (c) $2.11\times10^8\unit{J}$ \quad
+(d) $8.41\times10^7\unit{J}$. \textbf{Difference from the key:} the key gives $5.5$, $1.52\times10^8$ and $6.06\times10^7$,
+which follow from the incorrect loss $V^2/R$.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-37}{Ground-source heat pump}
+\begin{statement}
+\dade{Carnot heat pump between $0\degC$ (the ground) and $20\degC$ (inside)}
+\khaste{The heat delivered to the building per $\mathrm{kWh}$ of electricity.}
+\end{statement}
+
+\begin{tip}
+The key gives $13.6$, which equals $273/20$, i.e.\ the heat taken from the \emph{ground} ($Q_1/W$). The heat delivered to
+the building is $Q_2 = Q_1 + W$, one unit more.
+\end{tip}
+
+\begin{keyidea}
+Heat delivered per unit work: $Q_2/W = T_2/(T_2 - T_1) = c + 1$.
+\end{keyidea}
+
+\[ \frac{Q_2}{W} = \frac{293.15}{20} = \boxed{14.7} \]
+That is, each kilowatt-hour of electricity delivers $14.7$ kilowatt-hours of heat to the building, $13.7$ of which come from the ground.
+
+\begin{finalanswer}
+$14.7\unit{kWh}$. \textbf{Difference from the key:} the key's $13.6$ is the heat taken from the ground, not the heat delivered to the building.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-38}{Power of a household refrigerator}
+\begin{statement}
+\dade{Refrigerator:\quad $t_{\text{inside}} = 5\degC$,\quad $t_{\text{room}} = 20\degC$;\quad heat leak $3\times10^6\unit{J}$ per 24 hours;\quad
+$\mathrm{COP} = 0.6\,\mathrm{COP}_{\text{Carnot}}$; electricity 3 rials per kWh; 20 kg of ice about 75 rials}
+\khaste{The power required (watts) and a comparison of the daily cost with the cost of ice.}
+\end{statement}
+
+\begin{tip}
+\textbf{Reconstructed.} The scanned copy shows the heat as ``$3210^6\ ^{\circ}\mathrm{C}$''. Only $3\times10^6\unit{J}$ matches the key
+($3.1\unit{W}$). With a heat of fusion of $3.34\times10^5\unit{J\,kg^{-1}}$ this amount melts about $9\unit{kg}$ (about
+20 pounds) of ice, consistent with the parenthetical remark in the statement.
+\end{tip}
+
+\begin{keyidea}
+$c = 0.6\,T_1/(T_2 - T_1)$ and the power required is $\mathcal{P} = \dot Q_1/c$.
+\end{keyidea}
+
+\[ c = 0.6\cdot\frac{278.15}{15} = 11.1,\qquad \dot Q_1 = \frac{3\times10^6}{86400} = 34.7\unit{W},\qquad
+   \mathcal{P} = \frac{34.7}{11.1} = \boxed{3.1\unit{W}} \]
+The daily energy is $3.12\times24 = 75\unit{Wh} = 0.075\unit{kWh}$, costing $0.075\times3\approx\boxed{0.22\ \text{rials}}$.
+That is $0.22/75\approx\boxed{0.3\%}$ of the price of the ice (75 rials).
+
+\begin{finalanswer}
+$\mathcal{P}\approx3.1\unit{W}$. The daily cost is about $0.22$ rials, about $0.3\%$ of the price of the ice. Both agree with the key.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{4-39}{The gas $P(v-b) = RT$}
+\begin{statement}
+\dade{$P(v - b) = RT$ with $b$ constant}
+\khaste{(a) $c_P = c_v + R$; (b) $P(v - b)^\gamma = \text{const}$ in a reversible adiabatic process;
+(c) assuming $\pd{u}{v}{T} = 0$, the Carnot efficiency with this gas equals that with an ideal gas.}
+\end{statement}
+
+\begin{keyidea}
+The assumption of part (c), $\pd{u}{v}{T} = 0$, is also needed in (a) and (b). In later chapters of the book the second
+law shows that this assumption holds for this equation of state. $c_v$ is taken as constant.
+\end{keyidea}
+
+\band{a} $\pd{v}{T}{P} = R/P$, so by (4-6):
+$c_P - c_v = \left[0 + P\right]\dfrac RP = R$ and $\boxed{c_P = c_v + R}$.
+
+\band{b} From (4-8): $c_v\,dT = -P\,dv = -\dfrac{RT}{v-b}dv$, so $T(v-b)^{R/c_v} = \text{const}$. With
+$T = P(v-b)/R$ and $1 + R/c_v = c_P/c_v = \gamma$:
+\[ \boxed{P(v-b)^\gamma = \text{const}} \]
+
+\band{c} With states $a$ and $b$ on the isotherm $T_2$ and $c$ and $d$ on the isotherm $T_1$: since $u = u(T)$,
+\[ Q_2 = \int_a^bP\,dv = RT_2\ln\frac{v_b - b}{v_a - b},\qquad |Q_1| = RT_1\ln\frac{v_c - b}{v_d - b}. \]
+From the adiabats, $T_2(v_b - b)^{\gamma-1} = T_1(v_c - b)^{\gamma-1}$ and $T_2(v_a - b)^{\gamma-1} = T_1(v_d - b)^{\gamma-1}$.
+Dividing these: $(v_b - b)/(v_a - b) = (v_c - b)/(v_d - b)$. So the logarithms are equal and
+\[ \eta = 1 - \frac{|Q_1|}{Q_2} = \boxed{1 - \frac{T_1}{T_2}}, \]
+exactly as for an ideal gas.
+
+\begin{finalanswer}
+(a) $c_P = c_v + R$ \quad (b) $P(v-b)^\gamma = \text{const}$ \quad (c) $\eta = 1 - T_1/T_2$. The key has no answer.
+\end{finalanswer}

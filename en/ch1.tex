@@ -1,0 +1,1341 @@
+% =====================================================================
+%  Chapter 1 — Problems 1-1 to 1-22
+% =====================================================================
+
+% ---------------------------------------------------------------------
+\problem{1-1}{What classical thermodynamics can and cannot determine}
+\begin{statement}
+\khaste{Can classical thermodynamics alone determine:
+(a) $\bar v$ of gas molecules; (b) the relation between the $P$-dependence of $c_P$ of a solid and the $T$-dependence of its $v$;
+(c) the magnitude of the magnetic moment of a gas; (d) the relation between $P$ and $T$ of cavity radiation; (e) the magnitude of $c$ of a solid?}
+\end{statement}
+
+\begin{keyidea}
+As Section 1-1 explains, thermodynamics makes no assumption about the microscopic structure of
+matter. It therefore gives \textbf{general relations between macroscopic quantities}, but not the
+\textbf{numerical values} of the properties of a particular substance or of any molecular quantity.
+Those values come either from experiment or from kinetic theory and statistical thermodynamics.
+\end{keyidea}
+
+\band{a} \verdict{No}\enspace
+``Molecular speed'' is a microscopic quantity and is not defined in classical thermodynamics.
+Computing it requires a molecular model; kinetic theory (Chapter 9) gives
+\[ \bar v = \left(\frac{8kT}{\pi m}\right)^{1/2}. \]
+
+\band{b} \verdict{Yes}\enspace
+This is a general relation between two macroscopic properties. Using $c_P = T(\partial s/\partial T)_P$
+and the Maxwell relation from the Gibbs function $dg = -s\,dT + v\,dP$ (Chapter 7):
+\[ \pd{s}{P}{T} = -\pd{v}{T}{P}. \]
+Differentiate $c_P$ with respect to $P$ at constant $T$ and swap the order of differentiation:
+\[ \pd{c_P}{P}{T} = T\,\frac{\partial}{\partial T}\pd{s}{P}{T}
+   \quad\Longrightarrow\quad
+   \boxed{\pd{c_P}{P}{T} = -T\left(\frac{\partial^2 v}{\partial T^2}\right)_P} \]
+So if the temperature dependence of the volume of the solid is known from experiment, the pressure
+dependence of the specific heat follows without any molecular model.
+
+\band{c} \verdict{No}\enspace
+Thermodynamics can \textbf{relate} the magnetic moment to other quantities, but its
+\textbf{magnitude} depends on the moments of the individual molecules and on how they are oriented.
+The equation of state $M = C\mathcal{H}/T$ (Curie's law) and the value of the constant $C$ come from
+experiment or statistical mechanics.
+
+\band{d} \verdict{Yes, up to a constant}\enspace
+If we accept from electromagnetism that the radiation energy density $u$ depends only on $T$ and that
+its pressure is $P = u/3$, then with $U = u(T)\,V$ and the thermodynamic ``energy equation''
+\[ \pd{U}{V}{T} = T\pd{P}{T}{V} - P
+   \;\Longrightarrow\; u = \frac{T}{3}\frac{du}{dT} - \frac{u}{3}
+   \;\Longrightarrow\; \frac{du}{u} = 4\,\frac{dT}{T}
+   \;\Longrightarrow\; u = aT^4 , \]
+\[ \boxed{P = \tfrac13\,aT^4}. \]
+So the functional form $P\propto T^4$ (the Stefan--Boltzmann law) follows from thermodynamics, but the
+value of the constant $a = 8\pi^5k^4/15h^3c^3$ comes only from Planck's radiation law (quantum
+statistical mechanics) or from experiment.
+
+\begin{shakl}
+\begin{tikzpicture}[
+    photon/.style={-{Stealth[length=2mm]}, black, semithick,
+                   decorate, decoration={snake, amplitude=1.2pt,
+                   segment length=6pt, post length=2mm}}]
+  \fill[pattern=north east lines, pattern color=black!45] (-0.3,-0.3) rectangle (4.3,3.3);
+  \fill[white]   (0,0) rectangle (4,3);
+  \draw[thick]   (-0.3,-0.3) rectangle (4.3,3.3);
+  \draw[thick]   (0,0) rectangle (4,3);
+  \fill[white] (3.98,1.35) rectangle (4.32,1.65);
+  \draw (4,1.35) -- (4.3,1.35) (4,1.65) -- (4.3,1.65);
+  \draw[photon] (0.5,0.6) -- (2.0,2.2);
+  \draw[photon] (3.4,0.5) -- (1.8,1.4);
+  \draw[photon] (1.0,2.6) -- (3.3,2.0);
+  \draw[photon] (3.7,1.5) -- (5.3,1.5);
+  \node at (2,0.9) {$u(T),\quad P=u/3$};
+  \node[below] at (2,-0.35) {walls at temperature $T$};
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{A cavity with walls at temperature $T$. The radiation inside behaves like a ``photon gas''
+with pressure $u/3$. The small aperture is only for observing the spectrum.}
+
+\band{e} \verdict{No}\enspace
+Thermodynamics only gives relations between specific heats, for example
+\[ c_P - c_v = \frac{Tv\beta^2}{\kappa}, \]
+but the value of $c_v$ itself depends on lattice vibrations and is found from the Einstein or Debye
+models (Chapter 13) or by measurement.
+
+\begin{finalanswer}
+(a) No \quad (b) Yes: $(\partial c_P/\partial P)_T = -T(\partial^2 v/\partial T^2)_P$ \quad
+(c) No \quad (d) Yes, the form $P = aT^4/3$ (given $P=u/3$), but not the value of $a$ \quad
+(e) No.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{1-2}{Extensive and intensive quantities}
+\begin{statement}
+\khaste{Extensive or intensive? (a) magnetic moment of a gas; (b) electric field $E$ in a solid;
+(c) length of a wire; (d) surface tension of an oil film.}
+\end{statement}
+
+\begin{keyidea}[Key idea: the partition test]
+Divide a system in equilibrium into two equal halves with an imaginary wall. A quantity that is
+\textbf{halved} in each part (proportional to the mass) is extensive; a quantity that keeps
+\textbf{the same value} in each part is intensive (Section 1-3).
+\end{keyidea}
+
+\begin{shakl}
+\begin{tikzpicture}[font=\small]
+  \draw[thick, fill=black!4] (0,0) rectangle (4,2.4);
+  \node at (2,1.2) {\large $X,\; Y$};
+  \node[below] at (2,0) {whole system};
+  \draw[->, thick] (4.4,1.2) -- (5.6,1.2) node[midway, above] {partition};
+  \draw[thick, fill=black!4] (6,0) rectangle (10,2.4);
+  \draw[very thick, dashed] (8,0) -- (8,2.4);
+  \node at (7,1.2) {$\tfrac{X}{2},\; Y$};
+  \node at (9,1.2) {$\tfrac{X}{2},\; Y$};
+  \node[below] at (8,0) {two equal halves};
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{An extensive quantity $X$ (magnetic moment, wire length) is halved in each part; an
+intensive quantity $Y$ (field $E$, surface tension $\sigma$) does not change.}
+
+\band{a} \verdict{Extensive}\enspace
+The total magnetic moment is the sum of the moments of the individual molecules, so it is halved
+when the gas is halved. By contrast, the \textbf{magnetization} (moment per unit volume) is intensive.
+
+\band{b} \verdict{Intensive}\enspace
+The electric field is defined at each point, and dividing the solid does not change its value. The
+corresponding extensive quantity is the total dipole moment.
+
+\band{c} \verdict{Extensive}\enspace
+If the wire is divided into two halves at constant tension, each half has half the total length.
+Length plays the role for a wire that volume plays for a gas; the tension $\mathcal{F}$ plays the role
+of pressure and is intensive.
+
+\band{d} \verdict{Intensive}\enspace
+Surface tension $\sigma$ is force per unit length and does not depend on the size of the film. Its
+extensive partner is the film area $A$.
+
+\begin{center}
+\small
+\begin{tabular}{ccc}
+\toprule
+Quantity & Type & Partner in the work expression \\
+\midrule
+Magnetic moment $M$ & extensive & $\dbar W = -\mu_0\mathcal{H}\,dM$ \\
+Electric field $E$   & intensive & partner of the total dipole moment \\
+Wire length $L$      & extensive & $\dbar W = -\mathcal{F}\,dL$ \\
+Surface tension $\sigma$ & intensive & $\dbar W = -\sigma\,dA$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{tip}
+In every work expression an intensive quantity (a ``generalized force'') multiplies the differential
+of an extensive quantity (a ``generalized displacement''). This pattern is a quick way to tell them apart.
+\end{tip}
+
+\begin{finalanswer}
+Extensive: (a) magnetic moment and (c) wire length. \quad
+Intensive: (b) electric field and (d) surface tension.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{1-3}{Density and specific volume of water and air in MKS units}
+\begin{statement}
+\dade{$\rho_{\text{water}} = 1\unit{g\,cm^{-3}}$,\quad $\rho_{\text{air}} = 0.00129\unit{g\,cm^{-3}}$,\quad
+$M_{\text{air}} = 29\unit{kg\,kmol^{-1}}$}
+\khaste{For water and air in MKS: (a) $\rho$; (b) $v$; (c) the molar specific volume $\tilde v$.}
+\end{statement}
+
+\begin{keyidea}
+$1\unit{g}=10^{-3}\unit{kg}$ and $1\unit{cm^3}=10^{-6}\unit{m^3}$. The specific volume is the reciprocal
+of the density, $v=1/\rho$, and the molar specific volume is the volume of one kilomole: $v = M/\rho$,
+where $M$ is the mass of one kilomole. (In the book's MKS system a ``mole'' means a kilomole.)
+\end{keyidea}
+
+\band{a} \textbf{Density of water:}
+\[ \rho = 1\,\frac{\mathrm g}{\mathrm{cm^3}}\times\frac{10^{-3}\unit{kg}}{1\unit{g}}
+   \times\frac{1\unit{cm^3}}{10^{-6}\unit{m^3}} = \boxed{10^{3}\unit{kg\,m^{-3}}} \]
+
+\band{b} \textbf{Specific volume of water:}
+\[ v = \frac1\rho = \boxed{10^{-3}\unit{m^3\,kg^{-1}}} \]
+
+\band{c} \textbf{Molar specific volume of water.}
+The molecular weight of $\mathrm{H_2O}$ is 18, so one kilomole has a mass of $18\unit{kg}$:
+\[ v = \frac{18\unit{kg\,kmol^{-1}}}{10^3\unit{kg\,m^{-3}}}
+   = \boxed{18\times10^{-3}\unit{m^3\,kmol^{-1}}} \]
+
+\band{d} \textbf{The same for air:}
+\[ \rho = 0.00129\times10^{3} = \boxed{1.29\unit{kg\,m^{-3}}},\qquad
+   v = \frac{1}{1.29} = \boxed{0.775\unit{m^3\,kg^{-1}}}, \]
+\[ v_{\text{molar}} = \frac{29\unit{kg\,kmol^{-1}}}{1.29\unit{kg\,m^{-3}}} = \boxed{22.5\unit{m^3\,kmol^{-1}}} \]
+
+\begin{center}
+\small
+\begin{tabular}{ccc}
+\toprule
+Quantity & Water & Air \\
+\midrule
+$\rho$ \;($\mathrm{kg\,m^{-3}}$) & $1.00\times10^{3}$ & $1.29$ \\
+$v$ \;($\mathrm{m^3\,kg^{-1}}$) & $1.00\times10^{-3}$ & $0.775$ \\
+Molar volume \;($\mathrm{m^3\,kmol^{-1}}$) & $1.80\times10^{-2}$ & $22.5$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{tip}
+The book's answer key gives $22.4\unit{m^3\,kmol^{-1}}$ for air; the difference is only rounding
+($29/1.29 = 22.48$). This is the molar volume of an ideal gas at $0\degC$ and $1\unit{atm}$. The molar
+volume of air is about 1250 times that of water, so the mean spacing of molecules in the gas is about
+$\sqrt[3]{1250}\approx 11$ times that in the liquid.
+\end{tip}
+
+% ---------------------------------------------------------------------
+\problem{1-4}{Pressure exerted by a standing person}
+\begin{statement}
+\khaste{Estimate of the pressure exerted on the floor when standing, in atm and torr.}
+\end{statement}
+
+\begin{keyidea}
+Pressure is the magnitude of the normal force per unit area: $P=F/A$ (Section 1-4). The force is the
+body weight $mg$ and the area is the contact area of both soles with the floor. Since this is an
+estimate, the order of magnitude is what matters.
+\end{keyidea}
+
+\band{1} \textbf{Assumptions:} $m\approx 70\unit{kg}$, $g=9.8\unit{m\,s^{-2}}$, and each sole is roughly a
+$25\unit{cm}\times10\unit{cm}$ rectangle:
+\[ A \approx 2\times 250\unit{cm^2} = 5\times10^{-2}\unit{m^2}. \]
+
+\band{2} \textbf{Calculation:}
+\[ P = \frac{mg}{A} = \frac{70\times 9.8}{5\times10^{-2}} \approx 1.4\times10^{4}\unit{N\,m^{-2}}. \]
+
+\band{3} \textbf{Unit conversion:} with $1\unit{atm}=1.013\times10^5\unit{N\,m^{-2}}=760\unit{Torr}$:
+\[ P \approx \frac{1.4\times10^4}{1.013\times10^5}\unit{atm} \approx \boxed{0.14\unit{atm}}
+   \approx \boxed{100\unit{Torr}} \]
+
+\begin{tip}
+This pressure is \textbf{in addition to} atmospheric pressure. Standing on one foot doubles it, and
+under a narrow heel ($\approx 1\unit{cm^2}$) it reaches about $7\times10^6\unit{N\,m^{-2}}\approx 70\unit{atm}$.
+\end{tip}
+
+\begin{finalanswer}
+$P\approx 1.4\times10^{4}\unit{N\,m^{-2}}\approx 0.14\unit{atm}\approx 100\unit{Torr}$
+(book's answer key: about $100\unit{Torr}$).
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{1-5}{The standard atmosphere and the pressure of a mercury column}
+\begin{statement}
+\dade{Definition: $1\unit{atm}$ = a $76\unit{cm}$ mercury column at $0\degC$ and $g=980.665\unit{cm\,s^{-2}}$;\quad
+for part (b): $\rho = 13.6\unit{g\,cm^{-3}}$, $h = 76\unit{cm}$, $g = 980\unit{cm\,s^{-2}}$}
+\khaste{(a) why temperature and $g$ appear in the definition; (b) the column pressure in $\mathrm{N\,m^{-2}}$.}
+\end{statement}
+
+\begin{keyidea}
+The pressure at the bottom of a liquid column equals the weight of the column divided by its
+cross-section:
+\[ P = \frac{mg}{A} = \frac{(\rho A h)\,g}{A} = \rho g h . \]
+So the height alone does not fix the pressure; $\rho$ and $g$ are also needed.
+\end{keyidea}
+
+\begin{shakl}
+\begin{tikzpicture}[font=\small]
+  \fill[black!35] (-1.6,0) rectangle (1.6,0.6);
+  \draw[thick] (-1.6,1.0) -- (-1.6,0) -- (1.6,0) -- (1.6,1.0);
+  \fill[white] (-0.25,0.25) rectangle (0.25,5.2);
+  \fill[black!35] (-0.25,0.25) rectangle (0.25,4.0);
+  \draw[thick] (-0.25,0.25) -- (-0.25,5.2) arc[start angle=180, end angle=0, radius=0.25]
+               -- (0.25,0.25);
+  \node[right] at (0.35,4.75) {vacuum ($P\approx 0$)};
+  \node[right] at (1.7,0.45) {Hg};
+  \draw[<->] (-0.8,0.6) -- (-0.8,4.0) node[midway, left] {$h$};
+  \draw[solaux] (-1.0,4.0) -- (-0.25,4.0);
+  \draw[solaux] (-1.0,0.6) -- (-0.25,0.6);
+  \node[below] at (0,-0.1) {$P_{\mathrm{atm}} = \rho g h$};
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{A mercury barometer. The space above the column is nearly a vacuum, so atmospheric pressure
+is balanced by the weight of the mercury column.}
+
+\band{a}
+\textbf{Temperature:} mercury expands when heated (volume expansivity
+$\beta\approx1.8\times10^{-4}\unit{K^{-1}}$), so its density depends on temperature. At $20\degC$, for
+example, the density is about $0.36$\% lower than at $0\degC$, so for the same pressure the column is
+about $0.27\unit{cm}$ longer.\\
+\textbf{Gravitational acceleration:} the pressure comes from the \textbf{weight} of the column, and $g$
+varies with latitude and altitude (by about $0.5$\% between the equator and the poles).\\
+So ``76 cm of mercury'' is a definite pressure only once $\rho$ (through the temperature) and $g$ are specified.
+
+\band{b} With $\rho=13.6\times10^3\unit{kg\,m^{-3}}$, $g=9.80\unit{m\,s^{-2}}$ and $h=0.760\unit{m}$:
+\[ P = \rho g h = (13.6\times10^3)(9.80)(0.760) = 1.0129\times10^{5}
+   \approx \boxed{1.01\times10^{5}\unit{N\,m^{-2}}} \]
+
+\begin{tip}
+The exact standard atmosphere is $1.01325\times10^5\unit{N\,m^{-2}}$; our answer differs by only about
+$0.03$\% because $\rho$ and $g$ were rounded.
+\end{tip}
+
+% ---------------------------------------------------------------------
+\problem{1-6}{Open and closed systems, adiabatic and diathermal boundaries}
+\begin{statement}
+\dade{Gas vessels $A$ and $B$ joined by a thin insulated tube; $A$ has an adiabatic boundary;
+$B$ is in thermal contact with a body $C$ (Fig.~1-6 of the book).}
+\khaste{Identify the system that is: (a) open and adiabatic; (b) open and diathermal; (c) closed and diathermal; (d) closed and adiabatic.}
+\end{statement}
+
+\begin{keyidea}[Key idea: two questions for every boundary]
+\textbf{1. Does matter cross the boundary?} If the boundary cuts the tube, gas can pass through it
+and the system is \textbf{open}; if all of the gas ($A$, the tube and $B$) lies inside the boundary,
+the system is \textbf{closed}.\\
+\textbf{2. Does heat cross the boundary?} The only place heat can be exchanged is the wall between
+$B$ and $C$. If the boundary passes through this wall, it is \textbf{diathermal}; if $C$ lies entirely
+inside or entirely outside and the boundary does not cross this wall, it is \textbf{adiabatic}
+(Sections 1-2 and 1-5).
+\end{keyidea}
+
+\begin{shakl}
+\begin{tikzpicture}[scale=0.82, transform shape,
+    bnd/.style={black, very thick, dashed, rounded corners=6pt},
+    apparatus/.pic={
+      \fill[pattern=north east lines, pattern color=black!50] (0,0) rectangle (2,2);
+      \fill[white] (0.2,0.2) rectangle (1.8,1.8);
+      \draw[thick] (0,0) rectangle (2,2) (0.2,0.2) rectangle (1.8,1.8);
+      \draw[thick] (4,0.4) rectangle (5.6,2);
+      \draw[thick, fill=black!12] (4.2,-0.6) rectangle (5.4,0.4);
+      \fill[pattern=north east lines, pattern color=black!50] (2,0.95) rectangle (4,1.45);
+      \fill[white] (1.79,1.12) rectangle (4.03,1.28);
+      \draw (2,0.95) -- (4,0.95)  (2,1.45) -- (4,1.45)
+            (1.8,1.12) -- (4,1.12) (1.8,1.28) -- (4,1.28);
+      \node at (1,1) {\large $A$};
+      \node at (4.8,1.3) {\large $B$};
+      \node at (4.8,-0.1) {$C$};
+    }]
+  \begin{scope}
+    \pic {apparatus};
+    \draw[bnd] (3.3,0.4) -- (3.3,2.35) -- (5.95,2.35) -- (5.95,0.4) -- cycle;
+    \node[font=\bfseries] at (-0.7,2.6) {1};
+  \end{scope}
+  \begin{scope}[xshift=7.5cm]
+    \pic {apparatus};
+    \draw[bnd] (-0.4,-0.4) -- (-0.4,2.4) -- (5.95,2.4) -- (5.95,0.4)
+               -- (2.5,0.4) -- (2.5,-0.4) -- cycle;
+    \node[font=\bfseries] at (-0.7,2.6) {2};
+  \end{scope}
+  \begin{scope}[yshift=-4.5cm]
+    \pic {apparatus};
+    \draw[bnd] (-0.4,-0.95) rectangle (5.95,2.4);
+    \node[font=\bfseries] at (-0.7,2.6) {3};
+  \end{scope}
+  \begin{scope}[xshift=7.5cm, yshift=-4.5cm]
+    \pic {apparatus};
+    \draw[bnd] (-0.4,-0.4) rectangle (3.0,2.4);
+    \node[font=\bfseries] at (-0.7,2.6) {4};
+  \end{scope}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{Schematic of the setup with four possible system boundaries (dashed). The hatched wall is
+adiabatic and the thin wall between $B$ and $C$ is diathermal.}
+
+\band{1} \textbf{Boundary around $B$ and the end of the tube} \enspace\verdict{open · diathermal}\enspace
+The boundary cuts the tube (matter crosses) and passes through the wall between $B$ and $C$ (heat crosses).
+
+\band{2} \textbf{Boundary around $A$, the tube and $B$, without $C$} \enspace\verdict{closed · diathermal}\enspace
+All of the gas is inside, but heat crosses the $B$--$C$ wall.
+
+\band{3} \textbf{Boundary around $A$, the tube, $B$ and $C$} \enspace\verdict{closed · adiabatic}\enspace
+The heat exchange between $B$ and $C$ now happens inside the system, and nothing crosses the boundary.
+
+\band{4} \textbf{Boundary around $A$ and part of the tube} \enspace\verdict{open · adiabatic}\enspace
+The boundary cuts the tube, and the rest of it lies on the adiabatic wall and the insulated tube.
+
+\begin{center}
+\small
+\begin{tabular}{ccccc}
+\toprule
+Sketch & Matter crosses & Heat crosses & System type & Part \\
+\midrule
+1 & yes & yes & open, diathermal & (b) \\
+2 & no  & yes & closed, diathermal & (c) \\
+3 & no  & no  & closed, adiabatic & (d) \\
+4 & yes & no  & open, adiabatic & (a) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{tip}
+The book's answer key gives sketch 4 for part (a), which agrees with the table. Because these sketches
+were drawn independently, match the numbering of the other three against the figure in your copy of
+the book; the criterion is always the two questions of the key idea.
+\end{tip}
+
+\begin{finalanswer}
+(a) sketch 4 \quad (b) sketch 1 \quad (c) sketch 2 \quad (d) sketch 3
+\end{finalanswer}
+% ---------------------------------------------------------------------
+\problem{1-7}{A water thermoscope and thermal equilibrium}
+\begin{statement}
+\dade{Water thermoscope (thermometric property: density of water, Fig.~1-7 of the book); reading in both systems:
+$\rho = 0.999945\unit{g\,cm^{-3}}$}
+\khaste{(a) Are they necessarily in thermal equilibrium? (b) In contact, does the height change? (c) Up or down?}
+\end{statement}
+
+\begin{keyidea}
+A good thermometric property must be a \textbf{monotonic} function of temperature so that each value
+corresponds to only one temperature. The density of water has a maximum near $4\degC$
+($\rho_{\max}\approx0.999972\unit{g\,cm^{-3}}$), so every density below the maximum corresponds to
+\textbf{two} temperatures. In the thermoscope the mass of water is fixed; lower density means larger
+volume, which means a taller column.
+\end{keyidea}
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis,
+    width=10cm, height=6.4cm,
+    xlabel={$t$ ($^\circ$C)}, ylabel={$\rho$ (g\,cm$^{-3}$)},
+    xmin=0, xmax=8, ymin=0, ymax=80,
+    xtick={0,1,...,8}, ytick={0,20,40,60,80},
+    yticklabels={0.999900,0.999920,0.999940,0.999960,0.999980},
+    clip=true]
+  \addplot[solcurve, domain=1.05:6.95, samples=120] {72 - 8*(x-4)^2};
+  \addplot[solaux, domain=0:8] {45};
+  \draw[densely dotted] (axis cs:2.16,0) -- (axis cs:2.16,45);
+  \draw[densely dotted] (axis cs:5.84,0) -- (axis cs:5.84,45);
+  \node[soldot] at (axis cs:2.16,45) {};
+  \node[soldot] at (axis cs:5.84,45) {};
+  \node[below right, font=\small] at (axis cs:2.16,45) {$t_1\approx2.2$};
+  \node[below left,  font=\small] at (axis cs:5.84,45) {$t_2\approx5.8$};
+  \node[above, font=\small] at (axis cs:4,72) {maximum near $4^\circ$C};
+  \node[right, font=\footnotesize] at (axis cs:6.3,47.5) {$0.999945$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{Density of water near its maximum, using the parabolic approximation
+$\rho\approx0.999972-8\times10^{-6}(t-4)^2$. The horizontal dashed line is the density read in both systems.}
+
+\band{a} \verdict{No}\enspace
+With the parabolic approximation:
+\[ (t-4)^2 = \frac{0.999972-0.999945}{8\times10^{-6}} \approx 3.4
+   \;\Longrightarrow\; \boxed{t_1\approx 2.2\degC,\qquad t_2\approx 5.8\degC} \]
+(Tables of the density of water give the same two temperatures.) The two systems may be at the same
+temperature, but one may also be at $2.2\degC$ and the other at $5.8\degC$. So equal thermoscope
+readings do not guarantee thermal equilibrium. The example shows that the zeroth law is useful for
+comparing temperatures only when the thermometric property is one-to-one.
+
+\band{b} \verdict{Possibly}\enspace
+If the two systems really are at the same temperature, nothing changes on thermal contact and the
+height stays the same. If one is at $t_1$ and the other at $t_2$, heat flows from the warmer to the
+colder until both reach a common temperature $t_f$ with $t_1 < t_f < t_2$; in that case the thermoscope
+reading changes.
+
+\band{c} \verdict{Down}\enspace
+The maximum of the curve (near $4\degC$) lies between $t_1$ and $t_2$, so at any temperature between
+them the density is greater than $0.999945$:
+\[ \rho(t_f) > 0.999945\unit{g\,cm^{-3}} \;\Longrightarrow\; \text{smaller water volume} \;\Longrightarrow\;
+   \text{shorter column}. \]
+
+\begin{finalanswer}
+(a) Not necessarily; a density of $0.999945\unit{g\,cm^{-3}}$ corresponds to both $\approx2.2\degC$ and
+$\approx5.8\degC$. \quad (b) No change if the temperatures are equal, otherwise it changes. \quad
+(c) The height decreases.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{1-8}{The sublimation point of $\mathrm{CO_2}$ with four thermometers}
+\begin{statement}
+\dade{Data of Table 1-1 of the book.}
+\khaste{$\theta$ of the sublimation point of $\mathrm{CO_2}$ with four thermometers: thermocouple, platinum, high-pressure $\mathrm{H_2}$, low-pressure $\mathrm{H_2}$.}
+\end{statement}
+
+\begin{keyidea}
+By Eq.~(1-1), the empirical temperature of each thermometer is defined by the ratio of its
+thermometric property $X$ to its value $X_3$ at the triple point of water:
+\[ \theta = 273.16\unit{K}\times\frac{X}{X_3}. \]
+\end{keyidea}
+
+\band{1} \textbf{Data from Table 1-1 of the book:}
+\begin{center}
+\small
+\begin{tabular}{ccccc}
+\toprule
+ & Thermocouple & Platinum & $\mathrm{H_2}$ high $P$ & $\mathrm{H_2}$ low $P$ \\
+ & $\mathcal{E}$ (mV) & $R$ ($\Omega$) & $P$ (atm) & $P$ (atm) \\
+\midrule
+$\mathrm{CO_2}$ sublimation, $X$ & $3.52$ & $6.65$ & $4.80$ & $0.72$ \\
+Triple point, $X_3$ & $6.26$ & $9.83$ & $6.80$ & $1.00$ \\
+\midrule
+$X/X_3$ & $0.562$ & $0.677$ & $0.706$ & $0.720$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\band{2} \textbf{Temperatures:}
+\[ \theta_{\text{thermocouple}} = 273.16\times\frac{3.52}{6.26} = \boxed{153.6\unit{K}},\qquad
+   \theta_{\text{Pt}} = 273.16\times\frac{6.65}{9.83} = \boxed{184.8\unit{K}}, \]
+\[ \theta_{\mathrm{H_2},\,\text{high}} = 273.16\times\frac{4.80}{6.80} = \boxed{192.8\unit{K}},\qquad
+   \theta_{\mathrm{H_2},\,\text{low}} = 273.16\times\frac{0.72}{1.00} = \boxed{196.7\unit{K}}. \]
+
+\begin{shakl}
+\begin{tikzpicture}[x=2.2mm, font=\small]
+  % axis: value of (theta - 150 K)
+  \draw[line width=0.6pt, ->] (-1,0) -- (53,0) node[right] {$\theta$ (K)};
+  \foreach \v/\l in {0/150,10/160,20/170,30/180,40/190,50/200}
+    {\draw (\v,0.1) -- (\v,-0.1) node[below] {\l};}
+  \foreach \v in {5,15,25,35,45} {\draw (\v,0.06) -- (\v,-0.06);}
+  % accepted temperature
+  \draw[solaux] (44.7,-1.0) -- (44.7,2.1);
+  \node[below, font=\footnotesize] at (44.7,-1.0) {accepted $T = 194.7$ K};
+  % the four thermometers
+  \node[soldot] at (3.6,0) {};  \draw (3.6,0) -- (3.6,0.7)  node[above] {thermocouple, 153.6};
+  \node[soldot] at (34.8,0) {}; \draw (34.8,0) -- (34.8,0.7) node[above] {Pt, 184.8};
+  \node[soldot] at (42.8,0) {}; \draw (42.8,0) -- (42.8,1.5) node[above left=-2pt] {H$_2$ high $P$, 192.8};
+  \node[soldot] at (46.7,0) {}; \draw (46.7,0) -- (46.7,0.7) node[above right=-2pt] {H$_2$ low $P$, 196.7};
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{Empirical temperature of a single physical state measured with four thermometers. The dashed
+line is the accepted thermodynamic temperature of the sublimation point of $\mathrm{CO_2}$.}
+
+\begin{tip}
+All the thermometers read $273.16\unit{K}$ at the triple point by definition, yet at another
+temperature they differ by up to 40 kelvins. The two gas thermometers agree most closely, and the
+lower-pressure one is nearer the thermodynamic temperature; this is exactly why the book defines
+temperature through the $P_3\to0$ limit of the gas thermometer (Eq.~1-2 and Fig.~1-4).
+\end{tip}
+
+\begin{finalanswer}
+Thermocouple $153.6\unit{K}$ \quad platinum $184.8\unit{K}$ \quad hydrogen, high pressure $192.8\unit{K}$
+\quad hydrogen, low pressure $196.7\unit{K}$ \quad (book's key: $153$, $185$, $193$, $197\unit{K}$).
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{1-9}{A mercury thermometer and the column length}
+\begin{statement}
+\dade{Mercury thermometer, $X$ = column length;\quad $X_3 = 5.00\unit{cm}$ (triple point);\quad reading precision $0.01\unit{cm}$}
+\khaste{(a) $\theta$ at $X = 6.00\unit{cm}$; (b) $X$ at the steam point; (c) can it distinguish the ice point from the triple point?}
+\end{statement}
+
+\begin{keyidea}
+From Eq.~(1-1) with $X_3 = 5.00\unit{cm}$:
+\[ \theta(X) = 273.16\unit{K}\times\frac{X}{5.00\unit{cm}} \quad\Longleftrightarrow\quad
+   X(\theta) = 5.00\unit{cm}\times\frac{\theta}{273.16\unit{K}}. \]
+So each kelvin corresponds to a change of $5.00/273.16\approx0.0183\unit{cm}$ in the column length.
+\end{keyidea}
+
+\begin{shakl}
+\begin{tikzpicture}[y=0.75cm, font=\small]
+  \draw[thick, fill=black!35] (0,-0.4) circle[radius=3.2mm];
+  \fill[black!35] (-0.15,-0.3) rectangle (0.15,6.0);
+  \draw[thick] (-0.15,-0.02) -- (-0.15,7.6) arc[start angle=180, end angle=0, radius=1.5mm]
+               -- (0.15,-0.02);
+  \foreach \y/\X/\T in {5.00/5.00\ cm/{triple point, 273.16 K},
+                       6.00/6.00\ cm/{$\theta = 327.8$ K},
+                       6.83/6.83\ cm/{steam point, 373.15 K}}
+    {\draw (0.15,\y) -- (0.45,\y); \draw (-0.15,\y) -- (-0.45,\y);
+     \node[right] at (0.5,\y) {\T}; \node[left] at (-0.5,\y) {$X=$ \X};}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{Linear scale of the mercury thermometer: the column length is proportional to the empirical temperature.}
+
+\band{a}
+\[ \theta = 273.16\unit{K}\times\frac{6.00}{5.00} = \boxed{327.8\unit{K}} \]
+
+\band{b} At the steam point $\theta_s = 373.15\unit{K}$ (we assume this thermometer's scale agrees with the
+ideal-gas temperature at the steam point):
+\[ X_s = 5.00\unit{cm}\times\frac{373.15}{273.16} = \boxed{6.83\unit{cm}} \]
+
+\band{c} \verdict{No}\enspace
+The ice point ($273.15\unit{K}$) is only $0.01\unit{K}$ below the triple point. The corresponding change
+in column length is
+\[ \Delta X = 5.00\unit{cm}\times\frac{0.01}{273.16} \approx 1.8\times10^{-4}\unit{cm}, \]
+about 55 times smaller than the measurement precision ($0.01\unit{cm}$). With this precision the
+smallest detectable temperature difference is $0.01\times273.16/5.00\approx0.55\unit{K}$.
+
+\begin{finalanswer}
+(a) $\theta = 327.8\unit{K}$ \quad (b) $X_s = 6.83\unit{cm}$ \quad
+(c) No; $\Delta X\approx1.8\times10^{-4}\unit{cm}\ll0.01\unit{cm}$.
+\quad (Book's key: $328\unit{K}$, $6.84\unit{cm}$, no; the last-digit difference is rounding.)
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{1-10}{A parabolic temperature scale $t^* = a\theta^2 + b$}
+\begin{statement}
+\dade{$t^* = a\theta^2 + b$ with $\theta$ from Problem 1-9;\quad $t^*_{\text{ice}} = 0$,\quad $t^*_{\text{steam}} = 100$}
+\khaste{(a) $a$ and $b$; (b) $t^*$ at $X = 7.00\unit{cm}$; (c) $X$ at $t^* = 50$; (d) plot of $t^*(X)$.}
+\end{statement}
+
+\begin{keyidea}
+Two fixed points give two equations for the two unknowns $a$ and $b$. Then, using the relation of the
+previous problem, $\theta = 273.16\,X/5.00$, we write $t^*$ in terms of $X$. At the ice point
+$\theta_i = 273.15\unit{K}$ and at the steam point $\theta_s = 373.15\unit{K}$.
+\end{keyidea}
+
+\band{a}
+\[ 0 = a(273.15)^2 + b,\qquad 100 = a(373.15)^2 + b. \]
+Subtracting the two equations:
+\[ a = \frac{100}{(373.15)^2-(273.15)^2} = \frac{100}{(100)(646.30)} = \frac{1}{646.30}, \]
+\[ \boxed{a = 1.547\times10^{-3}\unit{K^{-2}}},\qquad
+   \boxed{b = -a(273.15)^2 = -115.44}. \]
+
+\band{b}
+\[ \theta = 273.16\times\frac{7.00}{5.00} = 382.42\unit{K}
+   \;\Longrightarrow\; t^* = \frac{(382.42)^2}{646.30} - 115.44 = 226.29-115.44 = \boxed{110.8} \]
+
+\band{c}
+\[ \theta^2 = (t^*-b)/a = (50+115.44)\times646.30 = 1.0693\times10^{5}
+   \;\Longrightarrow\;\theta = 327.0\unit{K}, \]
+\[ X = 5.00\unit{cm}\times\frac{327.0}{273.16} = \boxed{5.985\unit{cm}\approx 5.99\unit{cm}} \]
+On a linear scale the point halfway between ice and steam ($\theta=323.15\unit{K}$) is at
+$X=5.915\unit{cm}$; on this parabolic scale $t^*=50$ occurs at a greater length.
+
+\band{d} With $\theta = (273.16/5.00)\,X = 54.632\,X$:
+\[ t^* = \frac{(54.632)^2}{646.30}\,X^2 - 115.44 \quad\Longrightarrow\quad
+   \boxed{t^* \approx 4.618\,X^2 - 115.44}\qquad (X \text{ in cm}) \]
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis,
+    width=10cm, height=6.8cm, xlabel={$X$ (cm)}, ylabel={$t^*$},
+    xmin=4, xmax=8, ymin=-60, ymax=200, axis lines=left]
+  \addplot[solcurve, domain=4:8, samples=100] {4.618*x^2 - 115.44};
+  \addplot[solaux, domain=4:8] {0};
+  \addplot[only marks, mark=*, mark size=1.8pt, black]
+    coordinates {(5.00,0) (5.985,50) (6.83,100) (7.00,110.8)};
+  \node[below right, font=\footnotesize] at (axis cs:5.00,0)    {ice $(5.00,\,0)$};
+  \node[right, font=\footnotesize] at (axis cs:5.985,50)  {$(5.99,\,50)$};
+  \node[left,  font=\footnotesize] at (axis cs:6.83,100)  {steam $(6.83,\,100)$};
+  \node[right, font=\footnotesize] at (axis cs:7.00,110.8){$(7.00,\,110.8)$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{$t^*$ against the mercury column length: a parabola, not a straight line, so the ``degrees'' are
+not evenly spaced along the column.}
+
+\begin{tip}
+The book's key gives $a\approx1.55\times10^{-3}$, $b\approx-115$, $t^*\approx112$ and $X\approx5.97\unit{cm}$.
+These follow from rounding $a$ and $b$ before substituting; since $t^*$ is the difference of two large
+numbers, rounding $b$ by one unit causes an error of about one degree. The values above use no
+intermediate rounding.
+\end{tip}
+
+\begin{finalanswer}
+(a) $a = 1.547\times10^{-3}\unit{K^{-2}}$, $b = -115.4$ \quad (b) $t^* = 110.8$ \quad
+(c) $X \approx 5.99\unit{cm}$ \quad (d) $t^* \approx 4.618X^2-115.4$ (a parabola).
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{1-11}{A gas scale with 100 at the steam point}
+\begin{statement}
+\dade{Constant-volume gas scale: temperature ratio = $\lim_{P_3\to0}$ of the pressure ratio;\quad $\theta_{\text{steam}} \equiv 100$}
+\khaste{(a) $\theta_{\text{ice}}$; (b) the interval from ice to steam.}
+\end{statement}
+
+\begin{keyidea}
+With this definition the \textbf{ratio} of two temperatures is the ideal-gas temperature ratio and does
+not depend on the number assigned to the reference point. The best experimental value of this ratio
+(Section 1-6) is
+\[ \frac{\theta_s}{\theta_i} = \lim_{P\to0}\left(\frac{P_s}{P_i}\right)_V = 1.3661 . \]
+Only the ``size of a degree'' changes with the choice of reference number.
+\end{keyidea}
+
+\band{a}
+\[ \theta_i = \frac{\theta_s}{1.3661} = \frac{100}{1.3661} = \boxed{73.20} \]
+
+\band{b}
+\[ \theta_s - \theta_i = 100 - 73.20 = \boxed{26.80\ \text{degrees}} \]
+So one degree on this scale equals $100/26.80 = 3.73\unit{K}$.
+
+\begin{tip}
+The book's key gives $73.3$ and $26.7$ degrees. With the ratio $1.3661$ that the book itself gives in
+Section 1-6, the correct values are $73.20$ and $26.80$; the last-digit difference is probably rounding
+or a misprint.
+\end{tip}
+
+\begin{finalanswer}
+(a) $\theta_i = 73.20$ \quad (b) $26.80$ degrees.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{1-12}{A gas scale with 492 at the ice point}
+\begin{statement}
+\dade{The same ratio definition as Problem 1-11, but $\theta_{\text{ice}} \equiv 492$}
+\khaste{(a) $\theta_{\text{steam}}$; (b) the interval from ice to steam.}
+\end{statement}
+
+\begin{keyidea}
+As in the previous problem the ratio $\theta_s/\theta_i = 1.3661$ is fixed; this time the number of the ice point is given.
+\end{keyidea}
+
+\band{a}
+\[ \theta_s = 492\times1.3661 = \boxed{672.1} \]
+
+\band{b}
+\[ \theta_s - \theta_i = 672.1 - 492 = \boxed{180.1\ \text{degrees}} \]
+
+\begin{shakl}
+\begin{tikzpicture}[y=1.15cm, font=\small]
+  \def\yi{2.7315} \def\ys{3.7315}
+  \draw[solaux] (-0.6,\yi) -- (9.6,\yi) node[right] {ice};
+  \draw[solaux] (-0.6,\ys) -- (9.6,\ys) node[right] {steam};
+  \draw[solaux] (-0.6,0) -- (9.6,0) node[right] {absolute zero};
+  \foreach \x/\name/\zero/\ice/\steam in
+      {0/Kelvin/0/273.15/373.15, 4/Problem 1-11/0/73.20/100,
+       8/Problem 1-12/0/492/672.1}
+  { \draw[line width=0.7pt] (\x,0) -- (\x,4.3);
+    \node[above] at (\x,4.3) {\name};
+    \foreach \yy/\val in {0/\zero, \yi/\ice, \ys/\steam}
+      { \draw (\x-0.08,\yy) -- (\x+0.08,\yy);
+        \node[right, fill=white, inner sep=1.5pt] at (\x+0.12,\yy) {\val}; } }
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{Three gas scales: Kelvin, the scale of Problem 1-11 and the scale of Problem 1-12. All are zero
+at absolute zero and differ only in the size of the degree, so the ratio of any two temperatures is the
+same on all three.}
+
+\begin{tip}
+This scale is almost the \textbf{Rankine scale} (Eq.~1-7). On the true Rankine scale the ice point is
+$491.67\degR$ and the ice-to-steam interval is exactly $180$ degrees; because 492 was taken as exact
+here, we obtained $180.1$.
+\end{tip}
+
+\begin{finalanswer}
+(a) $\theta_s = 672.1$ \quad (b) $180.1$ degrees (book's key: $672$ and $180$).
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{1-13}{A logarithmic temperature scale $T^* = B\ln CT$}
+\begin{statement}
+\dade{Ideal gas at constant volume: $P = AT$;\quad $T^* = B\ln CT$;\quad $P_3 = 0.1\unit{atm}$;\quad
+$T^*_3 = 0$,\quad $T^*_{\text{steam}} = 100$}
+\khaste{(a) $A, B, C$; (b) $T^*$ at $P = 0.15\unit{atm}$; (c) $P$ at $T^* = 50$; (d) $T^*$ at absolute zero;
+(e) plot of $T^*(t)$ for $-200\degC < t < 200\degC$.}
+\end{statement}
+
+\begin{keyidea}
+The condition $T^*=0$ at the triple point means $\ln(CT_3) = 0$, that is, $C = 1/T_3$. Hence
+\[ \boxed{T^* = B\ln\frac{T}{T_3} = B\ln\frac{P}{P_3}}, \]
+where the second equality follows from $P = AT$. The steam-point condition fixes $B$.
+\end{keyidea}
+
+\band{a}
+\[ A = \frac{P_3}{T_3} = \frac{0.1\unit{atm}}{273.16\unit{K}} = \boxed{3.66\times10^{-4}\unit{atm\,K^{-1}}},\qquad
+   C = \frac{1}{T_3} = \boxed{3.66\times10^{-3}\unit{K^{-1}}}, \]
+\[ 100 = B\ln\frac{373.15}{273.16} = B\,(0.3119)\;\Longrightarrow\; \boxed{B = 320.6\ \text{degrees}} \]
+
+\band{b}
+\[ T^* = 320.6\,\ln\frac{0.15}{0.10} = 320.6\,\ln1.5 = \boxed{130.0}\qquad
+   (\text{equivalent to } T = 409.7\unit{K}) \]
+
+\band{c}
+\[ P = P_3\,e^{T^*/B} = 0.1\unit{atm}\times e^{50/320.6} = 0.1\times1.169 = \boxed{0.117\unit{atm}}\qquad
+   (T = 319.3\unit{K}) \]
+
+\band{d}
+\[ T\to0\;\Longrightarrow\;\ln\frac{T}{T_3}\to-\infty\;\Longrightarrow\;\boxed{T^*\to-\infty} \]
+On this scale absolute zero lies at minus infinity.
+
+\band{e} With $T = t + 273.15$:
+\[ T^* = 320.6\,\ln\frac{t+273.15}{273.16}. \]
+\begin{center}
+\small
+\begin{tabular}{cccccc}
+\toprule
+$t$ ($^\circ$C) & $-200$ & $-100$ & $0$ & $100$ & $200$ \\
+\midrule
+$T^*$ & $-422.4$ & $-146.2$ & $\approx 0$ & $100.0$ & $176.1$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis,
+    width=10cm, height=6.8cm, xlabel={$t$ ($^\circ$C)}, ylabel={$T^*$},
+    xmin=-200, xmax=200, ymin=-450, ymax=200, xtick={-200,-100,...,200}]
+  \addplot[solcurve, domain=-200:200, samples=150] {320.6*ln((x+273.15)/273.16)};
+  \addplot[solaux, domain=-200:200] {x};
+  \addplot[only marks, mark=*, mark size=1.8pt, black] coordinates {(0.01,0) (100,100)};
+  \node[below right, font=\footnotesize] at (axis cs:0.01,0)  {triple point};
+  \node[below right, font=\footnotesize] at (axis cs:100,100) {steam point};
+  \node[font=\footnotesize, rotate=22] at (axis cs:-120,-95) {$T^* = t$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{The logarithmic scale $T^*$ against Celsius temperature. The dashed line $T^*=t$ is for comparison.
+At low temperatures the degrees become very ``large'' and the curve goes to minus infinity as
+$-273.15\degC$ is approached.}
+
+\begin{tip}
+The shape of the curve does not depend on $P_3$; $P_3$ enters only the value of $A$ and the conversion
+from pressure to temperature (parts b and c). The book's key also gives $A = 3.66\times10^{-4}$,
+$B=321$, $T^*=130$ and $P = 0.12\unit{atm}$.
+\end{tip}
+
+\begin{finalanswer}
+(a) $A = 3.66\times10^{-4}\unit{atm\,K^{-1}}$, $B = 320.6$, $C = 3.66\times10^{-3}\unit{K^{-1}}$ \quad
+(b) $T^* = 130$ \quad (c) $P = 0.117\unit{atm}$ \quad (d) $T^*\to-\infty$.
+\end{finalanswer}
+% ---------------------------------------------------------------------
+\problem{1-14}{A thermocouple with a quadratic emf}
+\begin{statement}
+\dade{$\mathcal{E} = \alpha t + \beta t^2$ (mV), reference junction at the ice point;\quad $\alpha = 0.50$,\quad
+$\beta = -1.0\times10^{-3}$;\quad $t^* = a\mathcal{E} + b$ with $t^*_{\text{ice}} = 0$, $t^*_{\text{steam}} = 100$}
+\khaste{(a) $\mathcal{E}$ at $t = -100, 200, 400, 500\degC$ and a plot of $\mathcal{E}(t)$; (b) $a$, $b$ and a plot of $\mathcal{E}(t^*)$;
+(c) $t^*$ at the same temperatures and a plot of $t^*(t)$; (d) is $t^*$ a Celsius scale? Comparison with IPTS.}
+\end{statement}
+
+\begin{keyidea}
+$\mathcal{E}(t)$ is a downward parabola with its maximum at
+\[ \frac{d\mathcal{E}}{dt} = \alpha+2\beta t = 0 \;\Longrightarrow\; t = -\frac{\alpha}{2\beta} = 250\degC . \]
+So $\mathcal{E}$ is a \textbf{non-monotonic} function of temperature, and any scale built linearly from
+$\mathcal{E}$ inherits this defect.
+\end{keyidea}
+
+\band{a}
+\[ \mathcal{E}(t) = 0.50\,t - 1.0\times10^{-3}\,t^2\quad(\mathrm{mV}) \]
+For example $\mathcal{E}(400) = 200 - 160 = 40\unit{mV}$ and $\mathcal{E}(-100) = -50 - 10 = -60\unit{mV}$.
+\begin{center}
+\small
+\begin{tabular}{cccccccc}
+\toprule
+$t$ ($^\circ$C) & $-100$ & $0$ & $100$ & $200$ & $250$ & $400$ & $500$ \\
+\midrule
+$\mathcal{E}$ (mV) & $-60$ & $0$ & $40$ & $60$ & $62.5$ & $40$ & $0$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis,
+    width=10cm, height=6.3cm, xlabel={$t$ ($^\circ$C)}, ylabel={$\mathcal{E}$ (mV)},
+    xmin=-100, xmax=500, ymin=-70, ymax=75, xtick={-100,0,...,500}]
+  \addplot[solcurve, domain=-100:500, samples=150] {0.5*x - 0.001*x^2};
+  \addplot[solaux, domain=-100:500] {0};
+  \addplot[only marks, mark=*, mark size=1.8pt, black]
+    coordinates {(-100,-60) (0,0) (200,60) (250,62.5) (400,40) (500,0)};
+  \node[right, font=\footnotesize] at (axis cs:-100,-60) {$(-100,\,-60)$};
+  \node[above, font=\footnotesize] at (axis cs:250,62.5) {max $(250,\,62.5)$};
+  \node[right, font=\footnotesize] at (axis cs:400,40)   {$(400,\,40)$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{The emf against Celsius temperature; maximum at $250\degC$.}
+
+\band{b} At the ice point $\mathcal{E}_i = 0$ and at the steam point $\mathcal{E}_s = 0.50(100) - 10^{-3}(100)^2 = 40\unit{mV}$:
+\[ 0 = a(0) + b,\qquad 100 = a(40) + b
+   \;\Longrightarrow\;\boxed{b = 0,\qquad a = 2.5\ \text{degrees per mV}} \]
+\[ t^* = 2.5\,\mathcal{E}\quad\Longleftrightarrow\quad\mathcal{E} = 0.4\,t^*. \]
+By the definition of this scale, the plot of $\mathcal{E}$ against $t^*$ is a straight line through the origin.
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis,
+    width=9cm, height=6.3cm, xlabel={$t^*$}, ylabel={$\mathcal{E}$ (mV)},
+    xmin=-160, xmax=170, ymin=-70, ymax=75, axis lines=middle,
+    xlabel style={at={(ticklabel* cs:1)}, anchor=north west},
+    ylabel style={at={(ticklabel* cs:1)}, anchor=south}]
+  \addplot[solcurve, domain=-150:156.25] {0.4*x};
+  \addplot[only marks, mark=*, mark size=1.8pt, black] coordinates {(-150,-60) (100,40) (150,60)};
+  \node[below right, font=\footnotesize] at (axis cs:100,40) {steam $(100,\,40)$};
+  \node[above left,  font=\footnotesize] at (axis cs:150,60) {$(150,\,60)$};
+  \node[right, font=\footnotesize] at (axis cs:-150,-60) {$(-150,\,-60)$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{The emf against $t^*$: a straight line. The maximum of $\mathcal{E}$ ($62.5\unit{mV}$) corresponds to
+$t^* = 156.25$; the scale never goes higher.}
+
+\band{c}
+\[ t^* = 2.5\,\mathcal{E} = 2.5(0.50\,t - 10^{-3}t^2) = 1.25\,t - 2.5\times10^{-3}\,t^2 \]
+\begin{center}
+\small
+\begin{tabular}{ccccccc}
+\toprule
+$t$ ($^\circ$C) & $-100$ & $0$ & $100$ & $200$ & $400$ & $500$ \\
+\midrule
+$t^*$ & $-150$ & $0$ & $100$ & $150$ & $100$ & $0$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis,
+    width=10cm, height=6.3cm, xlabel={$t$ ($^\circ$C)}, ylabel={$t^*$},
+    xmin=-100, xmax=500, ymin=-160, ymax=200, xtick={-100,0,...,500},
+    legend pos=south east]
+  \addplot[solcurve, domain=-100:500, samples=150] {1.25*x - 0.0025*x^2};
+  \addlegendentry{$t^*(t)$}
+  \addplot[solaux, domain=-100:200] {x};
+  \addlegendentry{$t^*=t$}
+  \addplot[only marks, mark=*, mark size=1.8pt, black, forget plot]
+    coordinates {(-100,-150) (0,0) (100,100) (200,150) (400,100) (500,0)};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{$t^*$ against $t$. The two scales agree only at the fixed points $0$ and $100\degC$;
+$t = 400\degC$ and $t = 100\degC$ both give $t^* = 100$.}
+
+\band{d} \verdict{No}\enspace
+The Celsius scale is defined from the thermodynamic temperature by Eq.~(1-6), $t = T - 273.15\unit{K}$;
+$t^*$ agrees with it only at the two fixed points.
+\begin{itemize}
+\item \textbf{Advantage:} it is simple; the thermometric property is read directly and only two fixed points are needed.
+\item \textbf{Not single-valued:} above $250\degC$, $t^*$ decreases as the body gets hotter; for example $t^*=0$
+      both at $0\degC$ and at $500\degC$. So in this range the thermocouple is not a thermometer at all.
+\item \textbf{Nonlinear in the thermodynamic temperature:} one ``degree'' of $t^*$ corresponds to a different number of kelvins in different ranges.
+\item \textbf{Tied to one particular device:} another thermocouple gives another scale. IPTS-68 (Section 1-7)
+      specifies for each range a standard instrument, several fixed points and interpolation formulas so
+      that the scale reads as close as possible to the thermodynamic temperature; the IPTS standard
+      thermocouple (platinum--rhodium) is used only in the range $630.74$ to $1064.43\degC$, after
+      calibration at several points.
+\end{itemize}
+
+\begin{finalanswer}
+(a) $\mathcal{E} = -60,\ 60,\ 40,\ 0\unit{mV}$ \quad (b) $a = 2.5\ \text{degrees/mV}$, $b=0$ \quad
+(c) $t^* = -150,\ 150,\ 100,\ 0$ \quad
+(d) No; it agrees with Celsius only at the two fixed points and is not monotonic above $250\degC$.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{1-15}{The boiling point of nitrogen on different scales}
+\begin{statement}
+\dade{$T_{\text{boil}}(\mathrm{N_2}) = 77.35\unit{K}$}
+\khaste{The value on the (a) Celsius; (b) Rankine; (c) Fahrenheit scale.}
+\end{statement}
+
+\begin{keyidea}[Conversion relations (Eqs.~1-6 to 1-8)]
+\[ t = T - 273.15\unit{K},\qquad T_{(\mathrm R)} = \tfrac95\,T_{(\mathrm K)},\qquad
+   t_F = T_{(\mathrm R)} - 459.67 = \tfrac95\,t + 32. \]
+\end{keyidea}
+
+\band{a} $t = 77.35 - 273.15 = \boxed{-195.80\degC}$
+
+\band{b} $T = 1.8\times77.35 = \boxed{139.23\degR}$
+
+\band{c} $t_F = 139.23 - 459.67 = \boxed{-320.44\degF}$
+\qquad (check: $1.8\times(-195.80)+32 = -320.44$)
+
+\begin{finalanswer}
+(a) $-195.80\degC$ \quad (b) $139.23\degR$ \quad (c) $-320.44\degF$.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{1-16}{Difference between the boiling point and the triple point of nitrogen}
+\begin{statement}
+\dade{$T_3(\mathrm{N_2}) = 63.15\unit{K}$,\quad $T_{\text{boil}} = 77.35\unit{K}$ (Problem 1-15)}
+\khaste{The difference between these two temperatures, with the proper unit, in (a) kelvins; (b) Celsius; (c) Rankine; (d) Fahrenheit.}
+\end{statement}
+
+\begin{keyidea}
+In a temperature difference the additive constants ($273.15$ and $459.67$) cancel and only the size of
+the degree matters: $\Delta t = \Delta T$ and $\Delta t_F = \Delta T_{(\mathrm R)} = 1.8\,\Delta T$. As in
+Section 1-6, temperature differences are expressed in kelvins or rankines (or ``Celsius degrees'' and
+``Fahrenheit degrees'').
+\end{keyidea}
+
+\begin{center}
+\small
+\begin{tabular}{ccccc}
+\toprule
+ & Kelvin & Celsius & Rankine & Fahrenheit \\
+\midrule
+Boiling point & $77.35$ & $-195.80$ & $139.23$ & $-320.44$ \\
+Triple point & $63.15$ & $-210.00$ & $113.67$ & $-346.00$ \\
+\midrule
+Difference & $14.20$ & $14.20$ & $25.56$ & $25.56$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\band{a} $\Delta T = 77.35 - 63.15 = \boxed{14.20\unit{K}}$
+
+\band{b} $\Delta t = (-195.80) - (-210.00) = \boxed{14.20\ \text{Celsius degrees}}\ (=14.20\unit{K})$
+
+\band{c} $\Delta T = 1.8\times14.20 = \boxed{25.56\degR}$
+
+\band{d} $\Delta t_F = (-320.44)-(-346.00) = \boxed{25.56\ \text{Fahrenheit degrees}}\ (=25.56\degR)$
+
+\begin{finalanswer}
+(a) $14.20\unit{K}$ \quad (b) $14.20$ Celsius degrees \quad (c) $25.56\degR$ \quad (d) $25.56$ Fahrenheit degrees.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{1-17}{A hydrogen--oxygen mixture and equilibrium states}
+\begin{statement}
+\dade{Isolated mixture of $\mathrm{H_2}$ and $\mathrm{O_2}$ with steady $T$ and $P$; exploded by a low-energy spark; reaches steady $T$ and $P$ again.}
+\khaste{Is (a) the initial state and (b) the final state an equilibrium state?}
+\end{statement}
+
+\begin{keyidea}
+By Section 1-8, thermodynamic equilibrium means \textbf{thermal}, \textbf{mechanical} and
+\textbf{chemical} equilibrium at the same time. Constant temperature and pressure show only the first
+two. A simple test: in a true equilibrium state an infinitesimal disturbance produces only an
+infinitesimal change.
+\end{keyidea}
+
+\band{a} \verdict{No}\enspace
+The initial mixture is in thermal and mechanical equilibrium but not in \textbf{chemical equilibrium}.
+The reaction
+\[ 2\mathrm{H_2} + \mathrm{O_2}\;\longrightarrow\; 2\mathrm{H_2O} \]
+can occur under these conditions and is not observed only because its \textbf{rate} at room temperature
+is extremely small; such a state is called \textbf{metastable}. The clearest evidence is that a spark of
+negligible energy carries the system to a state of completely different temperature, pressure and
+composition.
+
+\band{b} \verdict{Yes}\enspace
+After the explosion the reaction has gone as far as it can, and the system has again reached a uniform,
+constant temperature and pressure. All three conditions now hold: temperature and pressure are uniform
+and the chemical composition no longer changes with time. Another spark produces no noticeable change.
+So the final state is a thermodynamic equilibrium state.
+
+\begin{tip}
+In the absence of a spark or a catalyst, the initial mixture can be treated in ordinary measurements as a
+system in ``constrained equilibrium'', because its composition is effectively fixed. But in the sense of
+complete equilibrium, only the final state is an equilibrium state.
+\end{tip}
+
+\begin{finalanswer}
+(a) No; it is not in chemical equilibrium (a metastable state). \quad (b) Yes; it is in thermal, mechanical and chemical equilibrium.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{1-18}{Two gases: one kind of equilibrium without another}
+\begin{statement}
+\khaste{A two-gas system in: (a) mechanical equilibrium without thermal or chemical equilibrium;
+(b) thermal equilibrium without mechanical or chemical equilibrium; (c) thermal and mechanical equilibrium without chemical equilibrium.}
+\end{statement}
+
+\begin{keyidea}[Key idea: the role of each wall]
+A \textbf{movable} wall equalizes the pressures on its two sides (mechanical equilibrium), a
+\textbf{diathermal} wall equalizes the temperatures (thermal equilibrium), and an \textbf{impermeable}
+wall prevents the two gases from mixing and reacting. Wherever a wall lacks one of these properties,
+the corresponding quantity can stay different on the two sides. So that chemical equilibrium fails, we
+take two gases that react, for example $\mathrm{H_2}$ and $\mathrm{O_2}$.
+\end{keyidea}
+
+\begin{shakl}
+\begin{tikzpicture}[scale=0.85, transform shape, font=\small,
+    cyl/.style={very thick, fill=black!4}]
+  \begin{scope}
+    \draw[cyl] (0,0) rectangle (5,2);
+    \fill[pattern=north east lines, pattern color=black!60] (2.35,0) rectangle (2.65,2);
+    \draw[thick] (2.35,0) rectangle (2.65,2);
+    \draw[<->, thick] (1.85,2.35) -- (3.15,2.35);
+    \node[align=center] at (1.2,1) {H$_2$\\$P,\;T_1$};
+    \node[align=center] at (3.8,1) {O$_2$\\$P,\;T_2$};
+    \node[below, align=center] at (2.5,-0.1) {(a) movable, adiabatic,\\impermeable};
+  \end{scope}
+  \begin{scope}[xshift=6cm]
+    \draw[cyl] (0,0) rectangle (5,2);
+    \fill (2.43,0) rectangle (2.57,2);
+    \fill (2.5,2.25) circle (2.5pt) (2.5,-0.25) circle (2.5pt);
+    \node[align=center] at (1.2,1) {H$_2$\\$P_1,\;T$};
+    \node[align=center] at (3.8,1) {O$_2$\\$P_2,\;T$};
+    \node[below, align=center] at (2.5,-0.4) {(b) fixed, diathermal,\\impermeable};
+  \end{scope}
+  \begin{scope}[xshift=12cm]
+    \draw[cyl] (0,0) rectangle (5,2);
+    \foreach \x/\y in {0.6/0.5,1.4/1.4,2.2/0.7,3.0/1.5,3.8/0.6,4.4/1.3,1.0/1.0,3.4/1.0}
+      {\fill (\x,\y) circle (1.6pt);}
+    \foreach \x/\y in {0.9/1.6,1.8/0.4,2.6/1.2,3.6/0.4,4.2/0.9,1.5/0.8}
+      {\draw (\x,\y) circle (2.2pt);}
+    \node[below, align=center] at (2.5,-0.1) {(c) H$_2$ + O$_2$ mixture,\\uniform $P$ and $T$};
+  \end{scope}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{Three arrangements for the three parts. In (c) the two gases are mixed but have not yet reacted.}
+
+\band{a}
+Put $\mathrm{H_2}$ and $\mathrm{O_2}$ on the two sides of a \textbf{movable, adiabatic, impermeable piston}. The
+piston moves until $P_1 = P_2$ (mechanical equilibrium), but because no heat crosses it the temperatures
+can stay different: $T_1\ne T_2$. The gases have not reacted and would react if they came into contact,
+so there is no chemical equilibrium either.
+
+\band{b}
+Separate the same two gases by a \textbf{fixed, diathermal, impermeable wall}. The temperatures become
+equal, $T_1 = T_2$ (thermal equilibrium), but because the wall is fixed the pressures can stay different:
+$P_1\ne P_2$; the net force on the wall is balanced by its supports. Again the gases are not in chemical
+equilibrium.
+
+\band{c}
+A mixture of $\mathrm{H_2}$ and $\mathrm{O_2}$ in a container at uniform temperature (the same mixture as in
+Problem 1-17). Temperature and pressure are the same everywhere and constant, so the system is in thermal
+and mechanical equilibrium; but because the water-forming reaction has not yet occurred and can occur, it
+is not in chemical equilibrium.
+
+\begin{center}
+\small
+\begin{tabular}{ccccc}
+\toprule
+Part & Arrangement & Mechanical & Thermal & Chemical \\
+\midrule
+(a) & movable, adiabatic, impermeable wall & $\checkmark$ & $\times$ & $\times$ \\
+(b) & fixed, diathermal, impermeable wall  & $\times$ & $\checkmark$ & $\times$ \\
+(c) & unreacted mixture with uniform $P$ and $T$ & $\checkmark$ & $\checkmark$ & $\times$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ---------------------------------------------------------------------
+\problem{1-19}{Processes on a $V$--$T$ diagram}
+\begin{statement}
+\dade{Common starting point $(T_0, V_0)$ on a $V$--$T$ diagram}
+\khaste{Draw: (a) an isothermal expansion; (b) an isothermal compression; (c) an isochoric temperature rise.}
+\end{statement}
+
+\begin{keyidea}
+Take $T$ on the horizontal axis and $V$ on the vertical axis. An \textbf{isothermal} process lies on the
+\textbf{vertical line} $T = T_0$ (expansion upward, compression downward) and an \textbf{isochoric}
+process lies on the \textbf{horizontal line} $V = V_0$ (temperature rise to the right). No equation of
+state is needed to draw these lines; it is enough that one variable stays constant.
+\end{keyidea}
+
+\begin{shakl}
+\begin{tikzpicture}[font=\small]
+  \draw[->, thick] (0,0) -- (7,0) node[right] {$T$};
+  \draw[->, thick] (0,0) -- (0,5.5) node[above] {$V$};
+  \coordinate (O) at (3,2.8);
+  \draw[solaux] (O) -- (3,0) node[below, black] {$T_0$};
+  \draw[solaux] (O) -- (0,2.8) node[left, black] {$V_0$};
+  \draw[->, line width=1.1pt] (O) -- (3,5.0) node[right] {(a) isothermal expansion};
+  \draw[->, line width=1.1pt] (O) -- (3,0.8) node[right] {(b) isothermal compression};
+  \draw[->, line width=1.1pt] (O) -- (6.2,2.8) node[pos=0.55, above] {(c) isochoric heating};
+  \node[soldot] at (O) {};
+  \node[above left] at (O) {$(T_0, V_0)$};
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{Three processes starting from the common state $(T_0, V_0)$.}
+
+\begin{finalanswer}
+(a) Vertical line upward on $T=T_0$ \quad (b) vertical line downward on $T=T_0$ \quad
+(c) horizontal line to the right on $V=V_0$.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{1-20}{Examples of three kinds of process}
+\begin{statement}
+\khaste{One example (specifying the system) of: (a) a reversible isochoric process;
+(b) a quasistatic, adiabatic, isobaric process; (c) an irreversible isothermal process.}
+\end{statement}
+
+\begin{keyidea}
+From Section 1-9: a \textbf{quasistatic} process is one in which the system is at every instant only
+infinitesimally far from equilibrium. A \textbf{reversible} process is one whose direction can be
+reversed by an infinitesimal change; every reversible process is quasistatic, but not necessarily the
+converse. Heat transfer is reversible only across an infinitesimal temperature difference, and any
+dissipation (friction, electric current in a resistor) makes a process irreversible.
+\end{keyidea}
+
+\band{a} \textbf{Reversible isochoric.}
+\textbf{System:} a gas in a rigid container (constant volume) with a diathermal wall. The container is
+placed in contact with a series of reservoirs, each only $dT$ hotter than the previous one; the gas
+temperature always differs only infinitesimally from that of the reservoir. Bringing the container into
+contact with the same reservoirs in reverse order retraces the process exactly.
+
+\band{b} \textbf{Quasistatic, adiabatic and isobaric.}
+\textbf{System:} a gas together with a small electric resistor inside it, in a cylinder with adiabatic
+walls and a frictionless piston carrying a fixed weight. The gas pressure is always $P = P_0 + w/A$. A
+very small current is passed through the resistor; the gas slowly warms and expands and is close to
+equilibrium at every instant (quasistatic). No heat crosses the boundary (adiabatic); energy enters the
+system as \textbf{electrical work}. The process is not reversible, since reversing the current still
+heats the resistor, but the problem does not ask for reversibility.
+
+\begin{shakl}
+\begin{tikzpicture}[font=\small]
+  \fill[pattern=north east lines, pattern color=black!50] (-0.3,-0.3) rectangle (3.3,0);
+  \fill[pattern=north east lines, pattern color=black!50] (-0.3,0) rectangle (0,4.2);
+  \fill[pattern=north east lines, pattern color=black!50] (3,0) rectangle (3.3,4.2);
+  \draw[thick] (0,4.2) -- (0,0) -- (3,0) -- (3,4.2);
+  \draw[thick] (-0.3,4.2) -- (-0.3,-0.3) -- (3.3,-0.3) -- (3.3,4.2);
+  \fill[black!4] (0,0) rectangle (3,2.6);
+  \fill[pattern=north east lines, pattern color=black!50] (0.02,2.6) rectangle (2.98,2.95);
+  \draw[thick] (0.02,2.6) rectangle (2.98,2.95);
+  \draw[thick, fill=black!25] (0.9,2.95) rectangle (2.1,3.7);
+  \node at (1.5,3.32) {$w$};
+  \draw[thick, decorate, decoration={zigzag, amplitude=2.5pt, segment length=5pt}] (0.9,1.0) -- (2.1,1.0);
+  \draw (0.9,1.0) -- (0.9,-0.7) (2.1,1.0) -- (2.1,-0.7);
+  \node at (1.5,1.8) {gas};
+  \node[below] at (1.5,-0.7) {to a source of emf};
+  \draw[->] (3.7,2.4) -- (3.7,3.2) node[right] {slow rise};
+  \node[right] at (3.6,1.2) {$P = P_0 + w/A = \text{const}$};
+  \node[right] at (3.6,0.6) {adiabatic walls};
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{An example for part (b): slow heating of a gas by electrical work, inside an adiabatic boundary at constant pressure.}
+
+\begin{tip}
+For a closed simple fluid, a process that is at the same time \textbf{reversible}, adiabatic and isobaric
+does not change the state of the system (this becomes clear once entropy is defined in Chapter 5). That
+is why the example above involves dissipation. Another example: a wire with an insulating cover at
+atmospheric pressure whose tension is increased very slowly.
+\end{tip}
+
+\band{c} \textbf{Irreversible isothermal.}
+\textbf{System:} an electric resistor immersed in running water at constant temperature. A current flows
+through the resistor; its temperature stays constant and the electrical work is given to the water as
+heat. Reversing the current still produces heat, so the process is isothermal but irreversible.
+(Another example: the free expansion of an ideal gas into a vacuum.)
+
+\begin{finalanswer}
+(a) Slow heating of a gas in a rigid container with reservoirs whose temperatures rise little by little. \quad
+(b) Slow heating of a gas by an internal resistor, in an adiabatic cylinder with a weighted piston. \quad
+(c) A current through a resistor kept in water at constant temperature.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{1-21}{Describing six processes}
+\begin{statement}
+\khaste{Classify these processes using the terms of Problem 1-20:
+(a) slow isobaric heating of a gas, frictionless piston; (b) slow isothermal expansion, piston with friction;
+(c) rapid compression, frictionless piston; (d) hot metal dropped into cold water (system: the metal, constant volume);
+(e) a pendulum with a frictionless support; (f) a bullet stopped in a target.}
+\end{statement}
+
+\begin{keyidea}
+Four questions for each process: is it quasistatic? Is it reversible? Which variable is constant? Does heat cross the boundary of the system?
+\end{keyidea}
+
+\begin{center}
+\small
+\begin{tabular}{ccccc}
+\toprule
+Part & Quasistatic & Reversible & Constant variable & Adiabatic \\
+\midrule
+(a) & $\checkmark$ & $\checkmark$\,$^{*}$ & pressure & $\times$ \\
+(b) & $\checkmark$ & $\times$ & temperature & $\times$ \\
+(c) & $\times$ & $\times$ & --- & approximately $\checkmark$ \\
+(d) & $\times$ & $\times$ & volume (metal) & $\times$ \\
+(e) & $\checkmark$ & $\checkmark$ & temperature & $\checkmark$ \\
+(f) & $\times$ & $\times$ & --- & approximately $\checkmark$ \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\footnotesize $^{*}$ provided the heat is supplied by reservoirs with infinitesimal temperature differences.}
+\end{center}
+
+\band{a} \textbf{Isobaric, quasistatic and reversible.}
+The heating is slow and the piston is frictionless; the gas absorbs heat, so the process is not adiabatic.
+
+\band{b} \textbf{Isothermal and quasistatic, but irreversible.}
+Friction converts part of the work into internal energy and still dissipates when the motion is reversed.
+Reversing the direction of the piston requires a finite change in pressure (of $2f/A$), not an
+infinitesimal one (Problem 1-22).
+
+\band{c} \textbf{Adiabatic and irreversible compression.}
+In a rapid compression the pressure and temperature inside the gas are not uniform, so the process is
+non-quasistatic and therefore irreversible. Because it is brief, the heat exchanged is negligible and
+the process is approximately adiabatic.
+
+\band{d} \textbf{Isochoric and irreversible.}
+The metal neither expands nor contracts, so it does no work. Heat flows from the metal to the water
+across a \textbf{finite} temperature difference; such a transfer is irreversible and non-quasistatic.
+
+\band{e} \textbf{Isothermal and reversible.}
+The process is purely mechanical and without dissipation; energy is exchanged between kinetic and
+potential forms and the temperature of the pendulum does not change. No heat is exchanged either.
+
+\band{f} \textbf{Adiabatic and irreversible.}
+The kinetic energy of the bullet is converted by friction and deformation into internal energy of the
+bullet and the target. For the system ``bullet + target'' the process is approximately adiabatic during the impact.
+
+\begin{finalanswer}
+(a) reversible isobaric \quad (b) quasistatic isothermal but irreversible \quad (c) adiabatic irreversible compression \quad
+(d) irreversible isochoric \quad (e) reversible isothermal \quad (f) adiabatic and irreversible.
+\end{finalanswer}
+
+% ---------------------------------------------------------------------
+\problem{1-22}{External force on a piston with friction}
+\begin{statement}
+\dade{Gas in a cylinder with a piston of area $A$; isothermal curve $P(V)$ at constant $T$ (Fig.~1-8 of the book); sliding friction $f$}
+\khaste{The curve of $F/A$ against $V$ at constant $T$ for (a) slow compression; (b) slow expansion.}
+\end{statement}
+
+\begin{shakl}
+\begin{tikzpicture}[font=\small]
+  \begin{scope}
+    \fill[black!4] (0,0.15) rectangle (2.6,1.85);
+    \draw[very thick] (3.6,0) -- (0,0) -- (0,2) -- (3.6,2);
+    \fill[black!70] (2.6,0.12) rectangle (2.9,1.88);
+    \fill[black!70] (2.9,0.9) rectangle (4.3,1.1);
+    \node at (1.3,1) {gas};
+    \node[above] at (2.75,2.05) {$A$};
+    \draw[<-, thick] (4.35,1) -- (5.3,1) node[right] {$F$};
+    \node at (2.4,-0.6) {(a)};
+  \end{scope}
+  \begin{scope}[xshift=7.5cm]
+    \draw[->, thick] (0,0) -- (4.2,0) node[right] {$V$};
+    \draw[->, thick] (0,0) -- (0,3.2) node[above] {$P$};
+    \draw[line width=1.1pt, domain=0.6:4, samples=60] plot (\x, {1.5/\x});
+    \node[right] at (2.6,0.95) {$T$ = const};
+    \node at (2,-0.6) {(b)};
+  \end{scope}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{The setup: (a) cylinder and piston, (b) the isotherm of the gas.}
+
+\begin{keyidea}[Key idea: force balance on the piston]
+Because the motion is slow, the acceleration of the piston is negligible and the net force is zero. There
+are three forces: the gas force $PA$ outward, the external force $F$ inward, and friction $f$, which
+always \textbf{opposes the motion}. At each volume the gas pressure is the value $P(V)$ on the isotherm,
+since the gas is in equilibrium at every instant.
+\end{keyidea}
+
+\band{a} \textbf{Compression} (the piston moves inward, so friction acts outward, in the same direction as the gas force):
+\[ F = PA + f\;\Longrightarrow\;\boxed{\frac{F}{A} = P(V) + \frac{f}{A}} \]
+
+\band{b} \textbf{Expansion} (the piston moves outward, so friction acts inward, in the same direction as the external force):
+\[ F + f = PA\;\Longrightarrow\;\boxed{\frac{F}{A} = P(V) - \frac{f}{A}} \]
+
+So the compression curve is the isotherm shifted up by $f/A$, and the expansion curve is shifted down by $f/A$.
+
+\begin{shakl}
+\begin{tikzpicture}
+\begin{axis}[solaxis, grid=none,
+    width=10cm, height=7cm, axis lines=left, xlabel={$V$}, ylabel={$F/A$},
+    xmin=0, xmax=5.5, ymin=0, ymax=7, xtick=\empty, ytick=\empty,
+    legend pos=north east]
+  \addplot[solcurve, domain=1:5, samples=80] {6/x + 0.8};
+  \addlegendentry{(a) compression: $P + f/A$}
+  \addplot[solaux, domain=1:5, samples=80] {6/x};
+  \addlegendentry{isotherm $P(V)$}
+  \addplot[line width=1.1pt, black, densely dotted, domain=1:5, samples=80] {6/x - 0.8};
+  \addlegendentry{(b) expansion: $P - f/A$}
+  \draw[->, thick] (axis cs:3.6,2.47) -- (axis cs:2.9,2.87);
+  \draw[->, thick] (axis cs:2.9,1.27) -- (axis cs:3.6,0.87);
+  \draw[<->] (axis cs:4.5,1.333) -- (axis cs:4.5,2.133)
+    node[midway, right, font=\footnotesize] {$f/A$};
+  \draw[<->] (axis cs:4.5,0.533) -- (axis cs:4.5,1.333)
+    node[midway, right, font=\footnotesize] {$f/A$};
+\end{axis}
+\end{tikzpicture}
+\end{shakl}
+\shaklcap{$F/A$ against $V$ in compression (solid) and expansion (dotted). The arrows show the direction in which each curve is traversed.}
+
+\begin{tip}
+If the gas is compressed from $V_1$ to $V_2$ and then expanded back to $V_1$, the area between the two
+curves is $(2f/A)\,|V_2-V_1|$, the work that friction converts into internal energy in this cycle. That is
+why this process, although quasistatic, is not reversible (Section 1-9): reversing the direction of
+motion requires a finite change of $2f/A$ in $F/A$.
+\end{tip}
+
+\begin{finalanswer}
+(a) Compression: $F/A = P(V) + f/A$ \quad (b) expansion: $F/A = P(V) - f/A$; both curves are parallel to the
+isotherm, at a distance $f/A$ above and below it.
+\end{finalanswer}

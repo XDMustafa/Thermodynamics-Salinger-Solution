@@ -1,0 +1,194 @@
+% =====================================================================
+%  Worked Solutions — Sears & Salinger, Thermodynamics, Kinetic Theory,
+%  and Statistical Thermodynamics (English edition)
+%  Build from this folder:   latexmk -pdf main.tex
+%  Requires the chapter files ch1.tex ... ch4.tex next to this file
+%  and banner.png in the repository root.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[top=2.7cm,bottom=2.5cm,left=2.4cm,right=2.4cm,headheight=18pt,headsep=8mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{array,booktabs}
+\usepackage{needspace}
+
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\graphicspath{{../}{./}}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,patterns,decorations.pathmorphing,decorations.markings,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[colorlinks=true,linkcolor=cA,urlcolor=cA]{hyperref}
+
+% ---------------------------------------------------------------------
+%  Colours: one structural colour and four distinct plot colours
+%  (each also differs in lightness for black-and-white printing)
+% ---------------------------------------------------------------------
+\definecolor{cA}{HTML}{1F4E79}   % dark blue: structure, main curve
+\definecolor{cB}{HTML}{B03A2E}   % brick red: second curve, key points
+\definecolor{cC}{HTML}{1E7B5C}   % teal green: third curve
+\definecolor{cD}{HTML}{C07A12}   % amber: fourth curve
+\definecolor{cG}{HTML}{6E6A62}   % warm grey: guide lines
+
+% ---------------------------------------------------------------------
+%  Physics macros
+% ---------------------------------------------------------------------
+\newcommand{\dbar}{{\mathchar'26\mkern-12mu d}}   % inexact differential
+\newcommand{\degC}{\,^{\circ}\mathrm{C}}
+\newcommand{\degF}{\,^{\circ}\mathrm{F}}
+\newcommand{\degR}{\,\mathrm{R}}
+\newcommand{\unit}[1]{\,\mathrm{#1}}
+\newcommand{\pd}[3]{\left(\frac{\partial #1}{\partial #2}\right)_{#3}}
+
+% Compatibility with the Persian sources (no-ops in English)
+\providecommand{\lr}[1]{#1}
+\newenvironment{latin}{}{}
+
+% ---------------------------------------------------------------------
+%  Page layout: header and footer
+% ---------------------------------------------------------------------
+\newcommand{\currentchap}{}
+\newcommand{\currentchapnum}{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\small\color{cA}Sears \& Salinger — Worked Solutions\quad\textbar\quad\currentchap}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{{\color{cA}\hrule height\headrulewidth width\headwidth\vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+
+% ---------------------------------------------------------------------
+%  Solution-manual structure
+% ---------------------------------------------------------------------
+\newcounter{shakl}
+
+% Chapter opener:  \chapteropener{2}{Equations of State}
+\newcommand{\chapteropener}[2]{%
+  \clearpage
+  \renewcommand{\currentchap}{Chapter #1\quad #2}%
+  \renewcommand{\currentchapnum}{#1}%
+  \setcounter{shakl}{0}%
+  \phantomsection
+  \addcontentsline{toc}{section}{Chapter #1\quad #2}%
+  \thispagestyle{plain}%
+  \begin{center}
+    \vspace*{1.2cm}
+    {\large\color{cA} Chapter #1}\par\vspace{6pt}
+    {\Huge\bfseries #2}\par\vspace{10pt}
+    {\color{cA}\rule{0.3\linewidth}{0.8pt}}\par
+    \vspace{1.4cm}
+  \end{center}}
+
+% Problem heading:  \problem{2-8}{Short title}
+\newcommand{\problem}[2]{%
+  \par\addvspace{1.6\baselineskip}%
+  \needspace{9\baselineskip}%
+  \phantomsection
+  \addcontentsline{toc}{subsection}{#1\quad #2}%
+  \noindent{\color{cA}\rule{\linewidth}{1pt}}\par\nobreak\vspace{2pt}%
+  \noindent{\large\bfseries\color{cA}Problem #1}\hfill{\small #2}\par\nobreak
+  \vspace{1pt}\noindent{\color{cA!45}\rule{\linewidth}{0.3pt}}\par\nobreak\vspace{4pt}}
+
+% Problem data: smaller text with a coloured rule in the margin
+\newtcolorbox{statement}{enhanced, breakable, sharp corners, frame hidden,
+  colback=white, borderline west={1.4pt}{0pt}{cA},
+  left=4mm, right=0pt, top=0pt, bottom=0pt, boxsep=1pt,
+  fontupper=\small, before skip=2pt, after skip=10pt}
+
+% Given data and what is asked (no reproduction of the book's text)
+\newcommand{\dade}[1]{\par\noindent\textbf{\color{cA}Given:}\enspace #1\par}
+\newcommand{\khaste}[1]{\par\noindent\textbf{\color{cA}Find:}\enspace #1\par}
+
+% Key idea: very light blue background, no frame
+\newtcolorbox{keyidea}[1][Key idea]{enhanced, breakable, sharp corners, frame hidden,
+  colback=cA!5, left=3mm, right=3mm, top=2mm, bottom=2mm, boxsep=0pt,
+  before upper={\textbf{\color{cA}#1.}\enspace}, before skip=4pt, after skip=8pt}
+
+% Answer summary: thin coloured frame
+\newtcolorbox{finalanswer}{enhanced, breakable, sharp corners, colback=white,
+  colframe=cA, boxrule=0.6pt, left=3mm, right=3mm, top=2mm, bottom=2mm,
+  boxsep=0pt, before upper={\textbf{\color{cA}Answer summary.}\enspace},
+  before skip=10pt, after skip=4pt}
+
+% Note: small paragraph without a frame
+\newenvironment{tip}{\par\smallskip\noindent\small\textbf{\color{cB}Note.}\enspace}{\par\smallskip}
+
+% Parts of a problem and a verdict label
+\newcommand{\band}[1]{\par\medskip\noindent\textbf{\color{cA}(#1)}\enspace}
+\newcommand{\verdict}[1]{{\setlength{\fboxsep}{1.6pt}\setlength{\fboxrule}{0.5pt}%
+  \fcolorbox{cA}{cA!6}{\small #1}}}
+
+% Figures. Numbered with a dot (2.3) so they are not confused with the book's figures (2-3)
+\newenvironment{shakl}{\par\medskip\begin{center}}{\end{center}}
+\newcommand{\shaklcap}[1]{\refstepcounter{shakl}%
+  \begin{center}\small\textbf{\color{cA}Figure \currentchapnum.\arabic{shakl}.}\enspace #1\end{center}\par\smallskip}
+
+% Uniform style for all plots
+\tikzset{
+  solcurve/.style={line width=1.1pt, cA},
+  solaux/.style={densely dashed, cG, line width=0.6pt},
+  soldot/.style={circle, fill=cB, inner sep=0pt, minimum size=4.2pt},
+  >={Stealth[length=2.4mm]}}
+\pgfplotsset{
+  solaxis/.style={font=\small, grid=major, grid style={cG!18},
+    axis line style={line width=0.5pt}, tick style={line width=0.4pt, black},
+    every axis label/.append style={font=\small},
+    legend style={font=\footnotesize, draw=cG!50, fill=white},
+    cycle list={{cA,mark=*},{cB,mark=square*},{cC,mark=triangle*},{cD,mark=diamond*}}}}
+
+% U-tube and J-tube helpers (Chapter 2)
+\newcommand{\utube}[2]{%
+  \fill[cA!8]  (0,#1) rectangle (7,100);
+  \fill[cG!60] (0,-7) rectangle (7,#1);
+  \fill[cG!60] (45,-7) rectangle (52,#2);
+  \fill[cG!60] (0,-7) rectangle (52,0);
+  \draw[very thick] (0,100) -- (0,-7) -- (52,-7) -- (52,130);
+  \draw[very thick] (7,100) -- (7,0) -- (45,0) -- (45,130);
+  \draw[line width=2pt] (0,100) -- (7,100);}
+\newcommand{\jtube}{%
+  \draw[very thick] (0,2) -- (0,-0.35) -- (2.1,-0.35) -- (2.1,6);
+  \draw[very thick] (0.35,2) -- (0.35,0) -- (1.75,0) -- (1.75,6);
+  \draw[line width=2pt] (0,2) -- (0.35,2);
+  \node[above] at (1.925,6) {atm ($h_0$)};}
+\author{S.Mustafa}
+\begin{document}
+
+% ---------------------------------------------------------------------
+%  Title page
+% ---------------------------------------------------------------------
+\begin{titlepage}
+  \centering
+  \vspace*{3.2cm}
+  {\color{cA}\rule{\linewidth}{1.4pt}}\par\vspace{14pt}
+  {\Huge\bfseries\color{cA} Worked Solutions}\par\vspace{12pt}
+  {\Large Thermodynamics, Kinetic Theory, and Statistical Thermodynamics}\par\vspace{8pt}
+  {\large Francis W. Sears \quad\&\quad Gerhard L. Salinger}\par\vspace{14pt}
+  {\includegraphics[width=0.6\textwidth]{banner}}\par\vspace{14pt}
+  Designed by Claude Opus 5.5, reviewed by S. Mustafa\par\vspace{18pt}
+  {\small\color{cG}Unofficial. The problem statements are not reproduced;
+  see the book for the full text, figures and tables.}
+\end{titlepage}
+
+\tableofcontents
+
+% ---------------------------------------------------------------------
+\chapteropener{1}{Fundamental Concepts}
+\input{ch1}
+
+\chapteropener{2}{Equations of State}
+\input{ch2}
+
+\chapteropener{3}{The First Law of Thermodynamics}
+\input{ch3}
+
+\chapteropener{4}{Some Consequences of the First Law}
+\input{ch4}
+
+\end{document}
