@@ -20,6 +20,15 @@
 > **English summary:** A community-maintained solution manual for the problems in Sears & Salinger's *Thermodynamics, Kinetic Theory, and Statistical Thermodynamics*. Answers are typeset in LaTeX (XeLaTeX for Persian), illustrated with TikZ diagrams, and (in the future) explained with Manim animations. A full English translation is planned. If you spot an error, please open an Issue or send a PR — contributions are very welcome.
 
 ---
+## 📊 پیشرفت
+
+<!-- PROGRESS:START -->
+<p><img src="assets/progress.svg" alt="Progress: 133 of 134 problems solved"></p>
+
+**133 / 134 problems solved · 64 with figures**
+<!-- PROGRESS:END -->
+
+---
 
 ## 📖 درباره‌ی پروژه
 
